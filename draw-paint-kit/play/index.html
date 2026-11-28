@@ -6,16 +6,32 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="EZPZ Draw _ Paint Kit">
-    <title>EZPZ Draw _ Paint Kit</title>
+    <meta name="apple-mobile-web-app-title" content="Draw &amp; Paint Kit">
+    <title>Try the Draw &amp; Paint Kit | EZPZ Games</title>
     <link rel="stylesheet" href="TemplateData/style.css">
     <link rel="icon" type="image/png" href="TemplateData/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+    <style>
+      html, body, #loading { background: #f2f2f2; }
+      #loading { color: #0a0a0a; gap: 18px; }
+      .ezpz-logo { width: 96px; height: 96px; box-shadow: 6px 6px 0 #0a0a0a; }
+      #loading-title { font-family: "Archivo Black", system-ui, sans-serif; font-weight: 400; font-size: clamp(22px, 4.2vw, 36px);
+        text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.05; }
+      .ezpz-note { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 13px; text-transform: uppercase;
+        letter-spacing: 0.08em; color: #5c5a57; }
+      #loading-bar { width: min(380px, 72vw); height: 18px; border-radius: 0; background: #ffffff; border: 3px solid #0a0a0a;
+        box-shadow: 4px 4px 0 #0a0a0a; }
+      #loading-fill { border-radius: 0; background: #ee7103; }
+    </style>
   </head>
   <body>
     <!-- The EZPZ Draw & Paint Kit's web page: the game fills the window and stays put under a finger that draws. -->
     <canvas id="unity-canvas" tabindex="-1"></canvas>
     <div id="loading">
-      <div id="loading-title">EZPZ Draw _ Paint Kit</div>
+      <img class="ezpz-logo" src="TemplateData/favicon.png" alt="EZPZ Games">
+      <div id="loading-title">Multiplayer Draw &amp; Paint Kit</div>
+      <div class="ezpz-note">Loading the demos and games&hellip;</div>
       <div id="loading-bar"><div id="loading-fill"></div></div>
     </div>
     <button id="fullscreen" type="button" title="Full screen" hidden>&#x26F6;</button>
