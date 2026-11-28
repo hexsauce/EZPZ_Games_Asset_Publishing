@@ -367,12 +367,19 @@
 <ul>
 <li><strong>The brush ignores pressure:</strong> the preset needs <strong>Pressure To Size</strong> or <strong>Pressure To Flow</strong> above 0. Round ignores pressure by default: try the Pencil brush.</li>
 <li><strong>The device reports none:</strong> pens report it through the Input System (<code>&lt;Pointer&gt;/pressure</code>); most phones and every mouse report full pressure. With the legacy Input Manager, touch pressure comes from <code>Touch.pressure</code>.</li>
+<li><strong>Your own Pointer Position action is a Value action:</strong> see "Clicks land where I last touched" below.</li>
 <li><strong>The platform:</strong> pens only report pressure on Windows, Android and iOS, where Unity's Input System supports them (its Supported Devices reference: Windows, UWP, Android, iOS). On macOS, Linux and in web builds it has no Pen device, so a tablet or stylus works as a mouse or touch, at full pressure (Window &gt; Analysis &gt; Input Debugger shows no Pen). This is Unity's limit, in the editor and in builds; nothing in your project turns it on.</li>
 </ul>
 <p><strong>Fix:</strong> set Pressure To Size or Pressure To Flow above 0, and test with a pen on a platform that reports pressure.</p>
 <h3 id="apple-pencil-has-no-pressure-in-an-ipad-browser">Apple Pencil has no pressure in an iPad browser</h3>
 <p><strong>Cause:</strong> Safari sees the pencil's pressure, but it doesn't reach the kit, so every stroke is at full pressure.</p>
 <p><strong>Fix:</strong> none in a browser. A native iPad (iOS) build reports pen pressure.</p>
+<h3 id="clicks-land-where-i-last-touched-or-a-menu-closes-when-i-click-inside-it-a-laptop-with-a-touch-screen-or-pen">Clicks land where I last touched, or a menu closes when I click inside it (a laptop with a touch screen or pen)</h3>
+<p><strong>Cause:</strong> the <strong>Pointer Position</strong> on the Input Action Event Bridge is your own <strong>Value</strong> action. Bound to every pointer, a
+Value action follows the device farthest from the screen's bottom-left corner. After one touch, the mouse no longer moves
+the kit's pointer, and a pen's pressure never arrives.</p>
+<p><strong>Fix:</strong> set that action's <strong>Action Type</strong> to <strong>Pass Through</strong>, as the kit's own is. It then follows the device that moved
+last.</p>
 <h3 id="the-color-picker-button-is-missing">The color picker button is missing</h3>
 <p><strong>Cause:</strong> the canvas only allows palette colors (Color Mode = Locked To Palette), and the picker's <strong>When Color Locked</strong> is <strong>Hide Button</strong>.</p>
 <p><strong>Fix:</strong> set it to <strong>Snap To Palette</strong> to keep the picker and snap picks to the palette.</p>
