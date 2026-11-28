@@ -108,7 +108,7 @@
 <h3 id="leaving-idling-and-joining-late">Leaving, idling and joining late</h3>
 <ul>
 <li><strong>Leaving:</strong> a drawer who leaves has their turn skipped (straight to the next turn if they hadn't picked a word). With too few players left, everyone goes back to the lobby.</li>
-<li><strong>Idle drawers:</strong> no finished stroke <strong>Idle Skip After</strong> seconds (default 20) into drawing skips the turn; after <strong>Idle Turns Before Spectating</strong> skips in a row (default 2), they watch until the game ends. 0 turns either off.</li>
+<li><strong>Idle drawers:</strong> no finished stroke <strong>Idle Skip Seconds</strong> (default 20) into drawing skips the turn; after <strong>Idle Turns Before Spectating</strong> skips in a row (default 2), they watch until the game ends. 0 turns either off.</li>
 <li><strong>Late joiners</strong> guess right away and draw at the end of the round (<strong>Late Joiners Draw This Round</strong>; off = next round). <strong>Late Join</strong> on Spectate makes them watch until the game ends; Refuse (any game mode) turns them away with "This game has already started" until then.</li>
 <li><strong>Spectators</strong> (late joiners, idle players, anyone over <strong>Max Players</strong>) play again back in the lobby, if there's room.</li>
 <li><strong>Kick:</strong> the room owner clicks Kick twice on a player's row in the Player List; their menu says why, and they may rejoin. <strong>Allow Kick</strong> (base game mode settings) turns it off.</li>
@@ -295,7 +295,7 @@ pool.ShowOwn(Server);                     // back to their own canvas, private a
 <li><strong>Results:</strong> <code>winner</code>, <code>rankCount</code> and <code>ObjectPaintMode.RankKey(i, "Name")</code> (also <code>Stars</code> in hundredths, <code>Votes</code>, <code>Place</code>, <code>Slot</code>).</li>
 </ul>
 <h2 id="after-the-game">After the game</h2>
-<p>Results stay up until the room owner presses <strong>Back to Lobby</strong>; if the owner is gone, <strong>Results Hold Seconds</strong> (default 5 minutes, 0 = never) takes the room back, with a countdown in the last 30 seconds.</p>
+<p>Results stay up until the room owner presses <strong>Back to Lobby</strong>, or until <strong>Results Hold Seconds</strong> (default 5 minutes, 0 = never) runs out and takes the room back, with a countdown in the last 30 seconds.</p>
 <ul>
 <li>Someone viewing a work when the results end keeps it open, to finish and save it.</li>
 <li><strong>Leave</strong> on the results screen goes to the main menu, so nobody waits on an absent host. Only the host gets "Sure?", since their leaving ends the room (<strong>Confirm Only For Host</strong> on Game Action Button).</li>

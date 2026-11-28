@@ -109,7 +109,7 @@
 <li><strong>Round</strong>, with <strong>Hardness</strong> (the only setting for a brush's edge), <strong>Chalk</strong>, <strong>Bristle</strong>.</li>
 <li><strong>Flat:</strong> an oval nib for calligraphy and chisel markers.</li>
 <li><strong>Splat:</strong> a blot with droplets.</li>
-<li><strong>Roller:</strong> thin along the stroke and long across it; with Rotation Follow The Stroke it lies across the way it rolls.</li>
+<li><strong>Roller:</strong> thin along the stroke and long across it; with Rotation Follow Stroke it lies across the way it rolls.</li>
 <li><strong>Flat Bristle:</strong> a flat brush's bar of bristle streaks, likewise across the stroke.</li>
 <li><strong>Custom:</strong> your own <strong>Tip Texture</strong> (white with alpha, or a grayscale mask).</li>
 </ul>
@@ -267,7 +267,8 @@
 <ul>
 <li><code>Painter.Instance.SetBrush("Spray")</code>, <code>painter.SetColor(Color.red)</code>, <code>painter.SetSize(24)</code>, <code>painter.SetTool(DrawTool.Eraser)</code>.</li>
 <li><code>painter.Brush</code>: what the player holds. <code>painter.BrushOn(canvas)</code>: what that object will paint. Events such as <code>painter.OnBrushChanged</code>.</li>
-<li>An object's limit: <code>config.SetAllowedBrushes(new[] { "Spray" })</code> then <code>canvas.ApplyBrushConfig(config)</code>.</li>
+<li>An object's limit: <code>CanvasPaintRulesConfig rules = canvas.GetPaintRules();</code>, <code>rules.Brushes.OnlyThese(new[] { "Spray" });</code>, then
+  <code>canvas.ApplyPaintRules(rules);</code>.</li>
 <li>Brushes built at runtime: <code>BrushLibrary.SetActive(library)</code>.</li>
 </ul>
 <h2 id="a-brushs-name-is-its-id">A brush's name is its id</h2>

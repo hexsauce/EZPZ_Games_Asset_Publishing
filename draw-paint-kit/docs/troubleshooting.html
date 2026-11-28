@@ -30,9 +30,18 @@
 <main>
 <p class="crumb">Help</p>
 <article>
-<h1 id="troubleshooting">Troubleshooting</h1><nav class="on-page"><h2>On this page</h2><ul><li><a href="#setup-and-installing">Setup and installing</a></li><li><a href="#render-pipelines-and-graphics">Render pipelines and graphics</a></li><li><a href="#working-in-the-editor">Working in the editor</a></li><li><a href="#making-things-paintable">Making things paintable</a></li><li><a href="#nothing-paints">Nothing paints</a></li><li><a href="#keys-and-shortcuts">Keys and shortcuts</a></li><li><a href="#zoom-and-the-camera">Zoom and the camera</a></li><li><a href="#the-brush-cursor">The brush cursor</a></li><li><a href="#brushes-colors-and-palettes">Brushes, colors and palettes</a></li><li><a href="#layers-stickers-selection-and-adjust">Layers, stickers, selection and Adjust</a></li><li><a href="#undo">Undo</a></li><li><a href="#painting-3d-objects">Painting 3D objects</a></li><li><a href="#paint-tools-and-first-person-games">Paint tools and first-person games</a></li><li><a href="#replays">Replays</a></li><li><a href="#saving-and-loading">Saving and loading</a></li><li><a href="#multiplayer-setting-up">Multiplayer: setting up</a></li><li><a href="#multiplayer-connecting-and-rooms">Multiplayer: connecting and rooms</a></li><li><a href="#multiplayer-painting-together">Multiplayer: painting together</a></li><li><a href="#multiplayer-in-the-browser">Multiplayer in the browser</a></li><li><a href="#steam">Steam</a></li><li><a href="#phones-browsers-and-builds">Phones, browsers and builds</a></li><li><a href="#ui-toolbars-layouts-and-widgets">UI: toolbars, layouts and widgets</a></li><li><a href="#ui-themes-text-and-translation">UI: themes, text and translation</a></li><li><a href="#game-templates-setting-up">Game templates: setting up</a></li><li><a href="#game-templates-lobby-chat-and-results">Game templates: lobby, chat and results</a></li><li><a href="#object-paint-contest-and-picture-stack">Object Paint Contest and Picture Stack</a></li><li><a href="#performance">Performance</a></li><li><a href="#updating-the-kit-and-your-own-copies">Updating the kit and your own copies</a></li><li><a href="#still-stuck">Still stuck?</a></li></ul></nav>
+<h1 id="troubleshooting">Troubleshooting</h1><nav class="on-page"><h2>On this page</h2><ul><li><a href="#common-problems">Common problems</a></li><li><a href="#setup-and-installing">Setup and installing</a></li><li><a href="#render-pipelines-and-graphics">Render pipelines and graphics</a></li><li><a href="#working-in-the-editor">Working in the editor</a></li><li><a href="#making-things-paintable">Making things paintable</a></li><li><a href="#nothing-paints">Nothing paints</a></li><li><a href="#keys-and-shortcuts">Keys and shortcuts</a></li><li><a href="#zoom-and-the-camera">Zoom and the camera</a></li><li><a href="#the-brush-cursor">The brush cursor</a></li><li><a href="#brushes-colors-and-palettes">Brushes, colors and palettes</a></li><li><a href="#layers-stickers-selection-and-adjust">Layers, stickers, selection and Adjust</a></li><li><a href="#undo">Undo</a></li><li><a href="#painting-3d-objects">Painting 3D objects</a></li><li><a href="#paint-tools-and-first-person-games">Paint tools and first-person games</a></li><li><a href="#replays">Replays</a></li><li><a href="#saving-and-loading">Saving and loading</a></li><li><a href="#multiplayer-setting-up">Multiplayer: setting up</a></li><li><a href="#multiplayer-connecting-and-rooms">Multiplayer: connecting and rooms</a></li><li><a href="#multiplayer-painting-together">Multiplayer: painting together</a></li><li><a href="#multiplayer-in-the-browser">Multiplayer in the browser</a></li><li><a href="#steam">Steam</a></li><li><a href="#phones-browsers-and-builds">Phones, browsers and builds</a></li><li><a href="#ui-toolbars-layouts-and-widgets">UI: toolbars, layouts and widgets</a></li><li><a href="#ui-themes-text-and-translation">UI: themes, text and translation</a></li><li><a href="#game-templates-setting-up">Game templates: setting up</a></li><li><a href="#game-templates-lobby-chat-and-results">Game templates: lobby, chat and results</a></li><li><a href="#object-paint-contest-and-picture-stack">Object Paint Contest and Picture Stack</a></li><li><a href="#performance">Performance</a></li><li><a href="#updating-the-kit-and-your-own-copies">Updating the kit and your own copies</a></li><li><a href="#still-stuck">Still stuck?</a></li></ul></nav>
 <p>Search this page for the message or symptom you see. Every kit log message starts with <code>[Draw &amp; Paint Kit]</code>. Each entry gives the cause, then the fix.</p>
 <p>Not here? Write to <strong>bryan@ezpzgamestudio.com</strong> (what to include: <a href="#still-stuck">Still stuck?</a>).</p>
+<h2 id="common-problems">Common problems</h2>
+<p>The ones most people meet first:</p>
+<ul>
+<li><strong>Setting up:</strong> <a href="#the-demos-games-or-paint-tools-are-pink-or-show-missing-scripts-built-in-or-hdrp-or-look-different-on-hdrp-than-on-urp">The demos or paint tools are pink (Built-in, HDRP)</a>; <a href="#the-demos-and-games-dont-react-to-the-mouse-or-keys-missing-scripts-on-their-input">The demos don't react to the mouse or keys</a>; <a href="#textmeshpro-essential-resources-are-missing-so-the-ui-prefabs-cant-be-built-no-text-shows-or-unity-asks-to-import-tmp-essentials">No text shows, or Unity asks for TMP Essentials</a>.</li>
+<li><strong>Painting:</strong> <a href="#nothing-happens-when-i-click-the-canvas">Nothing happens when I click the canvas</a>; <a href="#my-painted-object-is-blank-again-after-pressing-play">My painted object is blank again after Play</a>; <a href="#paint-looks-soft-or-smeared-on-a-big-object-a-long-wall-a-floor-a-building-or-every-tool-looks-alike">Paint looks soft on a big object</a>; <a href="#painting-is-slow-on-a-detailed-model-or-a-big-brush-or-a-spray-stutters-on-one">Painting is slow on a detailed model</a>; <a href="#a-layers-stickers-select-or-adjust-button-is-missing-dimmed-or-greyed-out-add-delete-and-the-eyes-in-the-layers-panel-too">Layers, Stickers, Select or Adjust is missing or greyed out</a>; <a href="#toolbar-buttons-dont-respond-or-a-tap-on-one-paints-a-dot-often-only-at-some-window-shapes">Toolbar buttons don't respond</a>.</li>
+<li><strong>First-person games:</strong> <a href="#in-a-first-person-game-the-mouse-is-stuck-in-the-middle-and-the-toolbar-cant-be-clicked">The mouse is stuck in the middle of the screen</a>; <a href="#the-crosshair-finds-nothing-on-a-wall-the-brush-light-blinks-or-jumps-in-size-or-paint-and-paintballs-dont-land-there">Paint doesn't land where the crosshair points</a>.</li>
+<li><strong>Multiplayer:</strong> <a href="#multiplayer-isnt-set-up-no-network-prefab-is-set-or-host-and-join-greyed-out-playing-alone-even-after-installing-ngo">Multiplayer isn't set up, or Host and Join are greyed out</a>; <a href="#no-host-online-button-just-host-a-game">There's no Host Online button</a>; <a href="#the-host-hasnt-accepted-the-canvas--after-5-seconds--players-cant-draw-and-see-no-strokes-but-chat-works">Players can't draw: the host hasn't accepted the canvas</a>.</li>
+<li><strong>Game templates:</strong> <a href="#the-start-game-button-does-nothing">Start Game does nothing</a>; <a href="#after-adding-a-games-ui-clicking-the-canvas-does-nothing">Clicking the canvas does nothing after adding a game's UI</a>.</li>
+</ul>
 <h2 id="setup-and-installing">Setup and installing</h2>
 <h3 id="brush-shader-not-found">"Brush shader not found"</h3>
 <p><strong>Cause:</strong> <code>Runtime/Resources/EZPZDrawingKitBrush.shader</code> is missing, or was moved out of a <code>Resources</code> folder.</p>
@@ -57,44 +66,35 @@
 <p><strong>Cause:</strong> the UI kit compiles only when Unity's UI package (com.unity.ugui, which includes TextMeshPro in Unity 6) is installed.</p>
 <p><strong>Fix:</strong> check <strong>Package Manager → Unity Registry → Unity UI</strong>, and that you're on Unity 6 or newer.</p>
 <h3 id="package-manager-cant-install-a-package-the-manager-opened">Package Manager can't install a package the Manager opened</h3>
-<p><strong>Cause:</strong> <strong>Get Netcode for GameObjects</strong>, <strong>Get Online Rooms</strong> and <strong>Get Steam Support</strong> only open Package Manager (the kit never installs packages itself), and Package Manager shows its own error: usually no internet or, for Steam Support's Git URL, Git missing or not on your PATH.</p>
+<p><strong>Cause:</strong> <strong>Get Netcode for GameObjects</strong>, <strong>Get Online Rooms</strong> and <strong>Get Steam Support</strong> only open Package Manager (the kit doesn't install these itself), and Package Manager shows its own error: usually no internet or, for Steam Support's Git URL, Git missing or not on your PATH.</p>
 <p><strong>Fix:</strong></p>
 <ol>
 <li>Fix what Package Manager names. Restart Unity if you just installed Git.</li>
 <li>Install again. The kit finishes its setup once Unity has compiled the package.</li>
 </ol>
 <p><strong>Rooms Run On</strong> stays on Steam if you chose it; change it in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong> if you've changed your mind.</p>
-<h3 id="the-manager-keeps-coming-back-or-never-appears">The Manager keeps coming back, or never appears</h3>
-<p><strong>Cause:</strong> it opens by itself once per project.</p>
-<p><strong>Fix:</strong> open it any time with <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>. To see the first-run behavior again, delete the project's <code>UserSettings</code> folder (which also resets your other editor preferences for this project).</p>
 <h2 id="render-pipelines-and-graphics">Render pipelines and graphics</h2>
-<h3 id="the-demos-games-or-paint-tools-are-pink-built-in-or-hdrp-or-their-scenes-show-missing-scripts">The demos, games or paint tools are pink (Built-in or HDRP), or their scenes show missing scripts</h3>
-<p><strong>Cause:</strong> they're made in URP. In a Built-in or HDRP project their materials use URP's shaders (pink), their scenes hold URP's camera and light settings (shown as missing scripts), and a sprite uses URP's sprite material.</p>
+<h3 id="the-demos-games-or-paint-tools-are-pink-or-show-missing-scripts-built-in-or-hdrp-or-look-different-on-hdrp-than-on-urp">The demos, games or paint tools are pink or show missing scripts (Built-in or HDRP), or look different on HDRP than on URP</h3>
+<p><strong>Cause:</strong> they're made in URP. In a Built-in or HDRP project their materials use URP's shaders (pink), their scenes hold URP's camera and light settings (shown as missing scripts), and a sprite uses URP's sprite material. HDRP's lighting and exposure also work differently.</p>
 <p><strong>Fix:</strong> open <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong> and press <strong>Fit the Kit</strong> in the <strong>Render Pipeline</strong> step (again after updating the kit). It changes only the kit's own files:</p>
 <ul>
 <li>Moves the kit's materials to your pipeline's own lit or unlit shader, keeping textures, colors and see-through.</li>
 <li>Takes URP's settings out of the kit's scenes, and gives sprites Unity's own sprite material.</li>
 <li>In HDRP, gives each kit scene an <strong>HDRP Lighting</strong> Volume (fixed exposure; no tone mapping, bloom or fog; a sky in the scene's ambient colors; profiles in <code>Settings/HDRP</code>) and keeps each camera's background color, so the demos look as in URP. Change that Volume's exposure for a brighter or darker look.</li>
 </ul>
-<h3 id="the-template-looks-different-on-hdrp-than-on-urp">The template looks different on HDRP than on URP</h3>
-<p><strong>Cause:</strong> HDRP's lighting and exposure work differently.</p>
-<p><strong>Fix:</strong> press <strong>Fit the Kit</strong> in the Manager's <strong>Render Pipeline</strong> step: it gives each kit scene an <strong>HDRP Lighting</strong> Volume with an exposure and sky that show it as URP does. In your own scenes, adjust <strong>Fill Amount</strong> and your lights, or add a Volume with your own exposure settings.</p>
-<h3 id="shadows-are-too-strong-on-a-painted-object-mostly-hdrp">Shadows are too strong on a painted object (mostly HDRP)</h3>
-<p><strong>Fix:</strong> add <strong>Simple Stage Lighting</strong> to the scene and assign its <strong>Main Light</strong> and <strong>Stage Camera</strong>, or raise its <strong>Fill Amount</strong>. The Object Paint template has one.</p>
-<h3 id="the-backdrop-is-sky-instead-of-the-color-i-set-hdrp">The backdrop is sky instead of the color I set (HDRP)</h3>
-<p><strong>Cause:</strong> HDRP keeps its background on its own camera component.</p>
-<p><strong>Fix:</strong> <strong>Simple Stage Lighting</strong> sets it for you; otherwise set <strong>Background Type</strong> to Color on the camera.</p>
+<p>In your own HDRP scenes, adjust Simple Stage Lighting's <strong>Fill Amount</strong> and your lights, or add a Volume with your own exposure settings.</p>
+<h3 id="shadows-are-too-strong-on-a-painted-object-or-the-backdrop-is-sky-instead-of-the-color-i-set-mostly-hdrp">Shadows are too strong on a painted object, or the backdrop is sky instead of the color I set (mostly HDRP)</h3>
+<p><strong>Cause:</strong> HDRP keeps a camera's background on its own camera component.</p>
+<p><strong>Fix:</strong> add <strong>Simple Stage Lighting</strong> to the scene and assign its <strong>Main Light</strong> and <strong>Stage Camera</strong>: it softens shadows with a fill light (raise its <strong>Fill Amount</strong> for softer ones) and sets the backdrop color. The Object Paint template has one. Without it, set <strong>Background Type</strong> to Color on the camera.</p>
 <h3 id="the-3d-view-is-pink-dark-or-looks-wrong">The 3D view is pink, dark or looks wrong</h3>
-<p><strong>Cause:</strong> it copies your main camera and uses the scene's lights. Pink means the Canvas Prefab's material has no match for this render pipeline, and no lit shader was found.</p>
-<p><strong>Fix:</strong> check that your scene has a camera tagged MainCamera and a light.</p>
+<p><strong>Cause:</strong> it copies your main camera and uses the scene's lights (on Built-in and URP it adds its own light where they're too dim). Pink means the Canvas Prefab's material has no match for this render pipeline, and no lit shader was found.</p>
+<p><strong>Fix:</strong> check that your scene has a camera tagged MainCamera and, on HDRP, a light.</p>
 <h3 id="this-render-pipeline-couldnt-render-a-picture-of-the-object">"This render pipeline couldn't render a picture of the object"</h3>
 <p><strong>Cause:</strong> the pipeline refused the render request, usually because of a custom camera setup.</p>
 <p><strong>Fix:</strong> try the same scene with a plain camera. The game still works without pictures.</p>
-<h3 id="the-drawing-appears-upside-down-or-in-the-wrong-colors">The drawing appears upside down or in the wrong colors</h3>
-<p><strong>Fix:</strong> please report it, with your Unity version, render pipeline, graphics API (DirectX/Metal/Vulkan/OpenGL) and color space (Gamma/Linear).</p>
-<h3 id="a-picture-stack-picture-looks-upside-down-or-the-wrong-colors-in-the-view-screen">A Picture Stack picture looks upside down or the wrong colors in the view screen</h3>
-<p><strong>Cause:</strong> its slices are combined with <code>Graphics.DrawTexture</code>, which is tested on fewer setups than the rest of the kit. The reveal in the game doesn't use it.</p>
-<p><strong>Fix:</strong> please report it, with your render pipeline and platform.</p>
+<h3 id="the-drawing-or-a-picture-stack-picture-in-the-view-screen-appears-upside-down-or-in-the-wrong-colors">The drawing, or a Picture Stack picture in the view screen, appears upside down or in the wrong colors</h3>
+<p><strong>Cause:</strong> for a Picture Stack picture, its slices are combined with <code>Graphics.DrawTexture</code>, which is tested on fewer setups than the rest of the kit. The reveal in the game doesn't use it.</p>
+<p><strong>Fix:</strong> please report it, with your Unity version, render pipeline, platform, graphics API (DirectX/Metal/Vulkan/OpenGL) and color space (Gamma/Linear).</p>
 <h3 id="shader-error-in-lightmapindirectintegration-buffer-count-exceeding-hard-limit--on-glcore">"Shader error in 'LightmapIndirectIntegration': Buffer count exceeding hard limit ... (on glcore)"</h3>
 <p><strong>Cause:</strong> not the kit: Unity's GPU lightmapper doesn't compile on OpenGL Core (common on Linux). It doesn't affect your game.</p>
 <p><strong>Fix:</strong> to silence it, turn off <strong>Auto Generate</strong> in <strong>Window → Rendering → Lighting</strong> (or set the lightmapper to CPU), or move <strong>Vulkan</strong> above OpenGLCore in <strong>Player → Other Settings → Graphics APIs</strong> and restart.</p>
@@ -106,7 +106,7 @@
 <p><strong>Cause:</strong> by design. Settings assets (Canvas Settings, Canvas Paint Rules, Drawing Kit Network Settings) are <strong>defaults</strong>: a canvas reads them once when it starts, then works on its own copy.</p>
 <p><strong>Fix:</strong></p>
 <ul>
-<li>While the game runs, use the API (<code>SetPalette</code>, <code>SetColorMode</code>, <code>SetResolution</code>, <code>ApplyCanvasConfig</code>, <code>ApplyBrushConfig</code>...). Runtime changes are temporary; in multiplayer, the host's changes reach every client.</li>
+<li>While the game runs, use the API (<code>SetPalette</code>, <code>SetColorMode</code>, <code>SetResolution</code>, <code>ApplyCanvasConfig</code>, <code>ApplyPaintRules</code>...). Runtime changes are temporary; in multiplayer, the host's changes reach every client.</li>
 <li>While testing in the editor, the Draw Canvas inspector's <strong>Apply Inspector Settings</strong> button re-reads the assets on demand.</li>
 </ul>
 <p>Unity keeps asset changes made in Play mode after you stop, so edit presets outside Play mode.</p>
@@ -138,24 +138,16 @@
 <p><strong>Cause:</strong> screen UI. Unity draws every Screen Space Overlay canvas in the Scene view as a screen-sized frame, one unit per pixel, dwarfing your models. The <strong>Drawing Kit Toolbar</strong> and the <strong>Painter</strong>'s <strong>Brush Cursor</strong> each have one (the cursor's own keeps it on top, toolbar or not). The Game view isn't affected.</p>
 <p><strong>Fix:</strong> nothing is wrong. To hide them while you work, click the eye next to <strong>UI</strong> in the Scene view's <strong>Layers</strong> dropdown (top right).</p>
 <h2 id="making-things-paintable">Making things paintable</h2>
-<h3 id="what-gets-painted-when-i-pick-an-object">What gets painted when I pick an object?</h3>
-<p>You paint the object you pick:</p>
-<ul>
-<li>A <strong>model</strong> is painted whole: every visible mesh under it is joined into one surface. Pick a part to paint only that part.</li>
-<li>A <strong>UI image</strong> is painted on its own: what's inside it (buttons, texts) stays on top of the drawing and clickable.</li>
-</ul>
-<p>Either way, painted objects can't be inside each other. Check My Model says which applies, under <strong>Good to know</strong>.</p>
-<h3 id="select-a-3d-model-or-no-mesh-renderer-to-paint-on-from-make-selected-object-paintable">"Select a 3D model..." or "no Mesh Renderer to paint on" from Make Selected Object Paintable</h3>
+<h3 id="select-a-3d-model-or-has-no-mesh-to-paint-on-from-make-selected-object-paintable">"Select a 3D model..." or "has no mesh to paint on" from Make Selected Object Paintable</h3>
 <p><strong>Cause:</strong> nothing was selected, or the selection has no mesh.</p>
 <p><strong>Fix:</strong> select a static model; models in several parts are joined for you. Part of your UI (a panel under a Canvas) works too: a drawing canvas fills it (see "I made a UI panel paintable: what did it change?").</p>
 <h3 id="my-object-has-a-mesh-collider-next-to-its-box-collider-after-make-paintable">My object has a Mesh Collider next to its Box Collider after Make Paintable</h3>
 <p><strong>Cause:</strong> painting needs the mesh's own surface to find where the pointer is on the model; a box or sphere collider can't tell. The Mesh Collider is also a physics collider, so the object now collides as both.</p>
 <p><strong>Fix:</strong> usually nothing. If the extra collider matters for your game, put the object on a layer your physics ignores, or remove the other collider and let the Mesh Collider do both jobs.</p>
-<h3 id="painted-models-cant-be-inside-each-other">"Painted models can't be inside each other"</h3>
+<h3 id="painted-models-cant-be-inside-each-other-or-i-moved-a-painted-object-under-another-painted-object">"Painted models can't be inside each other", or I moved a painted object under another painted object</h3>
 <p><strong>Cause:</strong> Make Paintable paints the selected model with every visible mesh under it, joined into one. A part painted on its own would lose its painting when its parent is painted, and a part of a painted model has no mesh of its own left.</p>
 <p><strong>Fix:</strong> paint either the whole model or the parts you want, not both. To switch, use <strong>Remove Painting</strong> (Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager &gt; My Scenes) on the one that's paintable now, then paint the other. Painting the same model again is fine.</p>
-<h3 id="i-moved-a-painted-object-under-another-painted-object">I moved a painted object under another painted object</h3>
-<p>That's fine. Each keeps its own canvas and takes the pointer where it's on top; the tools and brush cursor follow whichever you point at. Only making the outer one paintable again is refused (painted objects can't be made inside each other).</p>
+<p>Moving a painted object under another painted object afterwards is fine. Each keeps its own canvas and takes the pointer where it's on top; the tools and brush cursor follow whichever you point at. Only making the outer one paintable again is refused.</p>
 <h3 id="too-many-to-join-and-unwrap-here">"too many to join and unwrap here"</h3>
 <p><strong>Cause:</strong> a model in parts has over 500,000 triangles. Joined parts need new UVs, and generating them would stop the editor for a long time.</p>
 <p><strong>Fix:</strong> select one part (it keeps its own UVs if they're good), or join and unwrap the model in your 3D tool.</p>
@@ -181,18 +173,12 @@
 <h3 id="the-canvas-on--isnt-the-shape-of-its-sprite-round-brushes-paint-ovals-on-a-sprite">"The canvas on '...' isn't the shape of its sprite": round brushes paint ovals on a sprite</h3>
 <p><strong>Cause:</strong> the sprite's Draw Canvas has another shape than its picture (the Sprite Renderer's picture was swapped for another shape, or the canvas resized by hand). Paint still lands under the pointer, stretched onto the sprite, so a round brush comes out as an oval.</p>
 <p><strong>Fix:</strong> in Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager &gt; My Scenes, select it and press Remove Painting, then use Make Selected Object Paintable on it again: its canvas takes the picture's shape.</p>
-<h3 id="a-painted-model-looks-darker-or-a-different-color-than-before">A painted model looks darker or a different color than before</h3>
-<p><strong>Cause:</strong> Make Selected Object Paintable keeps the main texture and the material's color (<code>_BaseColor</code>, <code>_Color</code> or <code>_UnlitColor</code>). Other textures or properties used for color (detail maps, vertex colors, a custom shader's tint) aren't drawn in, and a custom tint also keeps tinting the paint.</p>
+<h3 id="a-painted-model-looks-darker-a-different-color-or-white-instead-of-its-texture">A painted model looks darker, a different color, or white instead of its texture</h3>
+<p><strong>Cause:</strong> Make Selected Object Paintable keeps the main texture and the material's color (<code>_BaseColor</code>, <code>_Color</code> or <code>_UnlitColor</code>); a model with no texture starts from that color. Other textures or properties used for color (detail maps, vertex colors, a custom shader's tint) aren't drawn in, and a custom tint also keeps tinting the paint. A textured model whose mesh has no main UVs starts white.</p>
 <p><strong>Fix:</strong> edit <code>Starting Look.png</code> in the object's folder (<code>Assets/My Drawing Kit/Painted Objects/&lt;scene&gt;/&lt;object&gt;/</code>), or set <strong>Background</strong> to <strong>Image</strong> on the Draw Canvas and assign your own image. For a custom tint, set it to white on the material and give the canvas that color as its <strong>Background Color</strong>.</p>
-<h3 id="a-painted-model-is-white-instead-of-showing-its-texture">A painted model is white instead of showing its texture</h3>
-<p><strong>Cause:</strong> after Make Selected Object Paintable, a model starts white when its materials have no main texture or the mesh has no main UVs.</p>
-<p><strong>Fix:</strong> set <strong>Background</strong> to <strong>Image</strong> on the Draw Canvas and assign an image.</p>
 <h3 id="my-model-has-holes-or-disappears-from-some-sides">My model has holes, or disappears from some sides</h3>
 <p><strong>Cause:</strong> one-sided surfaces are drawn from the front only. Check My Model says "You can see through it from some sides".</p>
 <p><strong>Fix:</strong> use a material that draws both sides, or give the model thickness in your modeling tool.</p>
-<h3 id="check-my-model-says-its-uvs-havent-been-checked">Check My Model says "Its UVs haven't been checked"</h3>
-<p><strong>Cause:</strong> Read/Write is off in the model's import settings, and Unity won't show a script a mesh's data without it.</p>
-<p><strong>Fix:</strong> press <strong>Turn On Read/Write</strong> in the checklist. Make It Paintable turns it on anyway.</p>
 <h3 id="check-my-model-takes-a-long-time">Check My Model takes a long time</h3>
 <p><strong>Cause:</strong> it measures real UVs, and models with hundreds of thousands of triangles take a while: about 15 seconds for a million.</p>
 <p><strong>Fix:</strong> wait for it. It only runs when you choose a model or press <strong>Check Again</strong>.</p>
@@ -200,7 +186,7 @@
 <p><strong>Cause:</strong> Try Painting closes your scene while a copy of the model is painted, and opens it again when Play stops. A never-saved scene has no file to open again, so it would be lost.</p>
 <p><strong>Fix:</strong> <strong>File &gt; Save</strong> (give the scene a name), then press Try Painting again.</p>
 <p>With unsaved changes, Try Painting asks to <strong>Save And Try</strong> or <strong>Cancel</strong>: it never closes a scene without saving it, so nothing you added is lost.</p>
-<h3 id="try-painting-says-theres-no-model-to-paint-or-my-scene-didnt-come-back">Try Painting says there's no model to paint, or my scene didn't come back</h3>
+<h3 id="my-scene-didnt-come-back-after-try-painting">My scene didn't come back after Try Painting</h3>
 <p><strong>Cause:</strong> Try Painting closes your scene during a try-out and restores it when Play stops, which it can't if Unity closes meanwhile.</p>
 <p><strong>Fix:</strong> open your scene from the Project window: it was saved or left as you chose when you started. If you closed Unity during a try-out, also check the model's <strong>Read/Write</strong> and <strong>Generate Lightmap UVs</strong> import settings, which may have stayed on. The temporary folder deletes itself next time.</p>
 <h3 id="i-made-something-paintable-and-want-it-back-the-way-it-was">I made something paintable and want it back the way it was</h3>
@@ -226,51 +212,43 @@
 <p><strong>Cause:</strong> one Painter (the player's hand) serves every painted object. A second one (often a duplicated object, or a prefab that brings its own) would paint every stroke twice, so it turns itself off. Unity's start order decides which one paints; remove it and the other takes over.</p>
 <p><strong>Fix:</strong> delete the second Painter.</p>
 <h3 id="the-painter-does-nothing-no-paint-no-cursor-no-toolbar">The Painter does nothing: no paint, no cursor, no toolbar</h3>
-<p><strong>Cause:</strong> its <strong>Paints Only With A Tool</strong> is on and no Paint Tool is out, so the Painter is off until one is (Take Out).</p>
+<p><strong>Cause:</strong> its <strong>Paints Only With Tool</strong> is on and no Paint Tool is out, so the Painter is off until one is (Take Out).</p>
 <p><strong>Fix:</strong> take a tool out (<code>tool.TakeOut()</code>), or turn the setting off if your game doesn't use Paint Tools.</p>
 <h3 id="i-suddenly-cant-draw-or-my-strokes-are-invisible">I suddenly can't draw, or my strokes are invisible</h3>
 <p><strong>Cause:</strong> often the current tool: keyboard shortcuts switch tools (B brush, E eraser, G fill, J gradient, I eyedropper) and number keys pick colors. The eraser on a plain background looks like nothing happens.</p>
-<p><strong>Fix:</strong> check your current tool. Shortcuts pause while a text field has focus (uGUI, TextMeshPro or OnGUI), so your own text input should use one of those. Turn off <strong>Ignore While Typing</strong> only if you really want shortcuts during typing.</p>
+<p><strong>Fix:</strong> check your current tool.</p>
 <h3 id="painting-only-works-in-small-patches-and-the-view-doesnt-move-when-i-drag">Painting only works in small patches, and the view doesn't move when I drag</h3>
 <p><strong>Symptom:</strong> the brush cursor appears in odd places and orbiting seems dead. There may be no errors.</p>
 <p><strong>Cause:</strong> another camera draws the screen while clicks go through the main camera, so what you see and what you click don't line up. Model files often bring their own camera: <strong>Make Selected Object Paintable</strong> turns off cameras inside the model, but can't see one added later or elsewhere.</p>
 <p><strong>Fix:</strong> turn off extra cameras in the Hierarchy (inside your model too), or set the Painter's <strong>Looks Through</strong> to <strong>This Camera</strong> with the right camera. For good: turn off <strong>Import Cameras</strong> in the model's import settings.</p>
 <h2 id="keys-and-shortcuts">Keys and shortcuts</h2>
-<h3 id="a-key-does-two-things-or-changes-the-size-twice">A key does two things, or changes the size twice</h3>
-<p><strong>Cause:</strong> two keyboard shortcut components are in the scene (the Console warns about it), or your game uses the same key. The kit's keys go to the Painter without hiding them from your own input.</p>
-<p><strong>Fix:</strong> keep one <strong>Drawing Kit Shortcuts</strong> object and change the clashing key on it (or delete it to take no keys). Keys only work while the Painter is on, so putting the brush away (<code>painter.enabled = false</code>) frees them.</p>
-<h3 id="keys-like-e-r-g-or-1-9-change-the-brush-or-color-in-my-game-or-walking-back-with-s-picks-the-select-tool">Keys like E, R, G or 1-9 change the brush or color in my game, or walking back with S picks the Select tool</h3>
-<p><strong>Cause:</strong> the scene has <strong>Drawing Kit Shortcuts</strong>, the drawing app's keys (S Select Tool, 1 to 9 palette colors, [ and ] size), added by Add Keyboard Shortcuts or with the full-screen Drawing App. They clash with a first-person game's keys (the first-person menus warn).</p>
+<h3 id="a-key-does-two-things-or-changes-the-size-twice-or-keys-like-e-r-g-or-1-9-change-the-brush-or-color-in-my-game">A key does two things (or changes the size twice), or keys like E, R, G or 1-9 change the brush or color in my game</h3>
+<p><strong>Cause:</strong> the scene has <strong>Drawing Kit Shortcuts</strong>, the drawing app's keys (S Select Tool, 1 to 9 palette colors, [ and ] size), added by Add Keyboard Shortcuts or with the full-screen Drawing App. The kit's keys go to the Painter without hiding them from your own input, so they meet your game's keys (the first-person menus warn). Two keyboard shortcut components in one scene make every key act twice (the Console warns about it).</p>
 <p><strong>Fix:</strong> one of these:</p>
 <ul>
+<li>Keep one <strong>Drawing Kit Shortcuts</strong> object and change the clashing key on it.</li>
 <li>Delete the Drawing Kit Shortcuts object: painting and the toolbar keep working, and no keys are taken.</li>
-<li>Change its keys.</li>
-<li>Turn the Painter off while the player isn't painting (keys only work while it's on).</li>
+<li>Turn the Painter off while the player isn't painting (<code>painter.enabled = false</code>): keys only work while it's on.</li>
 </ul>
 <h3 id="jumping-space-or-the-mouse-wheel-stops-my-painting">Jumping (Space) or the mouse wheel stops my painting</h3>
 <p><strong>Cause:</strong> Space and the wheel are also the kit's view gestures (hold Space and drag to pan, the wheel to zoom), and painting waits while one is active.</p>
 <p><strong>Fix:</strong> with the Painter's <strong>Paints At</strong> set to Screen center (crosshair) or Along an object, they don't apply. When painting at the pointer with Space as a game key of yours, set the pan key to None: <code>painter.ViewGestures.PanKey = KeyCode.None</code> (or change it on the Drawing Kit Shortcuts object).</p>
-<h3 id="keyboard-shortcuts-dont-work-while-the-chat-is-selected">Keyboard shortcuts don't work while the chat is selected</h3>
-<p><strong>Cause:</strong> by design, so typing a guess doesn't switch tools.</p>
-<p><strong>Fix:</strong> click the canvas to leave the chat field.</p>
-<h3 id="holding-space-doesnt-type-a-space-in-chat--space-pans-while-typing">Holding Space doesn't type a space in chat / Space pans while typing</h3>
-<p><strong>Cause:</strong> the pan key (Space by default) pans only while no text field has focus. A custom field that still pans isn't a TextMeshPro or uGUI input field.</p>
-<p><strong>Fix:</strong> turn off <strong>View Gestures</strong> on the input bridge while your field is focused.</p>
+<h3 id="keyboard-shortcuts-dont-work-while-the-chat-is-selected-or-space-pans-while-i-type-in-my-own-text-field">Keyboard shortcuts don't work while the chat is selected, or Space pans while I type in my own text field</h3>
+<p><strong>Cause:</strong> by design, so typing a guess doesn't switch tools: shortcuts and the pan key (Space by default) pause while a uGUI, TextMeshPro or OnGUI text field has focus. A custom field that still pans isn't one of those.</p>
+<p><strong>Fix:</strong> click the canvas to leave the chat field. For your own text input, use one of those fields, or turn off <strong>View Gestures</strong> on the input bridge while your field is focused. Turn off <strong>Ignore While Typing</strong> only if you really want shortcuts during typing.</p>
 <h3 id="my-keys-changed-back-or-a-shortcut-uses-an-old-key-i-didnt-set">My keys changed back (or a shortcut uses an old key I didn't set)</h3>
 <p><strong>Cause:</strong> keys players change in <strong>Settings → Controls</strong> are saved on the device, and win over the Canvas Shortcuts component.</p>
 <p><strong>Fix:</strong> press <strong>Reset all</strong> there, or delete the PlayerPrefs key <code>EZPZ.DrawingKit.Shortcuts</code> (Edit → Clear All PlayerPrefs in the editor). With <strong>Allow Player Keys</strong> off, the component ignores saved keys.</p>
 <h3 id="a-shortcut-does-nothing-after-i-changed-my-input-actions">A shortcut does nothing after I changed my Input Actions</h3>
 <p><strong>Cause:</strong> the kit reads each action's first binding as the default key when the component is enabled.</p>
 <p><strong>Fix:</strong> after changing bindings from code, call <code>ReloadKeys()</code> on the Canvas Shortcuts component. Also check that the player didn't change that key (Settings → Controls shows it).</p>
-<h3 id="the-controls-tab-is-missing-from-settings">The Controls tab is missing from Settings</h3>
-<p><strong>Cause:</strong> it shows only on desktop, when the scene has an enabled <strong>Canvas Shortcuts</strong> component (either input version).</p>
 <h2 id="zoom-and-the-camera">Zoom and the camera</h2>
 <h3 id="the-mouse-wheel-or-pinch-doesnt-zoom-the-canvas">The mouse wheel or pinch doesn't zoom the canvas</h3>
 <p><strong>Check:</strong></p>
 <ul>
 <li>The canvas's <strong>UI Canvas Surface</strong> has <strong>Allow Zoom</strong> on (Max Zoom above 1).</li>
 <li>The input bridge (Input System or Legacy Input Bridge) has <strong>View Gestures</strong> on.</li>
-<li>The bridge's <strong>View Gesture Channel</strong> is the same asset as the Painter's (the menus set both to <code>Settings/Input/ViewGestures</code>).</li>
+<li>The bridge's <strong>View Channel</strong> is the same asset as the Painter's <strong>View Gesture Channel</strong> (the menus set both to <code>Settings/Input/ViewGestures</code>).</li>
 <li>The pointer is over the canvas, not a panel.</li>
 </ul>
 <p>World-space canvases don't zoom: on a 3D object, use <strong>Canvas Orbit Camera</strong>.</p>
@@ -292,30 +270,21 @@
 <p><strong>Fix:</strong> remove that component, or turn off your own script while painting.</p>
 <h3 id="the-view-turns-while-i-paint">The view turns while I paint</h3>
 <p><strong>Cause:</strong> your camera script reads the same mouse movement.</p>
-<p><strong>Fix:</strong> skip turning while <code>Painter.IsPainting</code> is true, or paint with Aim set to Screen Center so turning is how you paint.</p>
+<p><strong>Fix:</strong> skip turning while <code>Painter.IsPainting</code> is true, or set the Painter's <strong>Paints At</strong> to Screen center (crosshair) so turning is how you paint.</p>
 <h3 id="the-object-sits-behind-my-ui">The object sits behind my UI</h3>
 <p><strong>Fix:</strong> on the Canvas Orbit Camera, set <strong>Frame In</strong> to <strong>This Box</strong> and <strong>View Area</strong> to a UI rectangle covering the free part of the screen.</p>
 <h2 id="the-brush-cursor">The brush cursor</h2>
 <h3 id="the-brush-cursor-doesnt-show">The brush cursor doesn't show</h3>
 <p><strong>Check:</strong></p>
 <ul>
-<li><strong>It shows only over the canvas, while you may draw:</strong> turn off <strong>Only When Can Draw</strong> on the Brush Cursor to always show it.</li>
+<li><strong>It shows only over the canvas:</strong> where you may not draw, it shows a no-sign instead, or nothing with the Painter's <strong>Shows Where It Won't Paint</strong> (under Advanced) off.</li>
 <li><strong>The cursor is the Painter's:</strong> the scene needs a Painter with <strong>Show Cursor</strong> on (under Advanced) and its <strong>Pointer Position Channel</strong> set (Settings/Input/PointerPosition).</li>
 <li><strong>On phones and tablets</strong> it shows only while touching (<strong>Cursor On Phones</strong>).</li>
 <li><strong>The painted object needs its surface's Canvas set</strong> (the Console says so if it isn't).</li>
 </ul>
-<h3 id="the-brush-cursor-ring-is-missing-eraser-fill-and-eyedropper-show-no-cursor">The brush cursor ring is missing (eraser, fill and eyedropper show no cursor)</h3>
-<p><strong>Cause:</strong> in your own UI, an object with a <strong>Ring Graphic</strong> has no <strong>Canvas Renderer</strong>, so it draws nothing (the brush still shows its color dot).</p>
-<p><strong>Fix:</strong> add a <strong>Canvas Renderer</strong> to every object with a Ring Graphic.</p>
 <h3 id="the-brush-outline-doesnt-show-on-a-3d-object">The brush outline doesn't show on a 3D object</h3>
 <p><strong>Cause:</strong> the cursor shader was removed from the build (the outline shows as a flat ring, or not at all).</p>
 <p><strong>Fix:</strong> keep <code>Resources/EZPZDrawingKitSurfaceCursor.shader</code> in the project. Report it if it only fails on one render pipeline.</p>
-<h3 id="the-mouse-pointer-disappears-over-the-canvas">The mouse pointer disappears over the canvas</h3>
-<p><strong>Cause:</strong> on purpose: the Brush Cursor replaces it there.</p>
-<p><strong>Fix:</strong> turn off <strong>Hide System Cursor</strong> on the Brush Cursor to keep both.</p>
-<h3 id="the-brush-cursor-is-bigger-than-what-one-click-paints-crayon-charcoal-confetti-stipple">The brush cursor is bigger than what one click paints (Crayon, Charcoal, Confetti, Stipple)</h3>
-<p><strong>Cause:</strong> the brush's stamps turn (Rotation Random) or scatter (Position Jitter) at random, so no cursor can know where the next lands. The cursor shows everywhere it can land instead, and the stamp always lands inside it.</p>
-<p><strong>Fix:</strong> nothing to fix. For a cursor exactly the stamp's shape, set the brush's Rotation to None, Follow The Stroke or Fixed, and its Position Jitter to 0.</p>
 <h3 id="the-paint-looks-a-little-wider-than-the-brush-cursor-on-a-big-object">The paint looks a little wider than the brush cursor on a big object</h3>
 <p><strong>Cause:</strong> paint lands in the object's canvas texels. On a big object with a small canvas (a 6 m wall), one texel is several screen pixels, so a small dot fills a few whole texels and shows softly round them. The cursor shows the stamp exactly.</p>
 <p><strong>Fix:</strong> raise the object's canvas <strong>Resolution</strong>, or split the big object into smaller painted pieces.</p>
@@ -326,118 +295,52 @@
 <h3 id="the-painter-on--has-no-palette--the-canvas-paint-rules-of--say-colors-its-own-but-have-no-palette">"The Painter on '...' has no Palette" / "The Canvas Paint Rules of '...' say Colors: Its Own but have no Palette"</h3>
 <p><strong>Cause:</strong> the player's colors are the <strong>Palette</strong> on the scene's <strong>Painter</strong>; a painted object has its own only with <strong>Colors: Its Own</strong> in its Canvas Paint Rules. One of them is empty, so no swatches show (or the object falls back to the player's).</p>
 <p><strong>Fix:</strong> assign a palette (the kit's is Palettes/Party) on the Painter or the object's rules, or set the object's Colors back to <strong>The Player's</strong>. Turning on Override Preset on a Draw Canvas starts from the preset's values.</p>
-<h3 id="one-object-paints-with-another-brush-or-color-than-the-one-i-picked">One object paints with another brush or color than the one I picked</h3>
-<p><strong>Cause:</strong> that object's <strong>Canvas Paint Rules</strong> are its rules: its <strong>Brushes</strong> list (only those work on it) and a locked palette. Each stroke is painted as the object allows; your choice on the Painter stays for the next object. Brush sizes are the Painter's alone.</p>
-<p><strong>Fix:</strong> add the brush to the object's Brushes list, or set its Color Mode to Free.</p>
-<h3 id="-doesnt-take-the-brush--its-canvas-paint-rules--brushes-so-it-paints-with--instead">"'...' doesn't take the brush '...' (its Canvas Paint Rules &gt; Brushes), so it paints with '...' instead"</h3>
-<p><strong>Cause:</strong> a painted object was handed a brush its <strong>Canvas Paint Rules</strong> don't allow (Brushes: Only These). The Brush Picker never offers one, so it came from a <strong>Paint Tool</strong>'s Brushes, a <strong>Hit Painter</strong> or <strong>Paint Burst</strong>'s Brush, or code (<code>painter.SetBrush</code>). The object paints with its first allowed brush, so the paint looks wrong (a marker's crisp line comes out as chalk; a paint ball's splat as grainy dots).</p>
-<p><strong>Fix:</strong> add the brush to the rules' brush list, or give the tool a brush the rules take.</p>
-<h3 id="the-brush-is-a-different-size-on-a-flat-canvas-than-on-objects-in-the-world">The brush is a different size on a flat canvas than on objects in the world</h3>
-<p><strong>Cause:</strong> that's how sizes work: centimeters on objects in the world (the Painter's Smallest and Largest Size In World), the canvas's own pixels on a flat canvas on the screen (Smallest and Largest Size On Screen). The player's one size means each in its place.</p>
-<p><strong>Fix:</strong> set both ranges on the Painter to suit your game.</p>
+<h3 id="one-object-paints-with-another-brush-or-color-than-the-one-i-picked---doesnt-take-the-brush--its-canvas-paint-rules--brushes-so-it-paints-with--instead">One object paints with another brush or color than the one I picked / "'...' doesn't take the brush '...' (its Canvas Paint Rules &gt; Brushes), so it paints with '...' instead"</h3>
+<p><strong>Cause:</strong> that object's <strong>Canvas Paint Rules</strong> are its rules: its <strong>Brushes</strong> list (only those work on it) and a locked palette. Each stroke is painted as the object allows, with its first allowed brush in place of one it doesn't take; your choice on the Painter stays for the next object. Brush sizes are the Painter's alone. A brush can also be handed over by a <strong>Paint Tool</strong>'s Brushes, a <strong>Hit Painter</strong> or <strong>Paint Burst</strong>'s Brush, or code (<code>painter.SetBrush</code>), and the paint then looks wrong (a marker's crisp line comes out as chalk; a paint ball's splat as grainy dots).</p>
+<p><strong>Fix:</strong> add the brush to the object's Brushes list (or give the tool a brush the rules take), or set its Color Mode to Free.</p>
 <h3 id="pixel-art-lines-come-out-two-pixels-thick">Pixel art lines come out two pixels thick</h3>
 <p><strong>Cause:</strong> the Painter's <strong>Smallest Size On Screen</strong> is above 1 (brush sizes live on the Painter, the same for every canvas it paints).</p>
 <p><strong>Fix:</strong> for a pixel-art game, set it to 1 (and <strong>Largest Size On Screen</strong> to about 8).</p>
-<h3 id="the-pixel-grid-doesnt-show">The pixel grid doesn't show</h3>
-<p><strong>Cause:</strong> it shows only on a canvas with <strong>Pixel Art</strong> on, once its pixels are big enough on screen (from 6 screen pixels per canvas pixel; Pixel Grid → Show From Pixel Size). The player may also have turned it off.</p>
-<p><strong>Fix:</strong> zoom in on a big canvas. The grid button by the zoom buttons (outlined while on) or the ' key turns it back on; the device remembers the choice.</p>
-<h3 id="soft-brush-edges-create-colors-that-arent-in-my-locked-palette">Soft brush edges create colors that aren't in my locked palette</h3>
-<p><strong>Cause:</strong> expected: soft edges blend.</p>
-<p><strong>Fix:</strong> for pixel-perfect palette colors, give the brushes players use a <strong>Round</strong> tip with <strong>Hardness</strong> 1 in the Brush Library (each brush has its own Hardness), and allow only those in the Canvas Paint Rules.</p>
 <h3 id="fill-leaves-a-thin-light-ring-along-the-lines">Fill leaves a thin light ring along the lines</h3>
 <p><strong>Cause:</strong> brush edges are soft, so the pixels between a line and the filled area are blends the fill stops at.</p>
 <p><strong>Fix:</strong> <strong>Fill Expand</strong> (Canvas Settings, default 2 pixels) grows the fill under those edges: raise it for very soft brushes, or set 0 to turn it off. It never paints over a line's solid core, so thin lines stay. The value syncs from the host.</p>
-<h3 id="fill-paints-stripes-dots-or-another-pattern-instead-of-a-solid-color">Fill paints stripes, dots or another pattern instead of a solid color</h3>
-<p><strong>Cause:</strong> the fill and gradient tools use the selected brush's <strong>Pattern</strong> (Brushes.md), and picking a brush while the fill tool is on keeps the fill tool.</p>
-<p><strong>Fix:</strong> pick a brush without a pattern (Brush, Marker...) for solid fills. To keep players from pattern fills, leave the pattern brushes out of the object's allowed brushes (Canvas Paint Rules) or the Painter's Brushes Allowed.</p>
 <h3 id="the-brush--has-pattern-custom-but-no-pattern-texture">"The brush '...' has Pattern: Custom but no Pattern Texture"</h3>
 <p><strong>Cause:</strong> the brush's Pattern is Custom with no texture assigned, so it paints without a pattern.</p>
 <p><strong>Fix:</strong> assign a <strong>Pattern Texture</strong> in the Brush Library, or pick one of the kit's patterns.</p>
-<h3 id="a-brush-stops-painting-partway-through-a-long-stroke-or-goes-streaky-or-patchy">A brush stops painting partway through a long stroke, or goes streaky or patchy</h3>
-<p><strong>Cause:</strong> the brush runs out of paint: its <strong>Runs Out</strong> is on (Brushes.md, Running Out; no kit brush has it on). It paints solid for Solid For of Lasts For brush widths, then breaks up and stops.</p>
-<p><strong>Fix:</strong> start a new stroke to refill it, raise <strong>Lasts For</strong> for longer strokes, or turn Runs Out off on your copy of the brush.</p>
 <h3 id="a-tap-with-the-roller-or-a-flat-or-custom-brush-that-follows-the-stroke-paints-nothing">A tap with the Roller (or a flat or custom brush that follows the stroke) paints nothing</h3>
 <p><strong>Cause:</strong> a long tip turned with the stroke waits until the stroke moves, so its first print lies across the way it goes. A tap has no direction.</p>
 <p><strong>Fix:</strong> move while the button is down. For a print on a tap, set the brush's Rotation to None or Fixed, or use a round tip.</p>
 <h3 id="lines-lag-behind-my-pen-or-feel-floaty">Lines lag behind my pen or feel floaty</h3>
 <p><strong>Cause:</strong> the preset's <strong>Smoothing</strong>.</p>
 <p><strong>Fix:</strong> lower it (0 = raw input) for quick sketching brushes.</p>
-<h3 id="pen-pressure-does-nothing">Pen pressure does nothing</h3>
+<h3 id="pen-pressure-does-nothing-or-apple-pencil-has-no-pressure-in-an-ipad-browser">Pen pressure does nothing, or Apple Pencil has no pressure in an iPad browser</h3>
 <p><strong>Cause:</strong> one of these:</p>
 <ul>
 <li><strong>The brush ignores pressure:</strong> the preset needs <strong>Pressure To Size</strong> or <strong>Pressure To Flow</strong> above 0. Round ignores pressure by default: try the Pencil brush.</li>
 <li><strong>The device reports none:</strong> pens report it through the Input System (<code>&lt;Pointer&gt;/pressure</code>); most phones and every mouse report full pressure. With the legacy Input Manager, touch pressure comes from <code>Touch.pressure</code>.</li>
-<li><strong>Your own Pointer Position action is a Value action:</strong> see "Clicks land where I last touched" below.</li>
 <li><strong>The platform:</strong> pens only report pressure on Windows, Android and iOS, where Unity's Input System supports them (its Supported Devices reference: Windows, UWP, Android, iOS). On macOS, Linux and in web builds it has no Pen device, so a tablet or stylus works as a mouse or touch, at full pressure (Window &gt; Analysis &gt; Input Debugger shows no Pen). This is Unity's limit, in the editor and in builds; nothing in your project turns it on.</li>
 </ul>
 <p><strong>Fix:</strong> set Pressure To Size or Pressure To Flow above 0, and test with a pen on a platform that reports pressure.</p>
-<h3 id="apple-pencil-has-no-pressure-in-an-ipad-browser">Apple Pencil has no pressure in an iPad browser</h3>
-<p><strong>Cause:</strong> Safari sees the pencil's pressure, but it doesn't reach the kit, so every stroke is at full pressure.</p>
-<p><strong>Fix:</strong> none in a browser. A native iPad (iOS) build reports pen pressure.</p>
-<h3 id="clicks-land-where-i-last-touched-or-a-menu-closes-when-i-click-inside-it-a-laptop-with-a-touch-screen-or-pen">Clicks land where I last touched, or a menu closes when I click inside it (a laptop with a touch screen or pen)</h3>
-<p><strong>Cause:</strong> the <strong>Pointer Position</strong> on the Input Action Event Bridge is your own <strong>Value</strong> action. Bound to every pointer, a
-Value action follows the device farthest from the screen's bottom-left corner. After one touch, the mouse no longer moves
-the kit's pointer, and a pen's pressure never arrives.</p>
-<p><strong>Fix:</strong> set that action's <strong>Action Type</strong> to <strong>Pass Through</strong>, as the kit's own is. It then follows the device that moved
-last.</p>
-<h3 id="the-color-picker-button-is-missing">The color picker button is missing</h3>
-<p><strong>Cause:</strong> the canvas only allows palette colors (Color Mode = Locked To Palette), and the picker's <strong>When Color Locked</strong> is <strong>Hide Button</strong>.</p>
-<p><strong>Fix:</strong> set it to <strong>Snap To Palette</strong> to keep the picker and snap picks to the palette.</p>
-<h3 id="the-gradient-button-or-the-second-color-circle-is-missing">The gradient button or the second color circle is missing</h3>
-<p><strong>Cause:</strong> both show only where the painted object allows the gradient: <strong>Enable Gradient</strong> in its Canvas Paint Rules → Tools (a networked object takes the host's rules). The circle also hides with the whole color button when colors are locked to a palette and the Color Picker's <strong>When Color Locked</strong> is Hide Button.</p>
-<p><strong>Fix:</strong> turn on Enable Gradient. Where the circle is hidden, X still swaps the colors.</p>
-<h3 id="clone-paints-nothing-or-copies-the-wrong-place">Clone paints nothing, or copies the wrong place</h3>
-<p><strong>Cause:</strong> with no source yet, Clone's first press only sets where it copies from. The first stroke after a new source fixes the source-to-brush distance for every later stroke.</p>
-<p><strong>Fix:</strong> Alt+click (or Set Source on the toolbar, then a tap) to pick a new source; the ring with a cross shows it. Start the first stroke where you want the copy to begin.</p>
-<p>On 3D painted objects, Clone paints as a plain brush.</p>
-<h3 id="the-import-palette-button-is-missing">The Import Palette button is missing</h3>
-<p><strong>Cause:</strong> only players the game mode's <strong>Palette Import</strong> setting allows see it (default: the room owner), and only in the lobby when room settings are locked during games.</p>
-<h3 id="lospec-has-no-palette-called--or-couldnt-reach-lospec">"Lospec has no palette called ..." or "Couldn't reach Lospec"</h3>
+<h3 id="lospec-has-no-palette-called--or-couldnt-reach-lospec--pasting-into-the-palette-box-doesnt-work-in-a-webgl-build">"Lospec has no palette called ..." or "Couldn't reach Lospec" / pasting into the palette box doesn't work in a WebGL build</h3>
 <p><strong>Fix:</strong></p>
 <ul>
 <li>Check the name on lospec.com (the name from the palette's address, like <code>endesga-32</code>).</li>
-<li>In WebGL builds the browser may block the download: open the palette on lospec.com, copy its hex codes and paste them into the box.</li>
+<li>In WebGL builds the browser may block the download: open the palette on lospec.com, copy its hex codes and paste them into the box. Unity's WebGL text fields can't always read the system clipboard: if pasting doesn't work, type the hex codes, or use the desktop build.</li>
 <li>If it says Lospec downloads need the Web Request module, enable <strong>Package Manager → Built-in → Unity Web Request</strong>.</li>
 </ul>
-<h3 id="pasting-into-the-palette-box-doesnt-work-in-a-webgl-build">Pasting into the palette box doesn't work in a WebGL build</h3>
-<p><strong>Cause:</strong> Unity's WebGL text fields can't always read the system clipboard.</p>
-<p><strong>Fix:</strong> type the hex codes, or use the desktop build.</p>
 <h2 id="layers-stickers-selection-and-adjust">Layers, stickers, selection and Adjust</h2>
-<h3 id="the-layers-button-doesnt-show">The Layers button doesn't show</h3>
-<p><strong>Cause:</strong> it hides where <strong>Canvas Paint Rules &gt; Enable Layers</strong> is off (the kit's example games turn it off), and where <strong>Canvas Settings &gt; Max Layers</strong> is 1.</p>
-<h3 id="add-delete-or-the-eyes-in-the-layers-panel-are-greyed-out">Add, Delete or the eyes in the Layers panel are greyed out</h3>
-<p><strong>Cause:</strong> online, this player's <strong>Layer Permission</strong> (on the Networked Canvas) doesn't allow changing layers; they can still pick a layer and paint on it. Also, Add and Duplicate grey out at <strong>Max Layers</strong>, Delete with only one layer, and Merge Down on the bottom layer.</p>
+<h3 id="a-layers-stickers-select-or-adjust-button-is-missing-dimmed-or-greyed-out-add-delete-and-the-eyes-in-the-layers-panel-too">A Layers, Stickers, Select or Adjust button is missing, dimmed or greyed out (Add, Delete and the eyes in the Layers panel too)</h3>
+<p><strong>Cause:</strong></p>
+<ul>
+<li><strong>Missing:</strong> the painted object's <strong>Canvas Paint Rules</strong> turn it off (<strong>Enable Layers</strong>, <strong>Enable Stickers</strong>, <strong>Enable Selection</strong> or <strong>Enable Adjust</strong>; the kit's example games turn layers and stickers off). Layers also hide where <strong>Canvas Settings &gt; Max Layers</strong> is 1, Stickers when the Sticker Library lists no sets, and Select online when this player's <strong>Selection Permission</strong> doesn't allow it (Host Only by default, on the Networked Canvas).</li>
+<li><strong>Select hidden or dimmed:</strong> selection works only on a Drawing Canvas (UI), since its box and handles are drawn in Unity UI. Objects in the world (models, floors, a Drawing Board, sprites) take no Select: the toolbar hides it where nothing in the scene takes it, and dims it while the brush is on such an object.</li>
+<li><strong>Greyed out:</strong> online, this player's <strong>Adjust Permission</strong> (Host Only by default; separate from Clear Permission) or <strong>Layer Permission</strong> (on the Networked Canvas) doesn't allow it; without Layer Permission they can still pick a layer and paint on it. Add and Duplicate also grey out at <strong>Max Layers</strong>, Delete with only one layer, and Merge Down on the bottom layer.</li>
+</ul>
+<p><strong>Fix:</strong> turn the switch on in the object's Canvas Paint Rules, or change the permission on its Networked Canvas (Permissions). For selection on a board in your world, use a Drawing Canvas (UI) on a world-space canvas.</p>
 <h3 id="the-drawing-turned-dark-or-see-through">The drawing turned dark or see-through</h3>
 <p><strong>Cause:</strong> the background is hidden: the Background row's eye in the Layers panel (or <code>SetBackgroundVisible(false)</code>). Nothing is under the layers, so what's behind the drawing shows, and saved pictures are see-through there.</p>
 <p><strong>Fix:</strong> tap the eye again.</p>
-<h3 id="a-layer-and-what-was-painted-on-it-vanished">A layer, and what was painted on it, vanished</h3>
-<p><strong>Cause:</strong> the player who added it pressed Undo (their undo takes back their own steps, adding a layer included), or someone deleted or merged it.</p>
-<p><strong>Fix:</strong> Redo, or the deleter's Undo, brings it back with its paint.</p>
-<h3 id="a-stroke-on-a-layer-disappears-for-other-players">A stroke on a layer disappears for other players</h3>
-<p><strong>Cause:</strong> the host refused it: Enable Layers is off on the host's object (the Console says "Layers are off on this canvas").</p>
-<p><strong>Fix:</strong> use the same Canvas Paint Rules on the host and the players.</p>
-<h3 id="the-stickers-button-doesnt-show">The Stickers button doesn't show</h3>
-<p><strong>Cause:</strong> it hides when the painted object's <strong>Canvas Paint Rules &gt; Enable Stickers</strong> is off (the kit's example games turn it off), when those rules' <strong>Sticker Library</strong> field is empty (turn Enable Stickers off and on again to fill in the kit's), and when the Sticker Library lists no sets.</p>
-<h3 id="a-sticker-is-missing-from-a-loaded-painting">A sticker is missing from a loaded painting</h3>
-<p><strong>Cause:</strong> saved paintings name stickers by set and name ("Food/Pizza"). If the set was removed from the Sticker Library, or the sticker renamed, it draws nothing, and the Console says so once.</p>
-<p><strong>Fix:</strong> put the set back in the library's list (Stickers.md).</p>
-<h3 id="the-select-menu-doesnt-show-or-is-dimmed">The Select menu doesn't show, or is dimmed</h3>
-<p><strong>Cause:</strong> selection works only on a Drawing Canvas (UI), since its box and handles are drawn in Unity UI. Objects in the world (models, floors, a Drawing Board, sprites) take no Select: the toolbar hides it where nothing in the scene takes it, and dims it while the brush is on such an object. It's also off where <strong>Canvas Paint Rules &gt; Enable Selection</strong> is off, and online when this player's <strong>Selection Permission</strong> doesn't allow it (Host Only by default, on the Networked Canvas).</p>
-<p><strong>Fix:</strong> for selection on a board in your world, use a Drawing Canvas (UI) on a world-space canvas.</p>
-<h3 id="a-finished-selection-disappears-for-other-players">A finished selection disappears for other players</h3>
-<p><strong>Cause:</strong> the host refused it: the player's Selection Permission doesn't allow it, or the object's Enable Selection is off on the host. The Console says which.</p>
-<h3 id="the-adjust-button-is-greyed-out-or-missing">The Adjust button is greyed out, or missing</h3>
-<p><strong>Cause:</strong></p>
-<ul>
-<li><strong>Greyed out:</strong> this player's <strong>Adjust Permission</strong> doesn't allow it (Host Only by default; Networked Canvas → Permissions). It's separate from Clear Permission.</li>
-<li><strong>Missing:</strong> the painted object's Canvas Paint Rules turn <strong>Enable Adjust</strong> off.</li>
-</ul>
-<h3 id="the-painting-changed-color-then-went-back">The painting changed color, then went back</h3>
-<p><strong>Cause:</strong> Adjust Painting previews on your screen while the sliders move; nothing changes for anyone until <strong>Apply</strong>. Closing the panel without Apply puts it back.</p>
-<p><strong>Fix:</strong> press <strong>Apply</strong> to keep it. After Apply, its maker's Undo takes it back for everyone.</p>
 <h2 id="undo">Undo</h2>
-<h3 id="undo-takes-a-moment-online">Undo takes a moment online</h3>
-<p><strong>Cause:</strong> expected: undo, redo and clear are confirmed by the server, so everyone stays in sync.</p>
 <h3 id="undo-doesnt-take-back-a-whole-press-or-does-nothing-where-i-aim">Undo doesn't take back a whole press, or does nothing where I aim</h3>
 <p><strong>Cause:</strong> with the Painter's <strong>Shared Undo</strong> on (the default), Undo takes back the player's last press on every object it painted, wherever they aim, alone and online (each object's host takes its part back, under the host's permissions). With Shared Undo off, each object undoes on its own: aim at it first.</p>
 <p>A press is one step per object, however many strokes it made there (a spray carried off and back, a long stroke split in two). <strong>Max Undo Steps</strong> counts presses; older ones are baked in whole.</p>
@@ -445,11 +348,6 @@ last.</p>
 <h3 id="undo-hitches-on-a-canvas-with-many-strokes">Undo hitches on a canvas with many strokes</h3>
 <p><strong>Cause:</strong> Undo redraws strokes from the last saved copy of the canvas. Spray held for a long time counts as a lot of paint, and gets a copy of its own.</p>
 <p><strong>Fix:</strong> raise <strong>Undo Checkpoints</strong> in Canvas Settings: it sets how often copies are made (older copies keep only what changed, so they're small), and more means smoother undo. <strong>Max Undo Steps</strong> limits how many presses can ever need redrawing. 0 Undo Checkpoints redraws everything.</p>
-<h3 id="undo-doesnt-take-back-the-painting-that-was-loaded">Undo doesn't take back the painting that was loaded</h3>
-<p><strong>Cause:</strong> expected: loaded paint is pinned, so no player's undo reaches it. The host can always Clear.</p>
-<p><strong>Fix:</strong> to let the host undo it, set <strong>Loaded Paint Undone By</strong> to <strong>The Host</strong> on its Saved Painting. It applies when the server loads the painting, so host again after changing it.</p>
-<h3 id="undo-after-loading-takes-back-someone-elses-strokes">Undo after loading takes back someone else's strokes</h3>
-<p><strong>Cause:</strong> expected on a canvas painted alone: everything on it is the player's, including strokes others painted in the online game the save came from. Online, each player still undoes only their own.</p>
 <h2 id="painting-3d-objects">Painting 3D objects</h2>
 <h3 id="painting-on-a-3d-object-does-nothing-or-paints-in-one-corner-of-the-texture">Painting on a 3D object does nothing, or paints in one corner of the texture</h3>
 <p><strong>Cause:</strong> the mesh needs <strong>Read/Write</strong> on (without it, Unity can't report where the pointer hit) and a <strong>Mesh Collider</strong>.</p>
@@ -465,11 +363,9 @@ last.</p>
 <h3 id="the-object-stays-white-or-plain-even-though-strokes-are-drawn">The object stays white or plain even though strokes are drawn</h3>
 <p><strong>Cause:</strong> the material has no texture slot the surface knows. Built-in (<code>_MainTex</code>), URP (<code>_BaseMap</code>), HDRP Lit (<code>_BaseColorMap</code>) and HDRP Unlit (<code>_UnlitColorMap</code>) are covered.</p>
 <p><strong>Fix:</strong> add its property to <strong>Texture Properties</strong> on the Mesh Canvas Surface.</p>
-<h3 id="paint-shows-up-in-two-places-on-my-model">Paint shows up in two places on my model</h3>
+<h3 id="paint-shows-up-in-two-places-on-my-model--uv-channel-is-1-but-the-mesh-has-no-second-uv-set">Paint shows up in two places on my model / "UV Channel is 1, but the mesh has no second UV set"</h3>
 <p><strong>Cause:</strong> the model's UVs overlap (a mirrored or shared unwrap).</p>
-<p><strong>Fix:</strong> fix the unwrap, or turn on <strong>Generate Lightmap UVs</strong> in the model's import settings and set <strong>UV Channel</strong> to 1 on the Mesh Canvas Surface.</p>
-<h3 id="uv-channel-is-1-but-the-mesh-has-no-second-uv-set">"UV Channel is 1, but the mesh has no second UV set"</h3>
-<p><strong>Fix:</strong> turn on <strong>Generate Lightmap UVs</strong> in the model's import settings and press Apply.</p>
+<p><strong>Fix:</strong> fix the unwrap, or turn on <strong>Generate Lightmap UVs</strong> in the model's import settings, press Apply, and set <strong>UV Channel</strong> to 1 on the Mesh Canvas Surface. The message means UV Channel is 1 before Generate Lightmap UVs is on: turn it on and press Apply.</p>
 <h3 id="paint-on-a-model-looks-very-blurry-or-blocky">Paint on a model looks very blurry or blocky</h3>
 <p><strong>Cause:</strong> its UVs use very little of the texture: Unity's default <strong>Calculate</strong> margin for Generate Lightmap UVs can shrink a whole model to under 1% of it.</p>
 <p><strong>Fix:</strong> use <strong>Make Selected Object Paintable</strong>, which sets this for you. By hand: in the model's import settings, set <strong>Margin Method</strong> to <strong>Manual</strong> and <strong>Pack Margin</strong> to 4, and press Apply. <strong>Check This Mesh</strong> on the Mesh Canvas Surface shows how much of the texture is used.</p>
@@ -482,18 +378,12 @@ last.</p>
 <h3 id="paint-comes-out-stretched-on-an-object-i-scaled">Paint comes out stretched on an object I scaled</h3>
 <p><strong>Cause:</strong> the surface brush reads an object's shape (its scale each way) when painting on it starts, which keeps a round brush round on a plane stretched into a wall. Scaling it while playing, or scaling a skinned model unevenly (its bones scale it), isn't followed, so paint stretches.</p>
 <p><strong>Fix:</strong> scale the object before Play, or after changing its scale, call <code>meshCanvasSurface.SetMesh(mesh)</code> with the same mesh to measure again. Model a skinned model at its real proportions.</p>
-<h3 id="the-size-slider-or-the-scroll-wheel-makes-a-3d-brush-huge">The size slider or the scroll wheel makes a 3D brush huge</h3>
-<p><strong>Cause:</strong> on an object in the world, sizes are centimeters; the slider and the wheel stop at the Painter's <strong>Smallest Size In World</strong> and <strong>Largest Size In World</strong>.</p>
-<p><strong>Fix:</strong> set those two on the Painter, or on each Paint Tool (the Paint First Person demo's spray can uses 15 to 120 cm).</p>
 <h3 id="fill-only-colors-part-of-my-model">Fill only colors part of my model</h3>
 <p><strong>Cause:</strong> on a 3D object a fill stays on one UV island (one piece of the unwrap), bounded by lines as usual.</p>
 <p><strong>Fix:</strong> fill the other pieces too, or use a model with fewer islands.</p>
 <h3 id="my-stroke-has-a-visible-cut-or-gap-along-a-line-on-the-model">My stroke has a visible cut or gap along a line on the model</h3>
-<p><strong>Check:</strong></p>
-<ul>
-<li><strong>A stroke lifts where one step jumps far across the object</strong> (a fast flick, a handle in front of the body behind it): raise the Painter's <strong>Max Jump</strong>.</li>
-<li><strong>A fill stays on its own piece of the unwrap:</strong> choose or unwrap models with seams out of sight.</li>
-</ul>
+<p><strong>Cause:</strong> a stroke lifts where one step jumps far across the object (a fast flick, a handle in front of the body behind it).</p>
+<p><strong>Fix:</strong> raise the Painter's <strong>Max Jump</strong>.</p>
 <h3 id="a-stroke-paints-a-ring-all-the-way-around-my-object">A stroke paints a ring all the way around my object</h3>
 <p><strong>Cause:</strong> a stroke crossed a seam where one UV island meets itself (such as a label-style unwrap of a cylinder), and something kept it from lifting the brush. The kit detects this by comparing how far a step moves in the texture and on the model.</p>
 <p><strong>Fix:</strong> if you call <strong>ContinueStroke</strong> from your own input code on a mesh, use <strong>TryGetStrokePoint</strong> on the surface and call <strong>BreakStroke</strong> when it says so.</p>
@@ -512,23 +402,9 @@ last.</p>
 <h3 id="paint-stops-at-the-edge-of-a-beam-frame-or-other-part-on-a-3d-model">Paint stops at the edge of a beam, frame or other part on a 3D model</h3>
 <p><strong>Cause:</strong> the parts are separate pieces of the mesh, and either the Painter's <strong>Crosses Gaps</strong> is off (paint stays on the piece it lands on: the brush cursor shows that piece alone), or the part sits further above the surface than half the brush's radius.</p>
 <p><strong>Fix:</strong> turn on <strong>Crosses Gaps</strong> on the Painter, or use a bigger brush.</p>
-<h3 id="a-pattern-turns-or-breaks-on-a-3d-object">A pattern turns or breaks on a 3D object</h3>
-<p><strong>Cause:</strong> patterns tile across the canvas's texture, which on a 3D object is the model's unwrap: each piece shows the pattern at its own angle and size, and it breaks where pieces meet. Plain brushes don't have this.</p>
-<p><strong>Fix:</strong> models with fewer, evenly scaled pieces look best (Check My Model shows them).</p>
-<h3 id="shape-tools-symmetry-and-selection-are-missing-on-a-3d-object">Shape tools, symmetry and selection are missing on a 3D object</h3>
-<p><strong>Cause:</strong> they work on the flat texture, so they'd come out bent on a model that bends: the Mesh Canvas Surface turns them off there by itself. A flat object (a board, a floor, a wall made of one flat face) keeps them.</p>
-<h3 id="the-brush-misses-or-lands-beside-a-moving-character">The brush misses or lands beside a moving character</h3>
-<p><strong>Cause:</strong> the pose snapshot of a skinned model is refreshed every <strong>Skinned Pose Check Seconds</strong>, so paint lands slightly behind a fast-moving one.</p>
-<p><strong>Fix:</strong> lower that value to 0, which checks every frame and costs more.</p>
-<h3 id="a-covered-object-shows-its-own-look-not-the-cover">A covered object shows its own look, not the cover</h3>
-<p><strong>Cause:</strong> its Draw Canvas has <strong>Starts Covered</strong> off, or no <strong>Cover Texture</strong> (both under Override Canvas Settings).</p>
-<p><strong>Fix:</strong> use <strong>Cover With A Picture</strong> from the Draw Canvas's menu (the three dots), which sets both (3DPainting.md, "Washing things clean").</p>
-<h3 id="clear-brings-the-grime-the-cover-back-instead-of-the-objects-own-look">Clear brings the grime (the cover) back instead of the object's own look</h3>
-<p><strong>Cause:</strong> that's what Clear does on a covered object: it goes back to how the object starts.</p>
-<p><strong>Fix:</strong> to start (and clear) to the object's own look, turn off <strong>Starts Covered</strong> on its Draw Canvas.</p>
-<h3 id="a-covered-object-shows-clean-lines-along-its-edges-or-seams">A covered object shows clean lines along its edges or seams</h3>
-<p><strong>Cause:</strong> the cover was made for the model's texture layout as it was. Making the object paintable again, or changing its model, gives it a new layout.</p>
-<p><strong>Fix:</strong> cover it again (Cover With A Picture replaces the old Cover.png).</p>
+<h3 id="a-covered-object-shows-its-own-look-instead-of-the-cover-or-clean-lines-along-its-edges-or-seams">A covered object shows its own look instead of the cover, or clean lines along its edges or seams</h3>
+<p><strong>Cause:</strong> its Draw Canvas has <strong>Starts Covered</strong> off, or no <strong>Cover Texture</strong> (both under Override Canvas Settings). Clean lines: the cover was made for the model's texture layout as it was, and making the object paintable again, or changing its model, gives it a new layout.</p>
+<p><strong>Fix:</strong> cover it again with <strong>Cover With A Picture</strong> from the Draw Canvas's menu (the three dots), which sets both and replaces the old Cover.png (3DPainting.md, "Washing things clean").</p>
 <h3 id="the-pressure-washer-a-tool-that-erases-sprays-but-nothing-comes-off">The pressure washer (a tool that Erases) sprays, but nothing comes off</h3>
 <p><strong>Cause:</strong> the object's Canvas Paint Rules have <strong>Enable Eraser</strong> off, so its eraser strokes are refused (on purpose in the Paint First Person demo's courtyard: only the wash bay gets washed).</p>
 <p><strong>Fix:</strong> give the objects to wash rules with Enable Eraser on. Washing takes paint, or a cover, off down to the object's own look, so an object with nothing on it looks the same washed.</p>
@@ -536,52 +412,31 @@ last.</p>
 <h3 id="paint-doesnt-land-at-the-crosshair-in-a-first-person-game">Paint doesn't land at the crosshair in a first-person game</h3>
 <p><strong>Cause:</strong> painting follows the pointer, and a locked cursor's position depends on the platform.</p>
 <p><strong>Fix:</strong> set <strong>Paints At</strong> to <strong>Screen center (crosshair)</strong> on the scene's <strong>Painter</strong>.</p>
-<h3 id="in-my-first-person-game-the-crosshair-doesnt-paint">In my first-person game the crosshair doesn't paint</h3>
-<p><strong>Cause:</strong> the mouse pointer shows. With <strong>Paints At</strong> set to Screen center, a showing pointer means the player is clicking menus, so the Painter waits.</p>
-<p><strong>Fix:</strong> hide or lock the pointer while players look around (<code>Cursor.lockState = CursorLockMode.Locked</code>). Phones have no pointer, so this never applies there.</p>
-<h3 id="clicking-the-toolbar-also-paints-in-my-own-first-person-game">Clicking the toolbar also paints, in my own first-person game</h3>
-<p><strong>Cause:</strong> with <strong>Paints At</strong> set to Screen center (crosshair), the Painter stops painting only while the mouse pointer shows (<code>Painter.IsPointerFree</code>). Your game freed the cursor but left it hidden, or never hides it.</p>
-<p><strong>Fix:</strong> show the pointer while your menus are open (<code>Cursor.visible = true</code>, <code>Cursor.lockState = CursorLockMode.None</code>), and hide or lock it to look around, as first-person controllers do. A panel drawn with OnGUI can register an <code>IScreenBlocker</code> (<code>PointerUIUtility.AddBlocker</code>).</p>
+<h3 id="in-my-first-person-game-the-crosshair-doesnt-paint-or-clicking-the-toolbar-also-paints">In my first-person game the crosshair doesn't paint, or clicking the toolbar also paints</h3>
+<p><strong>Cause:</strong> with <strong>Paints At</strong> set to Screen center (crosshair), the Painter paints only while the mouse pointer is hidden or locked (<code>Painter.IsPointerFree</code>): a showing pointer means the player is clicking menus, so the Painter waits. Your game shows the pointer while players look around, or frees the cursor for its menus but leaves it hidden.</p>
+<p><strong>Fix:</strong> hide or lock the pointer while players look around (<code>Cursor.lockState = CursorLockMode.Locked</code>), and show it while your menus are open (<code>Cursor.visible = true</code>, <code>Cursor.lockState = CursorLockMode.None</code>), as first-person controllers do. Phones have no pointer, so this never applies there. A panel drawn with OnGUI can register an <code>IScreenBlocker</code> (<code>PointerUIUtility.AddBlocker</code>).</p>
 <h3 id="in-a-first-person-game-the-mouse-is-stuck-in-the-middle-and-the-toolbar-cant-be-clicked">In a first-person game, the mouse is stuck in the middle and the toolbar can't be clicked</h3>
 <p><strong>Cause:</strong> the First Person Player locks the mouse to look around.</p>
 <p><strong>Fix:</strong> Tab (or Esc) frees the mouse for the toolbar and menus; Tab again to look around. These are the First Person Player's <strong>Toggle Mouse</strong> and <strong>Free Mouse</strong> actions; its <strong>Start With Mouse Free</strong> starts with it free (for a game that starts on a menu).</p>
-<h3 id="in-a-first-person-game-the-first-press-after-using-a-toolbar-menu-paints-nothing">In a first-person game, the first press after using a toolbar menu paints nothing</h3>
-<p><strong>Cause:</strong> a press while a toolbar menu is open only closes the menu (so closing one never leaves a mark). A player who frees the mouse, opens a menu (Size, Color), then goes back to looking around still has it open.</p>
-<p><strong>Fix:</strong> the Painter closes the toolbar's menus itself when your game hides or locks the pointer again. If your game takes the mouse back without hiding or locking it, call <code>Painter.Instance.CloseMenus()</code> then.</p>
-<h3 id="the-painter-paints-at-the-screen-center-though-its-paints-at-says-pointer">The Painter paints at the screen center though its Paints At says Pointer</h3>
-<p><strong>Cause:</strong> a Paint Tool Switcher is in the scene (a First Person Paint Player, or Paint Tools In Hand on a camera). While it is, the Painter paints at the center of the camera holding its tools, only while a tool is out.</p>
-<p><strong>Fix:</strong> that's the first-person setup. To paint at the pointer, remove or turn off the switcher.</p>
-<h3 id="first-person-paint-player-added-nothing">First Person Paint Player added nothing</h3>
-<p><strong>Cause:</strong> the scene already has a first-person player, and a second would read the same keys and mouse. The menu selects the existing one and says so in the Console.</p>
-<p><strong>Fix:</strong> use that one, or delete it to start over. To give your own player the tools instead, select its camera and choose <strong>GameObject &gt; EZPZ Draw &amp; Paint Kit &gt; Add Paint Tools To Selected Camera</strong>.</p>
-<h3 id="my-main-camera-was-turned-off-after-adding-the-first-person-paint-player">My Main Camera was turned off after adding the First Person Paint Player</h3>
-<p><strong>Cause:</strong> the player looks through its own <strong>Eyes</strong>, tagged MainCamera. With two MainCamera cameras the view and the paint could come from the wrong one, so the menu turns the others off.</p>
-<p><strong>Fix:</strong> keep the player's Eyes (delete your old camera if nothing needs it). To look through yours instead:</p>
+<h3 id="my-main-camera-was-turned-off-after-adding-the-first-person-paint-player-or-the-view-isnt-the-players-2-audio-listeners">My Main Camera was turned off after adding the First Person Paint Player, or the view isn't the player's ("2 audio listeners")</h3>
+<p><strong>Cause:</strong> the player looks through its own <strong>Eyes</strong>, tagged MainCamera. With two MainCamera cameras the view and the paint could come from the wrong one, so the menu (GameObject &gt; EZPZ Draw &amp; Paint Kit &gt; First Person Paint Player) turns the others off. A player dragged in leaves the scene's own Main Camera on beside its Eyes.</p>
+<p><strong>Fix:</strong> keep the player's Eyes, and turn your old camera off or delete it if nothing needs it. To look through yours instead:</p>
 <ol>
 <li>Turn your camera back on and move it under the player.</li>
 <li>Move the player's <strong>Paint Tools In Hand</strong> under it.</li>
 <li>Set the First Person Player's <strong>View</strong> to it.</li>
 <li>Delete the player's Eyes.</li>
 </ol>
-<h3 id="i-dragged-in-the-first-person-paint-player-and-the-view-isnt-the-players-or-2-audio-listeners">I dragged in the First Person Paint Player and the view isn't the player's (or "2 audio listeners")</h3>
-<p><strong>Cause:</strong> the scene's own Main Camera is still on beside the player's Eyes.</p>
-<p><strong>Fix:</strong> turn it off or delete it. The menu, GameObject &gt; EZPZ Draw &amp; Paint Kit &gt; First Person Paint Player, does it for you.</p>
 <h3 id="the-first-person-player-doesnt-walk-or-look-around">The first-person player doesn't walk or look around</h3>
 <p><strong>Cause:</strong> an action on its First Person Player has no bindings, or points at an action of yours that's off (Player Input turns on only its current controls).</p>
 <p><strong>Fix:</strong> select the player and check Move and Look (WASD and the mouse's delta by default), or make it again with <strong>GameObject &gt; EZPZ Draw &amp; Paint Kit &gt; First Person Paint Player</strong>.</p>
 <h3 id="the-number-keys-or-the-mouse-wheel-switch-paint-tools-in-my-game">The number keys or the mouse wheel switch paint tools in my game</h3>
 <p><strong>Cause:</strong> the Paint Tool Switcher reads its own keys (Pick Tool: 1 to 9, Tool Wheel, Bigger and Smaller Paint), and Add Paint Tools To Selected Camera named the ones your Input Actions use too.</p>
 <p><strong>Fix:</strong> on the switcher, change those keys, delete their bindings or point them at your own actions, and call its <code>Pick(place)</code>, <code>Step(step)</code> and <code>SetOut(out)</code> from your own weapon switch or inventory (from code, or a UnityEvent such as Player Input's).</p>
-<h3 id="painting-stopped-when-my-pause-menu-switched-player-input-to-its-ui-controls">Painting stopped when my pause menu switched Player Input to its UI controls</h3>
-<p><strong>Cause:</strong> the Painter's <strong>Paint Action</strong> points at your own action (your Attack), and your game turned it off with its controls. On purpose: the kit never turns your actions on or off.</p>
-<p><strong>Fix:</strong> nothing, if that's what the pause should do. To paint on a menu screen, keep a map with that action on there.</p>
-<h3 id="my-painters-settings-seem-ignored-while-my-player-holds-a-tool">My Painter's settings seem ignored while my player holds a tool</h3>
-<p><strong>Cause:</strong> while a Paint Tool is out, the tool decides its brushes, sizes, reach and spray. The Painter's own settings come back when it's put away.</p>
-<p><strong>Fix:</strong> change the tool's settings (on its Paint Tool), not the Painter's.</p>
 <h3 id="my-paintbrush-or-marker-chalk-roller-doesnt-paint">My paintbrush (or marker, chalk, roller) doesn't paint</h3>
 <p><strong>Cause:</strong> a tool that touches paints only within its <strong>Reach</strong> of the eyes (the Paint Tool's Reach, an arm's length and a step: 2 m in the Paint First Person demo). Farther, nothing paints and the brush ring hides.</p>
 <p><strong>Fix:</strong> step closer, or raise the tool's Reach. Standing, the eyes are about 1.6 m up, so a tool for the ground needs a Reach of 2 m or more (the demo's chalk: 2.7 m).</p>
-<p>Also check that the tool's brushes are in each painted object's Canvas Paint Rules (Brushes Allowed): an object that doesn't take the brush says so in the Console.</p>
+<p>If it paints but looks like another brush, the object doesn't take the tool's brush: it paints with the first brush its Canvas Paint Rules allow and says so in the Console. Add the brush to its Brushes.</p>
 <h3 id="the-crosshair-finds-nothing-on-a-wall-the-brush-light-blinks-or-jumps-in-size-or-paint-and-paintballs-dont-land-there">The crosshair finds nothing on a wall, the brush light blinks or jumps in size, or paint and paintballs don't land there</h3>
 <p><strong>Cause:</strong> another collider sits in front of the painted surface, or exactly in its plane: typically an invisible box that keeps players in (behind a wall, a corridor's ceiling reaching into the room). The aim and the balls hit the box; in the wall's exact plane, which one counts changes from frame to frame, so the light blinks.</p>
 <p><strong>Fix:</strong> keep every such box at least a few centimeters behind each painted surface, and out of the planes of the walls beside it (a corridor's boxes stop short of the room's wall). Select the box to see its collider in the Scene view. The Paint First Person demo keeps 10 cm.</p>
@@ -592,11 +447,8 @@ last.</p>
 <p><strong>Cause:</strong> the Painter paints where the aim lands, on one object at a time.</p>
 <p><strong>Fix:</strong> for a spray, use a brush with <strong>Sprays</strong> (the kit's Airbrush) with the Painter's Pressure From Distance: its body lands on every object it covers. Each object must be paintable.</p>
 <h3 id="a-spray-doesnt-reach-a-far-wall">A spray doesn't reach a far wall</h3>
-<p><strong>Cause:</strong> the Painter's <strong>Stops At Far Distance</strong> is on, and the wall is farther than <strong>Far Distance</strong> from <strong>Distance From</strong> (the can's reach). The ring hides there, and the mist dies out short of it.</p>
-<p><strong>Fix:</strong> step closer, or raise Far Distance.</p>
-<h3 id="a-sprays-light-is-hard-to-see">A spray's light is hard to see</h3>
-<p><strong>Cause:</strong> the light is soft on purpose (it shows how much paint lands, not a line), so bright or busy surfaces can lose it.</p>
-<p><strong>Fix:</strong> raise <strong>Brightness</strong> or the <strong>Rim Color</strong>'s alpha on the theme's Cursor Look (UI.md, "Cursors"), or pick a <strong>Light Color</strong> that stands out from your surfaces.</p>
+<p><strong>Cause:</strong> the wall is beyond the spray's reach: the held spray can's <strong>Reach</strong> (Paint Tool), or without a tool, the Painter's <strong>Far Distance</strong> with <strong>Stops At Far Distance</strong> on, measured from <strong>Distance From</strong>. The ring hides there, and the mist dies out short of it.</p>
+<p><strong>Fix:</strong> step closer, or raise the spray can's Reach (or the Painter's Far Distance when no tool is held).</p>
 <h3 id="in-my-own-game-the-spray-leaves-a-little-behind-the-nozzle-while-the-player-turns">In my own game, the spray leaves a little behind the nozzle while the player turns</h3>
 <p><strong>Cause:</strong> a Paint Effect releases each frame's spray from the nozzle late in the frame (Script Execution Order 1000), after cameras and tools that move in LateUpdate. A camera or hand script of yours that runs later moves the tool after the spray has left.</p>
 <p><strong>Fix:</strong> move your camera in Update, or give its script an execution order below 1000 (Project Settings &gt; Script Execution Order).</p>
@@ -608,7 +460,7 @@ last.</p>
 <p><strong>Fix:</strong> set <strong>Droplets</strong>. Also:</p>
 <ul>
 <li><strong>Never any drops, even at 3:</strong> the hits are slower than about a third of <strong>Full Splat Speed</strong> (slow hits make plain blobs). Lower Full Splat Speed to about the speed things hit at.</li>
-<li><strong>Drops are grainy specks, not round:</strong> the canvas doesn't take the splat's brush and paints with another (the Console says which; see "'...' doesn't take the brush '...'").</li>
+<li><strong>Drops are grainy specks, not round:</strong> the canvas doesn't take the splat's brush and paints with another (the Console says which; see "One object paints with another brush or color than the one I picked").</li>
 </ul>
 <h2 id="replays">Replays</h2>
 <h3 id="nothing-paints-and-the-toolbar-is-gone-in-a-scene-with-a-time-lapse">Nothing paints, and the toolbar is gone, in a scene with a time-lapse</h3>
@@ -620,24 +472,6 @@ last.</p>
 <h3 id="a-place-replay-plays-the-paintings-in-a-different-order-on-each-players-screen">A place replay plays the paintings in a different order on each player's screen</h3>
 <p><strong>Cause:</strong> the scene has no Shared Clock, so each machine times paintings on its own clock (the Place Replay Sharer warns).</p>
 <p><strong>Fix:</strong> add one (Add Component &gt; EZPZ Draw &amp; Paint Kit &gt; Multiplayer &gt; Shared Clock). Paintings made before it was there keep their old times.</p>
-<h3 id="a-replay-doesnt-show-what-was-painted-before-a-clear">A replay doesn't show what was painted before a Clear</h3>
-<p><strong>Cause:</strong> a replay starts at the painting's last Clear: what it covered isn't played again (a Place Replay skips an object with nothing painted since).</p>
-<p><strong>Fix:</strong> to replay it all, Undo the Clear. To keep a painting's whole story, save it before clearing (Saving.md, "What players keep").</p>
-<h3 id="a-replay-isnt-at-the-speed-it-was-painted">A replay isn't at the speed it was painted</h3>
-<p><strong>Symptom:</strong> strokes all draw at the same steady pace, or long waits are missing.</p>
-<p><strong>Cause:</strong> one of these:</p>
-<ul>
-<li>The replay plays <strong>Quick</strong> (a steady pace, fitted into Longest Replay).</li>
-<li>Real Time cut a wait longer than <strong>AFK Timer</strong> to AFK Pause.</li>
-<li>The strokes' drawing time isn't known (sent whole, or every stroke of a canvas received with <strong>Send History</strong> off, under Syncing in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager &gt; Help &gt; Project Settings</strong>), so they draw at the steady pace even in Real Time.</li>
-</ul>
-<p><strong>Fix:</strong> set <strong>Starts As</strong> to Real Time on the game's <strong>Replay Settings</strong> (its Settings folder; the kit's are in Settings/Resources), or press the button by the replay bar until it says <strong>Real Time</strong>. For every wait as it was, set <strong>AFK Timer</strong> to 0. The Painting View Screen's <strong>Replay Speeds</strong> still apply.</p>
-<h3 id="a-replay-shows-strokes-that-arent-in-the-painting">A replay shows strokes that aren't in the painting</h3>
-<p><strong>Cause:</strong> Real Time (and Quick with Include Undo/Redo) shows undos and redos: a stroke that appears, then disappears, was painted and then undone.</p>
-<p><strong>Fix:</strong> that's how it was made. For only the finished painting, set <strong>Starts As</strong> to Quick with <strong>Include Undo/Redo</strong> off on the Replay Settings, or press the button until it says <strong>Quick</strong>.</p>
-<h3 id="theres-no-real-time--quick-button">There's no Real Time / Quick button</h3>
-<p><strong>Cause:</strong> <strong>Players Choose The Way</strong> is off on the Replay Settings in use, so every replay plays as Starts As says.</p>
-<p><strong>Fix:</strong> turn it on.</p>
 <h3 id="a-replay-stutters-when-dragging-the-bar-backward-or-hitches-on-a-busy-painting">A replay stutters when dragging the bar backward, or hitches on a busy painting</h3>
 <p><strong>Cause:</strong> going back redraws from the start, so heavy paintings cost more (forward stays smooth). Past Max Undo Steps, each stroke also redraws an old one for undo, so a replay can stutter more after the first strokes.</p>
 <p><strong>Fix:</strong> do as the Painting View Screen does (Saving.md): set <code>DrawCanvas.ViewOnly</code>, load the strokes while the canvas sleeps, wake it with <code>WakeInBackground</code>, and call <code>ContinueWaking</code> and <code>StrokeReplay.CatchUp</code> each frame.</p>
@@ -646,18 +480,7 @@ last.</p>
 <h3 id="no-replay-settings-found-in-a-resources-folder">"No Replay Settings found in a Resources folder"</h3>
 <p><strong>Cause:</strong> the kit's Replay Settings asset (Settings/Resources/DrawingKitReplaySettings.asset) is missing, so replays use built-in settings.</p>
 <p><strong>Fix:</strong> restore it from the kit, or make one (Create &gt; EZPZ Draw &amp; Paint Kit &gt; Replay Settings) named DrawingKitReplaySettings in a Resources folder.</p>
-<h3 id="a-flat-replay-looks-different-from-the-games-canvas">A flat replay looks different from the game's canvas</h3>
-<p><strong>Cause:</strong> saves don't store background images, so the replay uses the scene canvas's settings and the saved background color.</p>
 <h2 id="saving-and-loading">Saving and loading</h2>
-<h3 id="where-are-saved-drawings">Where are saved drawings?</h3>
-<p>In the game's own data folder, <code>Application.persistentDataPath</code>, in Drawings/<em>your game</em> (auto saves: Drawings/Saved Paintings); <strong>Show Folder</strong> on the Paintings screen opens it. The kit doesn't use the player's Pictures folder.</p>
-<ul>
-<li><strong>In a browser:</strong> in the site's storage: use <strong>Download</strong>.</li>
-<li><strong>With your own <code>Saves.Store</code>:</strong> wherever it puts them, and Show Folder is hidden.</li>
-</ul>
-<h3 id="i-cant-find-my-pictures-on-a-phone">I can't find my pictures on a phone</h3>
-<p><strong>Cause:</strong> native phone builds keep them in the game's private folder, listed under <strong>Paintings</strong>.</p>
-<p><strong>Fix:</strong> set <code>PictureExporter.CustomExport</code> to let players copy them out.</p>
 <h3 id="my-painted-object-is-blank-again-after-pressing-play">My painted object is blank again after pressing Play</h3>
 <p><strong>Cause:</strong> nothing saves it unless asked.</p>
 <p><strong>Fix:</strong> select it and choose <strong>Add Auto Save</strong> (Saving.md). Already has Auto Save? Check:</p>
@@ -675,9 +498,6 @@ last.</p>
 <li><strong>It was never hosted:</strong> offline, a multiplayer canvas doesn't save.</li>
 <li><strong>Auto Save on a player's machine does nothing:</strong> expected. Players never save the shared painting (each can keep a copy with Save Painting).</li>
 </ul>
-<h3 id="auto-save-doesnt-save-when-a-browser-tab-is-closed">Auto Save doesn't save when a browser tab is closed</h3>
-<p><strong>Cause:</strong> browsers may close without telling the game. Auto Saver also saves a moment after painting stops (Save Delay), so at most the last moment is lost.</p>
-<p><strong>Fix:</strong> lower Save Delay if that matters.</p>
 <h3 id="saved-items-are-gone-after-reloading-the-page">Saved items are gone after reloading the page</h3>
 <p><strong>Cause:</strong> browsers keep files in the site's storage, which clearing site data or private browsing removes.</p>
 <p><strong>Fix:</strong> players can <strong>Download</strong> what they must keep. If you write files yourself, call <code>BrowserStorage.Sync()</code> after.</p>
@@ -694,76 +514,42 @@ last.</p>
 <h3 id="a-painting-shows-as-a-flat-picture-not-3d">A painting shows as a flat picture, not 3D</h3>
 <p><strong>Cause:</strong> a painting opens on its object only when that object is in the open scene at the same place in the Hierarchy, with the same model; renaming or moving the object loses it. Saves from other games only show their picture, and flat canvases are meant to look like that.</p>
 <p><strong>Fix:</strong> a game that swaps models needs a <strong>Painting Viewer</strong> with this model in its lists, matched by mesh name.</p>
-<h3 id="saved-paintings-cant-be-painted-on">Saved paintings can't be painted on</h3>
-<p><strong>Cause:</strong> players can only look.</p>
-<p><strong>Fix:</strong> to paint on one, call <code>ApplyTo</code> from your own code, on the same model and with the same Tip and Grain textures.</p>
-<h3 id="a-loaded-painting-disappears-in-multiplayer">A loaded painting disappears in multiplayer</h3>
-<p><strong>Cause:</strong> <code>ApplyTo</code> changes only your canvas, and the host's next sync replaces it. See <a href="saving.html"><code>Saving.md</code></a>.</p>
-<h3 id="cant-rewind--its-online--rewindto-returns-false">"Can't rewind ... it's online" / RewindTo returns false</h3>
-<p><strong>Cause:</strong> rewinding works on canvases painted alone. Online the host keeps the painting, and the next sync would replace a player's own rewind.</p>
-<p><strong>Fix:</strong> rewind on a canvas that isn't networked, or have the host load the painting you want.</p>
-<h3 id="my-saves-disappeared-after-renaming-my-game">My saves disappeared after renaming my game</h3>
-<p><strong>Cause:</strong> each game's saves are in a folder named after <strong>Save Folder Name</strong> (it starts as the <strong>Game Title</strong>). They're still on disk.</p>
-<p><strong>Fix:</strong> set Save Folder Name to the old name, or move the files.</p>
-<h3 id="one-games-saves-show-in-another-game">One game's saves show in another game</h3>
-<p><strong>Cause:</strong> they have the same <strong>Save Folder Name</strong> or <strong>Game Title</strong>.</p>
-<p><strong>Fix:</strong> give each game a different one.</p>
-<h3 id="this-saved-painting-is-damaged--this-isnt-a-saved-painting">"This saved painting is damaged" / "This isn't a saved painting"</h3>
-<p><strong>Cause:</strong> the file was cut short, changed, or isn't a <code>.ezdrawing</code> file. Listing leaves out files like this.</p>
-<p><strong>Fix:</strong> delete it, or restore a copy.</p>
-<h3 id="that-painting-couldnt-be-opened-or-that-file-has-no-picture-to-show">"That painting couldn't be opened" or "That file has no picture to show"</h3>
-<p><strong>Cause:</strong> the file is damaged, over 32 MB, not a painting file, or was made from your own code with no picture.</p>
-<p><strong>Fix:</strong> for your own saves on 3D objects, set <code>save.Preview</code>.</p>
+<h3 id="a-loaded-painting-disappears-in-multiplayer-or-cant-rewind--its-online--rewindto-returns-false">A loaded painting disappears in multiplayer, or "Can't rewind ... it's online" / RewindTo returns false</h3>
+<p><strong>Cause:</strong> online the host keeps the painting: <code>ApplyTo</code> changes only your canvas, and the host's next sync replaces it (Saving.md). For the same reason, rewinding works only on canvases painted alone.</p>
+<p><strong>Fix:</strong> load or rewind on a canvas that isn't networked, or have the host load the painting you want.</p>
+<h3 id="my-saves-disappeared-after-renaming-my-game-or-one-games-saves-show-in-another">My saves disappeared after renaming my game, or one game's saves show in another</h3>
+<p><strong>Cause:</strong> each game's saves are in a folder named after <strong>Save Folder Name</strong> (it starts as the <strong>Game Title</strong>). Renamed, the old saves are still on disk; two games with the same one share a folder.</p>
+<p><strong>Fix:</strong> set Save Folder Name back to the old name, or move the files. Give each game a different one.</p>
+<h3 id="this-saved-painting-is-damaged-this-isnt-a-saved-painting-that-painting-couldnt-be-opened-or-that-file-has-no-picture-to-show">"This saved painting is damaged", "This isn't a saved painting", "That painting couldn't be opened" or "That file has no picture to show"</h3>
+<p><strong>Cause:</strong> the file was cut short, changed, is over 32 MB, isn't a <code>.ezdrawing</code> file, or was made from your own code with no picture. Listing leaves out damaged files.</p>
+<p><strong>Fix:</strong> delete it, or restore a copy. For your own saves on 3D objects, set <code>save.Preview</code>.</p>
 <h3 id="this-painting-was-saved-by-a-newer-version-of-the-game">"This painting was saved by a newer version of the game"</h3>
 <p><strong>Cause:</strong> a newer version wrote the file in a format this one can't read.</p>
 <p><strong>Fix:</strong> update the game.</p>
-<h3 id="the-saved-painting-was-painted-on-a-different-model">"The saved painting was painted on a different model"</h3>
-<p><strong>Cause:</strong> paint fits the unwrap it was painted on; editing a model's UVs counts as a different model.</p>
-<p><strong>Fix:</strong> load it on that model.</p>
-<h3 id="painted-on-a-different-version-of-this-object">"Painted on a different version of this object"</h3>
-<p><strong>Cause:</strong> the model's UVs changed since the save, so the paint would land in the wrong place. The picture still shows.</p>
-<p><strong>Fix:</strong> if old files must stay viewable, keep the old model around under another mesh name.</p>
-<h3 id="the-saved-paintings-brush-used-a-custom-texture-this-games-brush-list-doesnt-have">"The saved painting's brush used a custom texture this game's brush list doesn't have"</h3>
-<p><strong>Cause:</strong> saves don't store Tip and Grain textures.</p>
-<p><strong>Fix:</strong> keep a brush with that name and texture in the Brush Library.</p>
-<h3 id="the-shared-painting--used-brushes-the-brush-library-doesnt-have">"The shared painting ... used brushes the Brush Library doesn't have"</h3>
-<p><strong>Cause:</strong> shared paintings name brushes by their Brush Library name; a removed or renamed brush shows as the round brush.</p>
-<p><strong>Fix:</strong> keep a brush with each name.</p>
-<h3 id="theres-no-download-button">There's no Download button</h3>
-<p><strong>Cause:</strong> it only shows where players can't reach a folder: browsers, or with <code>PictureExporter.CustomExport</code> set.</p>
-<p><strong>Fix:</strong> on desktop, use <strong>Show Folder</strong>.</p>
+<h3 id="the-saved-painting-was-painted-on-a-different-model--painted-on-a-different-version-of-this-object">"The saved painting was painted on a different model" / "Painted on a different version of this object"</h3>
+<p><strong>Cause:</strong> paint fits the unwrap it was painted on: editing a model's UVs counts as a different model, so the paint would land in the wrong place. The picture still shows.</p>
+<p><strong>Fix:</strong> load it on that model. If old files must stay viewable, keep the old model around under another mesh name.</p>
+<h3 id="the-saved-paintings-brush--used-a-custom-texture-the-brush-library-doesnt-have--the-shared-painting--used-brushes-the-brush-library-doesnt-have">"The saved painting's brush ... used a custom texture the Brush Library doesn't have" / "The shared painting ... used brushes the Brush Library doesn't have"</h3>
+<p><strong>Cause:</strong> saves don't store Tip and Grain textures, and shared paintings name brushes by their Brush Library name: a removed or renamed brush shows as the round brush.</p>
+<p><strong>Fix:</strong> keep a brush with each name (and its texture) in the Brush Library.</p>
 <h3 id="download-does-nothing-in-a-browser">Download does nothing in a browser</h3>
 <p><strong>Cause:</strong> it starts a normal download, so the browser's settings decide. Some phone browsers ask first, or open the picture in a new tab.</p>
 <p><strong>Fix:</strong> check the browser's download settings, and whether it blocks downloads from the page.</p>
-<h3 id="theres-no-import-button">There's no Import button</h3>
-<p><strong>Cause:</strong> it only shows in browsers, or with <code>PaintingImporter.CustomOpener</code> set.</p>
-<p><strong>Fix:</strong> on desktop, drop the file in the folder <strong>Show Folder</strong> opens.</p>
 <h3 id="import-does-nothing-in-a-browser">Import does nothing in a browser</h3>
 <p><strong>Cause:</strong> iPhone Safari can ignore the file picker, because Unity runs button presses a moment after the tap. The kit can't fix this.</p>
 <p><strong>Fix:</strong> use another browser, or your own page button with <code>PaintingImporter.CustomOpener</code>. Elsewhere, check that the page isn't blocking pop-ups or file access.</p>
-<h3 id="i-want-a-file-picker-or-to-save-to-a-phones-photos">I want a file picker, or to save to a phone's photos</h3>
-<p><strong>Fix:</strong> set <code>PictureExporter.CustomExport</code> for Download and <code>PaintingImporter.CustomOpener</code> for Import, using your own code or a plugin.</p>
 <h2 id="multiplayer-setting-up">Multiplayer: setting up</h2>
-<h3 id="multiplayer-isnt-set-up--no-network-prefab--mirror-menus-or-components-are-missing">"Multiplayer isn't set up" / no network prefab / Mirror menus or components are missing</h3>
-<p><strong>Cause:</strong> no netcode is installed, or the project's network prefab was never set up. <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong> shows which, with a button.</p>
-<p><strong>Fix:</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>, press <strong>Get Netcode for GameObjects</strong> and install it in the Package Manager it opens, or import Mirror or Fish-Net and press <strong>Set Up Multiplayer</strong>.</p>
-<p>The shipped Mirror Network prefab shows missing scripts until Mirror is installed. With NGO only it's unused, and you can delete it.</p>
-<h3 id="no-network-prefab-is-set-so-this-scene-runs-offline">"No network prefab is set, so this scene runs offline"</h3>
-<p><strong>Fix:</strong> press <strong>Set Up Multiplayer</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>, or set <strong>Network Prefab</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager &gt; Help &gt; Project Settings</strong> (Help is the button at the Manager's top right).</p>
-<h3 id="host-and-join-are-greyed-out-with-playing-alone-to-host-and-join-here-press-set-up-multiplayer">Host and Join are greyed out, with "Playing alone. To Host and Join here, press Set Up Multiplayer"</h3>
-<p><strong>Cause:</strong> the scene is multiplayer, but the project has no netcode set up, so it runs alone. The bar says so only in the editor; a build hides it.</p>
-<p><strong>Fix:</strong> <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>, Project Setup, <strong>Set Up Multiplayer</strong>.</p>
+<h3 id="multiplayer-isnt-set-up-no-network-prefab-is-set-or-host-and-join-greyed-out-playing-alone-even-after-installing-ngo">"Multiplayer isn't set up", "No network prefab is set", or Host and Join greyed out ("Playing alone..."), even after installing NGO</h3>
+<p><strong>Cause:</strong> no netcode is installed (the kit's Mirror menus and components appear only once Mirror is), or the project's network prefab was never set up. Installing Netcode for GameObjects through Package Manager yourself doesn't change the network prefab either: it may still be another netcode's. The scene then runs alone: Host and Join are greyed out, and the bar says "Playing alone. To Host and Join here, press Set Up Multiplayer" (only in the editor; a build hides it). <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong> shows which, with a button.</p>
+<p><strong>Fix:</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>, press <strong>Get Netcode for GameObjects</strong> and install it in the Package Manager it opens, or import Mirror or Fish-Net and press <strong>Set Up Multiplayer</strong>. Installed NGO in Package Manager yourself? Press <strong>Set Up Multiplayer</strong> too, and pick Netcode for GameObjects if you're asked. Or set <strong>Network Prefab</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager &gt; Help &gt; Project Settings</strong> (Help is the button at the Manager's top right).</p>
 <h3 id="the-host--join-bar-doesnt-show">The Host / Join bar doesn't show</h3>
 <p><strong>Cause:</strong> it only shows when the scene has a network, which comes from a Networked Canvas and the Network Bootstrap, and needs a netcode set up.</p>
 <p><strong>Fix:</strong> select the object and choose <strong>Make Selected Object Multiplayer</strong>, then press <strong>Set Up Multiplayer</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>. A deleted <strong>Drawing Kit Connect Bar</strong> comes back when you run Make Selected Object Multiplayer again.</p>
-<h3 id="i-installed-ngo-and-the-game-still-runs-offline">I installed NGO and the game still runs offline</h3>
-<p><strong>Cause:</strong> installing Netcode for GameObjects through Package Manager doesn't change the project's network prefab, which may still be the Mirror one, so the menu says multiplayer isn't set up.</p>
-<p><strong>Fix:</strong> press <strong>Set Up Multiplayer</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>, and pick Netcode for GameObjects if you're asked.</p>
 <h3 id="missing-script-on-the-mirror-network-prefab">Missing Script on the Mirror Network prefab</h3>
 <p><strong>Cause:</strong> Unity Relay parts were added to the prefab, and the package isn't installed.</p>
 <p><strong>Fix:</strong> remove the empty components. The kit adds rooms by itself, so the prefab doesn't need them unless you changed their settings.</p>
 <h3 id="multiple-networkmanagers-detected-the-duplicate-networkmanager-will-be-destroyed-mirror--my-networkmanager-disappears-in-play">"Multiple NetworkManagers detected... The duplicate NetworkManager will be destroyed" (Mirror) / my NetworkManager disappears in Play</h3>
-<p><strong>Cause:</strong> the scene has your NetworkManager and a Network Bootstrap that spawned the kit's network prefab too.</p>
+<p><strong>Cause:</strong> your NetworkManager arrived after the drawing scene started (it's in a scene loaded later, was inactive at the start, or your code makes it), so the Network Bootstrap had already spawned the kit's network prefab. A NetworkManager that's in the scene when it starts is used instead of the kit's.</p>
 <p><strong>Fix:</strong> run <strong>Make Selected Object Multiplayer</strong> on a painted object again (it moves the hub to your manager and removes the bootstrap), or add the netcode's Canvas Hub to your NetworkManager and delete the Network Bootstrap yourself. See Networking.md, "Using your own NetworkManager".</p>
 <h3 id="drawing-doesnt-go-online-with-my-own-networkmanager">Drawing doesn't go online with my own NetworkManager</h3>
 <p><strong>Cause:</strong> your NetworkManager has no Canvas Hub, and nothing in the drawing scene adds one (no Network Bootstrap, and the menus weren't used with the manager in the scene).</p>
@@ -779,13 +565,10 @@ last.</p>
 <p><strong>Symptom:</strong> with Mirror in the project, importing Fish-Net stops it compiling, with this error in <code>Assets/FishNet/Upgrading/MirrorUpgrade.cs</code>.</p>
 <p><strong>Cause:</strong> that folder is Fish-Net's tool for converting Mirror projects, and it expects an older Mirror. The kit doesn't use it.</p>
 <p><strong>Fix:</strong> delete <code>Assets/FishNet/Upgrading</code>, or untick that folder when you import Fish-Net.</p>
-<h3 id="fish-net-needs-fish-net-room-switch-as-its-transport">"Fish-Net needs Fish-Net Room Switch as its transport"</h3>
-<p><strong>Symptom:</strong> on Fish-Net, Host Online or joining with a code logs this, and the room doesn't start.</p>
-<p><strong>Cause:</strong> the Fish-Net Network prefab's Transport Manager points at another transport.</p>
-<p><strong>Fix:</strong> delete the prefab and press <strong>Set Up Multiplayer</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>. If you've changed it by hand, set the Transport Manager's Transport to Fish-Net Room Switch, and put your own transport in the switch's Direct field.</p>
-<h3 id="fish-net-room-switch--has-no-direct-transport">"Fish-Net Room Switch ... has no Direct transport"</h3>
-<p><strong>Cause:</strong> the switch's <strong>Direct</strong> field (the transport for games joined by address) was emptied by hand, so joining by address doesn't connect.</p>
-<p><strong>Fix:</strong> assign the <strong>Tugboat</strong> on the same object to <strong>Direct</strong>, or delete the Fish-Net Network prefab and press <strong>Set Up Multiplayer</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>.</p>
+<h3 id="fish-net-needs-fish-net-room-switch-as-its-transport--fish-net-room-switch--has-no-direct-transport">"Fish-Net needs Fish-Net Room Switch as its transport" / "Fish-Net Room Switch ... has no Direct transport"</h3>
+<p><strong>Symptom:</strong> on Fish-Net, Host Online or joining with a code logs the first, and the room doesn't start; or joining by address doesn't connect.</p>
+<p><strong>Cause:</strong> the Fish-Net Network prefab's transports were changed by hand: its Transport Manager points at another transport, or the switch's <strong>Direct</strong> field (the transport for games joined by address) was emptied.</p>
+<p><strong>Fix:</strong> delete the prefab and press <strong>Set Up Multiplayer</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>. If you've changed it by hand, set the Transport Manager's Transport to Fish-Net Room Switch, and put your own transport (or the <strong>Tugboat</strong> on the same object) in the switch's <strong>Direct</strong> field.</p>
 <h3 id="fish-net-spawnableprefabs-is-null-or-networkmanager-didnt-start">Fish-Net: "SpawnablePrefabs is null", or "NetworkManager didn't start"</h3>
 <p><strong>Cause:</strong> Fish-Net's NetworkManager won't start without a Spawnable Prefabs list, so multiplayer doesn't run.</p>
 <p><strong>Fix:</strong> press <strong>Set Up Multiplayer</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>, which gives the Fish-Net Network prefab an empty list (the kit spawns nothing). If you spawn your own objects, assign your list on the NetworkManager instead.</p>
@@ -800,27 +583,25 @@ last.</p>
 <p><strong>Check:</strong></p>
 <ul>
 <li>The scene has a <strong>Game Session</strong>, as the game templates do.</li>
-<li>"Multiplayer isn't set up in this scene": add a <strong>Network Bootstrap</strong> with Add Component and set the network prefab (<strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager &gt; Help &gt; Project Settings</strong>, or Set Up Multiplayer).</li>
+<li>"Multiplayer isn't set up": add a <strong>Network Bootstrap</strong> with Add Component and set the network prefab (<strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager &gt; Help &gt; Project Settings</strong>, or Set Up Multiplayer).</li>
 </ul>
 <h3 id="couldnt-connect-to-">"Couldn't connect to ..."</h3>
 <p><strong>Cause:</strong> the address is wrong, the host isn't running, or the host's firewall or router blocks the port.</p>
 <p><strong>Fix:</strong> on one PC, use <code>localhost</code>. On a home network, use the host's local IP (like 192.168.1.20). Over the internet, the host must forward the transport's port (KCP: 7777 UDP), or use online rooms (room codes).</p>
 <h3 id="couldnt-start-hosting">"Couldn't start hosting"</h3>
 <p><strong>Cause:</strong> another program, or another copy of the game, uses the transport's port.</p>
-<p><strong>Fix:</strong> close it, or change the port on the transport (Mirror Network prefab).</p>
+<p><strong>Fix:</strong> close it, or change the port on the transport (on the network prefab).</p>
 <h3 id="join-goes-to-an-old-room-instead-of-my-host">Join goes to an old room instead of my host</h3>
 <p><strong>Cause:</strong> the address field remembers the last address or room code, and an empty field uses the netcode's default.</p>
 <p><strong>Fix:</strong> type the host's address (such as 127.0.0.1 on the same computer) or the new room code before pressing <strong>Join</strong>.</p>
-<h3 id="mirrors-host--client-buttons-are-gone">Mirror's Host / Client buttons are gone</h3>
-<p><strong>Cause:</strong> on purpose: the Main Menu replaces them.</p>
-<p><strong>Fix:</strong> turn off <strong>Hide Netcode Debug Hud</strong> on the Main Menu to get them back.</p>
+<h3 id="mirrors-host--client-buttons-are-gone-or-its-host-and-server-buttons-are-missing-in-the-editor">Mirror's Host / Client buttons are gone, or its Host and Server buttons are missing in the editor</h3>
+<p><strong>Cause:</strong> on purpose: the Main Menu (and the Connect Bar) replace Mirror's HUD and hide it. While the build target is WebGL, Mirror's HUD also hides Host and Server.</p>
+<p><strong>Fix:</strong> turn off <strong>Hide Netcode Debug Hud</strong> on the Main Menu (or the Connect Bar) to get them back. To host from Mirror's HUD in the editor, switch the build target to your desktop platform: the WebGL build you already made still connects to it.</p>
 <h3 id="no-host-online-button-just-host-a-game">No Host Online button, just Host a Game</h3>
 <p><strong>Cause:</strong> online rooms aren't available.</p>
-<p><strong>Fix:</strong> use the <strong>Online rooms</strong> step in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>, which installs the package and checks that your project is linked in <strong>Project Settings &gt; Services</strong>. Also check <strong>Use Online Rooms</strong> on Mirror Canvas Hub.</p>
-<h3 id="couldnt-create-an-online-room-or-couldnt-join-that-room">"Couldn't create an online room" or "Couldn't join that room"</h3>
-<p><strong>Cause:</strong> the Console has the details. Usually: no internet, a mistyped or expired code (a code ends when its host leaves), the project isn't linked in <strong>Project Settings &gt; Services</strong>, or <strong>Relay</strong> isn't turned on in the Unity dashboard.</p>
-<h3 id="couldnt-join-that-room-with-a-good-code">"Couldn't join that room" with a good code</h3>
-<p><strong>Cause:</strong> the code is right and the host is there, but the host and player run builds on different netcodes or kit versions, or their projects are linked to different Unity projects. A room only works between copies of the same game.</p>
+<p><strong>Fix:</strong> use the <strong>Online rooms</strong> step in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>, which opens the package in Package Manager (press <strong>Install</strong> there) and checks that your project is linked in <strong>Project Settings &gt; Services</strong>. Also check <strong>Use Online Rooms</strong> on the Canvas Hub.</p>
+<h3 id="couldnt-create-an-online-room-or-couldnt-join-that-room-even-with-a-good-code">"Couldn't create an online room" or "Couldn't join that room" (even with a good code)</h3>
+<p><strong>Cause:</strong> the Console has the details. Usually: no internet, a mistyped or expired code (a code ends when its host leaves), the project isn't linked in <strong>Project Settings &gt; Services</strong>, or <strong>Relay</strong> isn't turned on in the Unity dashboard. With a good code and the host there, the host and player run builds on different netcodes or kit versions, or their projects are linked to different Unity projects: a room only works between copies of the same game.</p>
 <p><strong>Fix:</strong> make every build from the same project with the same netcode. <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong> shows which one is in use.</p>
 <h3 id="that-looks-like-a-room-code-but-this-game-has-no-online-rooms">"That looks like a room code, but this game has no online rooms"</h3>
 <p><strong>Cause:</strong> online rooms aren't set up in this build, and what was typed looks like a code.</p>
@@ -830,13 +611,13 @@ last.</p>
 <p><strong>Fix:</strong> host again for a new room. To keep rooms open longer, raise those minutes there, or set them to 0 (never). See Documentation/Networking.md, "Rooms that close by themselves".</p>
 <h3 id="a-player-was-dropped-because-their-connection-couldnt-keep-up">A player was dropped because their connection couldn't keep up</h3>
 <p><strong>Cause:</strong> too many messages were waiting for them.</p>
-<p><strong>Fix:</strong> raise <strong>Max Queued Messages</strong> on Unity Relay Transport, or lower how much your game sends at once.</p>
+<p><strong>Fix:</strong> raise <strong>Max Queued Messages</strong> on Unity Relay Transport (Fish-Net Relay Transport on Fish-Net, the Steam Rooms component on Steam), or lower how much your game sends at once.</p>
 <h3 id="the-session-ends-when-the-host-leaves">The session ends when the host leaves</h3>
-<p><strong>Cause:</strong> expected with Mirror, which has no host migration. Players see "The host left the game."</p>
+<p><strong>Cause:</strong> expected: none of the three netcodes hands hosting to someone else. Players see "The host left the game."</p>
 <p><strong>Fix:</strong> use a dedicated server if sessions must survive the host leaving (the next player becomes the room owner).</p>
 <h3 id="players-see-lost-the-connection-to-the-host-instead-of-the-host-left-the-game">Players see "Lost the connection to the host" instead of "The host left the game"</h3>
 <p><strong>Cause:</strong> the host closed or crashed the game instead of pressing Leave, so there was no time to tell anyone.</p>
-<p><strong>Fix:</strong> if it happens on Leave too, raise <strong>Host Leave Delay</strong> on the Mirror Canvas Hub (slow connections).</p>
+<p><strong>Fix:</strong> if it happens on Leave too, raise <strong>Host Leave Delay</strong> on the Canvas Hub (slow connections).</p>
 <h2 id="multiplayer-painting-together">Multiplayer: painting together</h2>
 <h3 id="the-other-players-strokes-never-show-up">The other player's strokes never show up</h3>
 <p><strong>Check:</strong></p>
@@ -849,8 +630,7 @@ last.</p>
 <p><strong>Cause:</strong> the host checks each stroke against its own settings and refused this one; its Console says "The host rejected a stroke", with the reason. Common reasons:</p>
 <ul>
 <li>you aren't allowed to draw right now;</li>
-<li>the tool is disabled, or the object's rules don't allow the tool or brush;</li>
-<li>the brush size is outside the host's allowed range;</li>
+<li>the tool is disabled, or the object's rules don't allow the tool;</li>
 <li>the color isn't in a locked palette;</li>
 <li>you exceeded the rate limit (<strong>Max Points Per Second</strong>);</li>
 <li>the stroke has no points ("Stroke has no points"): only custom sending code can make one, since the kit starts every stroke with its first point.</li>
@@ -867,13 +647,7 @@ last.</p>
 <h3 id="two-networked-canvases-share-the-id---it-shares-its-multiplayer-id-with-">"Two networked canvases share the id ..." / "It shares its multiplayer id with …"</h3>
 <p><strong>Cause:</strong> two canvases were given the same <strong>Canvas Id</strong> by hand, so only one would sync, or a canvas made while playing was copied from another (Instantiate copies its id). Names don't matter: canvases placed in a scene get their own ids automatically.</p>
 <p><strong>Fix:</strong> canvases placed in a scene, or on an object your netcode spawns, should use <strong>Id From: Automatic</strong>, so each gets its own. Give canvases your own code makes their own ids (<code>SetCanvasId</code>).</p>
-<h3 id="what-i-painted-alone-vanished-when-i-hosted-or-hosting-shows-an-old-painting">What I painted alone vanished when I hosted, or hosting shows an old painting</h3>
-<p><strong>Cause:</strong> hosting turns what's on the host's screen (painted alone, or left from an earlier session) into the shared painting everyone who joins gets. If it vanished, <strong>Keep What's Painted</strong> is off on that Networked Canvas.</p>
-<p><strong>Fix:</strong> to start every hosted game blank, turn <strong>Keep What's Painted</strong> off on the Networked Canvas (or clear the canvas before hosting). Joining always shows the host's painting, and Leave keeps what's on screen.</p>
-<h3 id="everyone-can-paint-every-players-car-only-its-owner-should">Everyone can paint every player's car (only its owner should)</h3>
-<p><strong>Cause:</strong> the car's Networked Canvas lets everyone draw (Draw Permission: Everyone, the default).</p>
-<p><strong>Fix:</strong> on the car prefab's Networked Canvas, set <strong>Draw Permission</strong> to <strong>Canvas Owner Only</strong>. On an object your netcode spawns, its owner owns its canvas, so only they can paint it (Networking.md, "Who owns it").</p>
-<h3 id="clear-does-nothing-for-a-client">Clear does nothing for a client</h3>
+<h3 id="clear-is-greyed-out-or-does-nothing-for-a-client">Clear is greyed out, or does nothing, for a client</h3>
 <p><strong>Cause:</strong> by default, only the host can clear.</p>
 <p><strong>Fix:</strong> change <strong>Clear Permission</strong> in the canvas's Permissions (Networked Canvas).</p>
 <h3 id="a-brush-looks-different-or-like-the-plain-round-brush-for-another-player">A brush looks different (or like the plain round brush) for another player</h3>
@@ -895,7 +669,7 @@ last.</p>
 <li><strong>The tool is a Paint Tool, and it's out:</strong> the sharer shares the one taken out (<code>TakeOut()</code>), and nothing while none is. In the Paint First Person demo, a tool's own number key puts it away and takes it out.</li>
 <li><strong>A tool that isn't a Paint Tool</strong> (a gun that shoots paint balls) shows only once your code calls <code>sharer.ShowToolInHand(toolNumber, tip)</code> as it comes out (and <code>ClearToolInHand()</code> as it goes away); Tool Looks needs an entry at that number. Players without characters are seen only by their tool, so without it they vanish.</li>
 <li><strong>Everyone shows the same tool, or the wrong one:</strong> each Paint Tool's <strong>Tool Number</strong> picks the Tool Looks entry the others see (0 is the first). A number with no look shows the first one, and the Console names it once.</li>
-<li><strong>Your own channels:</strong> the kit uses network channel ids 1 to 3, and refuses a channel of yours with one of those (with a Console warning). Use 100 or more.</li>
+<li><strong>Your own channels:</strong> the kit uses network channel ids 1 to 5, and refuses a channel of yours with one of those (with a Console warning). Use 100 or more.</li>
 <li><strong>A can shows but never sprays:</strong> its look needs <strong>Sprays</strong> on and a Paint Effect with a working mist (the Console says if its shader is missing); its own <strong>Follows Painter</strong> is turned off for it. Tools that touch (a brush, a marker) have no mist.</li>
 </ul>
 <h3 id="online-other-players-paint-balls-dont-show-or-each-splat-or-burst-is-painted-twice">Online, other players' paint balls don't show, or each splat or burst is painted twice</h3>
@@ -909,9 +683,9 @@ last.</p>
 <h3 id="browsers-cant-host-games--no-host-button-in-the-browser">"Browsers can't host games" / no Host button in the browser</h3>
 <p><strong>Cause:</strong> a web page isn't allowed to open a server port, so Mirror can't host from WebGL: without online rooms, browsers can only join.</p>
 <p><strong>Fix:</strong> browsers can host through online rooms: use the <strong>Online rooms</strong> step in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>. Without rooms, host from a desktop build, a dedicated server or the editor (the editor can host even with the Web platform selected, because Play mode runs as a desktop program).</p>
-<h3 id="a-browser-says-it-can-only-join-with-a-room-code-netcode-for-gameobjects">A browser says it can only join with a room code (Netcode for GameObjects)</h3>
+<h3 id="a-browser-says-it-can-only-join-with-a-room-code-netcode-for-gameobjects-or-fish-net">A browser says it can only join with a room code (Netcode for GameObjects or Fish-Net)</h3>
 <p><strong>Symptom:</strong> a browser player types an IP address and sees "Browsers can only join with a room code".</p>
-<p><strong>Cause:</strong> on NGO, Unity Transport carries UDP or WebSockets, not both, and apps host over UDP, which browsers can't use.</p>
+<p><strong>Cause:</strong> on NGO, Unity Transport carries UDP or WebSockets, not both, and apps host over UDP, which browsers can't use. Fish-Net's apps host over UDP too (Tugboat).</p>
 <p><strong>Fix:</strong> have the host use <strong>Host Online</strong> and share the code (your project needs online rooms: the <strong>Online rooms</strong> step in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>). If browsers must join by address, use Mirror, whose Multiplex transport carries both.</p>
 <h3 id="webgl-players-cant-connect">WebGL players can't connect</h3>
 <p><strong>Cause:</strong> browsers can't use the KCP transport.</p>
@@ -926,9 +700,6 @@ last.</p>
 <p><strong>Symptom:</strong> a desktop or mobile app connects and the host sees them join, but the app stays on "Connecting to the lobby" and logs "The host hasn't accepted the canvas". Other browsers can join the same room.</p>
 <p><strong>Cause:</strong> browsers and apps reach Unity Relay in different ways. Apps encrypt each packet, which adds 37 bytes when Relay passes a browser's packet on. Unity Relay Transport keeps browser packets small enough for that, but transport network settings changed by hand can make a full-size packet too big to read: the app connects but never receives the lobby.</p>
 <p><strong>Fix:</strong> keep a browser's Max Message Size at 1363 or lower.</p>
-<h3 id="the-host-and-server-buttons-are-missing-in-the-editor">The Host and Server buttons are missing in the editor</h3>
-<p><strong>Cause:</strong> Mirror's HUD hides them while the build target is WebGL.</p>
-<p><strong>Fix:</strong> switch the build target to your desktop platform to host from the editor. The WebGL build you already made still connects to it.</p>
 <h3 id="the-copy-button-doesnt-copy-the-room-code-in-a-browser">The Copy button doesn't copy the room code in a browser</h3>
 <p><strong>Cause:</strong> browsers restrict the clipboard, and this varies by browser.</p>
 <p><strong>Fix:</strong> read the code out, or type it instead.</p>
@@ -936,14 +707,16 @@ last.</p>
 <p><strong>Cause:</strong> browsers pause a page in the background, and the host's game runs the room, so timers stop for everyone. After a few seconds it carries on when the phone wakes; after about 10 the room is gone (players see the connection was lost, the host returns to the menu with a message).</p>
 <p><strong>Fix:</strong> host again for a new code. To avoid it, host from a device that stays on the page, or from a desktop.</p>
 <h2 id="steam">Steam</h2>
-<h3 id="steam-rooms-dont-appear-or-host-stays-on-the-local-network">Steam rooms don't appear, or Host stays on the local network</h3>
-<p><strong>Symptom:</strong> Online Rooms is set to Steam, but Host gives no code, or the Console says "Steam didn't start".</p>
-<p><strong>Cause:</strong> the Steam client isn't running or signed in, the App ID is wrong, or the build target isn't Windows, Mac or Linux (so the Steam parts aren't compiled).</p>
+<h3 id="steam-rooms-dont-appear-host-stays-on-the-local-network-or-missing-interface-adapter-no-steamutils011-or-failed-to-initialize-csteamapicontext">Steam rooms don't appear, Host stays on the local network, or "Missing interface adapter", "No SteamUtils011" or "Failed to initialize CSteamAPIContext"</h3>
+<p><strong>Symptom:</strong> Online Rooms is set to Steam, but Host gives no code (or Host Online is missing on one machine), and the Console says "Steam didn't start" or the Player log has one of these. Steam may still show you playing the game.</p>
+<p><strong>Cause:</strong> the Steam client isn't running, signed in or up to date (an old client lacks something the Steam library asks for, and newer library versions ask for more), the App ID is wrong, or the build target isn't Windows, Mac or Linux (so the Steam parts aren't compiled).</p>
 <p><strong>Fix:</strong></p>
 <ol>
-<li>Start Steam and sign in, then restart the game.</li>
+<li>Start Steam and sign in. On a machine that fails, choose <strong>Steam &gt; Check for Updates</strong> and restart Steam. Then restart the game: the log names anything still missing.</li>
+<li>On a Steam beta, try leaving it.</li>
 <li>Check <strong>Steam App Id</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager &gt; Help &gt; Project Settings</strong>, and that <code>steam_appid.txt</code> is beside your build.</li>
 <li>Check the build target in File &gt; Build Profiles.</li>
+<li>In your project, stay on the kit's tested version, 2025.164.1, from <strong>Get Steam Support</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>: it works with more players' clients.</li>
 </ol>
 <p>The Player log has Steam's exact error. On a Mac, an unsigned build may also need <code>xattr -cr</code> run on the app.</p>
 <h3 id="the-invite-button-does-nothing-on-steam">The Invite button does nothing on Steam</h3>
@@ -952,15 +725,6 @@ last.</p>
 <h3 id="ignored-a-steam-invite">"Ignored a Steam invite"</h3>
 <p><strong>Cause:</strong> the player accepting the invite is already in a game.</p>
 <p><strong>Fix:</strong> leave the game, then accept the invite again.</p>
-<h3 id="steam-missing-interface-adapter-no-steamutils011-or-failed-to-initialize-csteamapicontext">Steam: "Missing interface adapter", "No SteamUtils011", or "Failed to initialize CSteamAPIContext"</h3>
-<p><strong>Symptom:</strong> on one machine, Host Online is missing and the Player log has one of these. Steam may still show you playing the game.</p>
-<p><strong>Cause:</strong> that machine's Steam client is out of date, so it lacks something the Steam library asks for (newer library versions ask for more).</p>
-<p><strong>Fix:</strong></p>
-<ol>
-<li>On that machine, choose <strong>Steam &gt; Check for Updates</strong>, restart Steam, then restart the game. The log names anything still missing.</li>
-<li>On a Steam beta, try leaving it.</li>
-<li>In your project, stay on the kit's tested version, 2025.164.1, from <strong>Get Steam Support</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>: it works with more players' clients.</li>
-</ol>
 <h2 id="phones-browsers-and-builds">Phones, browsers and builds</h2>
 <h3 id="buttons-are-hidden-under-the-phones-notch">Buttons are hidden under the phone's notch</h3>
 <p><strong>Cause:</strong> your own full-screen panel has no <strong>Safe Area</strong> component (the layouts' game screen, lobby and menu have one).</p>
@@ -971,12 +735,6 @@ last.</p>
 <h3 id="in-a-phone-browser-closing-the-keyboard-sends-the-chat-message">In a phone browser, closing the keyboard sends the chat message</h3>
 <p><strong>Cause:</strong> a known quirk of Unity's web player: phone browsers report "keyboard closed" like Return, so the message is sent.</p>
 <p><strong>Fix:</strong> finish typing before closing the keyboard, or delete the line.</p>
-<h3 id="on-a-phone-backspace-deletes-the-whole-text-field">On a phone, backspace deletes the whole text field</h3>
-<p><strong>Cause:</strong> the field selects all its text when it gets focus (<strong>On Focus - Select All</strong> on the TMP Input Field), so backspace deletes the selection. The kit's fields have it off.</p>
-<p><strong>Fix:</strong> turn it off on your own fields.</p>
-<h3 id="full-screen-keeps-closing-on-ipad">Full screen keeps closing on iPad</h3>
-<p><strong>Cause:</strong> swiping down leaves full screen in iPad browsers, so drawing keeps triggering it. Phones and desktop browsers are fine.</p>
-<p><strong>Fix:</strong> play in the normal browser view there.</p>
 <h3 id="painting-works-in-the-editor-but-not-in-a-build-on-an-object-marked-static">Painting works in the editor but not in a build, on an object marked Static</h3>
 <p><strong>Cause:</strong> with <strong>Batching Static</strong> on, a build merges static meshes into one that can't be read. The Console says the object "can't be painted in a build".</p>
 <p><strong>Fix:</strong> untick <strong>Batching Static</strong> on the object, or press the fix in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager &gt; Check My Model</strong>. <strong>Make Selected Object Paintable</strong> does this for you, so it only comes back if the flag is set again later.</p>
@@ -1003,31 +761,20 @@ last.</p>
 <h3 id="the-portrait-layout-never-shows-or-always-shows">The portrait layout never shows (or always shows)</h3>
 <p><strong>Cause:</strong> the <strong>UI Layout Switcher</strong> picks portrait when width / height is below <strong>Portrait Below Aspect</strong> (default 1).</p>
 <p><strong>Fix:</strong> in the editor, pick a portrait resolution in the Game view. Keep the switcher on an object outside both layouts.</p>
-<h3 id="the-drawing-canvas-disappears-or-a-layout-says-not-connected-after-switching-layouts">The drawing canvas disappears, or a layout says "Not connected", after switching layouts</h3>
+<h3 id="the-drawing-canvas-disappears-after-switching-layouts-the-debug-panel-says-not-connected">The drawing canvas disappears after switching layouts (the debug panel says "Not connected")</h3>
 <p><strong>Cause:</strong> turning a layout off yourself also turns off the canvas inside it, which stops its network sync.</p>
-<p><strong>Fix:</strong> switch layouts with the <strong>UI Layout Switcher</strong>: it keeps both layouts running, only hides one, and moves the canvas into the one showing.</p>
-<h3 id="with-both-layouts-the-host-and-clients-dont-see-each-others-drawings">With both layouts, the host and clients don't see each other's drawings</h3>
-<p><strong>Cause:</strong> a networked canvas made while playing with no id is identified by where it sits in the scene, so it must start in the same place on every machine. The UI Layout Switcher moves it only after it has registered.</p>
-<p><strong>Fix:</strong> to be safe regardless of layout, give the Networked Canvas an explicit <strong>Canvas Id</strong>.</p>
+<p><strong>Fix:</strong> switch layouts with the <strong>UI Layout Switcher</strong>: it keeps both layouts running and only hides one, and the scene's <strong>Canvas Placer</strong> moves the canvas into the one showing.</p>
 <h3 id="-needs-a-drawing-kit-ui-component-on-a-parent-object">"... needs a Drawing Kit UI component on a parent object"</h3>
-<p><strong>Cause:</strong> UI kit widgets find the game and the canvas through a <strong>Drawing Kit UI</strong> component above them.</p>
+<p><strong>Cause:</strong> UI kit widgets take their look and sounds from a <strong>Drawing Kit UI</strong> component above them.</p>
 <p><strong>Fix:</strong> add one to your UI's root object (the kit's layout prefabs have it), or use the Drawing Kit Toolbar in <code>UI/Prefabs</code> (or a game's layout in its <code>Examples/Games/&lt;game&gt;/UI</code> folder).</p>
-<h3 id="a-list-widget-players-chat-swatches-shows-nothing">A list widget (players, chat, swatches) shows nothing</h3>
-<p><strong>Cause:</strong> the widget's <strong>Container</strong> (where its rows go) is empty; the Console names the template.</p>
-<p><strong>Fix:</strong> assign the object the rows go under, usually the row template's parent. The kit's prefabs have it set: if one doesn't, your scene changed it (<strong>Overrides &gt; Revert</strong>).</p>
-<h3 id="palette-ui--has-no-swatch-template">"Palette UI ... has no Swatch Template"</h3>
-<p><strong>Cause:</strong> the palette copies a swatch object for every color.</p>
-<p><strong>Fix:</strong> assign a Palette Swatch below it as <strong>Swatch Template</strong>, or start from the Palette prefab.</p>
+<h3 id="a-list-widget-players-chat-swatches-shows-nothing-or-palette-ui--has-no-swatch-template">A list widget (players, chat, swatches) shows nothing, or "Palette UI ... has no Swatch Template"</h3>
+<p><strong>Cause:</strong> the widget's <strong>Container</strong> (where its rows go) is empty, or the palette has no <strong>Swatch Template</strong> (the swatch it copies for every color); the Console names the template or the palette.</p>
+<p><strong>Fix:</strong> assign the object the rows go under (usually the row template's parent), or a Palette Swatch below the palette as <strong>Swatch Template</strong>. The kit's prefabs have them set: if one doesn't, your scene changed it (<strong>Overrides &gt; Revert</strong>), or start from the Palette prefab.</p>
 <h3 id="a-label-is-empty-in-one-scene-but-fine-in-the-prefab">A label is empty in one scene but fine in the prefab</h3>
 <p><strong>Cause:</strong> the scene saved an override on the prefab (for example, the label switched off).</p>
 <p><strong>Fix:</strong> select the label in the Hierarchy and use <strong>Overrides → Revert</strong> in the Inspector (or right-click → Prefab → Revert).</p>
-<h3 id="the-ui-prefab--is-missing">"The UI prefab '...' is missing"</h3>
-<p><strong>Cause:</strong> the prefabs were deleted or moved.</p>
-<p><strong>Fix:</strong> reimport the kit (<strong>Window &gt; Package Manager</strong>, My Assets, its <strong>Import</strong> button).</p>
 <h3 id="building-the-ui-prefabs-failed">"Building the UI prefabs failed"</h3>
 <p><strong>Fix:</strong> the error just above it in the Console has the details. Please report it with your Unity version.</p>
-<h3 id="nothing-animates">Nothing animates</h3>
-<p><strong>Cause:</strong> <strong>Reduce motion</strong> is on in Settings (saved on the device), or your code set <code>UIMotion.Allowed = false</code>.</p>
 <h3 id="theres-no-music">There's no music</h3>
 <p><strong>Check:</strong></p>
 <ul>
@@ -1036,27 +783,18 @@ last.</p>
 <li>The layout has a <strong>Music Player</strong> (the kit's layouts have one).</li>
 </ul>
 <h2 id="ui-themes-text-and-translation">UI: themes, text and translation</h2>
-<h3 id="the-theme-choice-isnt-in-settings">The Theme choice isn't in Settings</h3>
-<p><strong>Cause:</strong> it hides when the theme library in use has fewer than two themes. The kit's has the nine built-in ones; once you set the game's theme in the Manager, players pick from My Themes (<code>Assets/My Drawing Kit/Resources</code>).</p>
-<p><strong>Fix:</strong> add themes to the My Themes list.</p>
-<h3 id="buttons-show-text-instead-of-icons">Buttons show text instead of icons</h3>
-<p><strong>Cause:</strong> the theme's icon slot for that button is empty. A theme made with Create &gt; EZPZ Draw &amp; Paint Kit &gt; UI Theme starts with empty slots; the built-in themes have every icon unless its file is missing ("Icon missing" below).</p>
-<p><strong>Fix:</strong> assign sprites to the slots (<a href="ui.html"><code>Documentation/UI.md</code></a>, <em>Adding icons</em>), or start from a built-in theme with <strong>Make My Copy</strong>.</p>
-<h3 id="icon-missing-texture-missing-sound-missing-or-font-missing-when-rebuilding">"Icon missing", "Texture missing", "Sound missing" or "Font missing" when rebuilding</h3>
-<p><strong>Cause:</strong> a file the built-in themes use was moved or deleted from <code>DrawingKit/UI/</code>. Until it's back, that slot falls back to text labels, plain colors, silence or the default font.</p>
-<p><strong>Fix:</strong> restore it (reimport the package) and rebuild.</p>
+<h3 id="buttons-show-text-instead-of-icons-or-icon-missing-texture-missing-sound-missing-or-font-missing">Buttons show text instead of icons, or "Icon missing", "Texture missing", "Sound missing" or "Font missing"</h3>
+<p><strong>Cause:</strong> the theme's icon slot for that button is empty. A theme made with Create &gt; EZPZ Draw &amp; Paint Kit &gt; UI Theme starts with empty slots; the built-in themes have every icon unless a file they use was moved or deleted from <code>DrawingKit/UI/</code> (the Console names it when the UI prefabs are built). Until it's back, that slot falls back to text labels, plain colors, silence or the default font.</p>
+<p><strong>Fix:</strong> assign sprites to the slots (<a href="ui.html"><code>Documentation/UI.md</code></a>, <em>Adding icons</em>), or start from a built-in theme with <strong>Make My Copy</strong>. For a missing file, reimport the package.</p>
 <h3 id="the-drawing-looks-slightly-tinted-or-grainy-or-black-looks-grey">The drawing looks slightly tinted or grainy, or black looks grey</h3>
 <p><strong>Cause:</strong> that's the theme's canvas paper layer. It multiplies (white becomes paper, black stays black) and never changes the drawing itself. If black looks grey, the paper shader <code>Resources/EZPZDrawingKitUIMultiply</code> is missing (the Console says so).</p>
 <p><strong>Fix:</strong> lower the alpha of <strong>Canvas Paper Tint</strong> for less paper, or turn off <strong>Canvas Paper</strong> on the theme. If black looks grey, reimport the kit.</p>
 <h3 id="my-themes-lines-or-glow-are-black-or-a-themes-lines-show-in-another-theme">My theme's lines or glow are black, or a theme's lines show in another theme</h3>
 <p><strong>Cause:</strong> light lines (Blueprint's white lines, Neon's glow) come from the theme's <strong>Colored Edges</strong> and its <strong>Edge Material</strong>. Black lines mean Colored Edges is off, or the material is missing or uses another shader. Themes switch the material on every themed shape, but an image you gave a material of your own keeps it.</p>
 <p><strong>Fix:</strong> turn on Colored Edges and assign a material with the kit's UI Edge shader (<code>UI/Themes/Blueprint Edges.mat</code>). Give images with a material of your own their own colors too.</p>
-<h3 id="text-touches-the-border-or-glow-of-my-themes-panels-and-buttons">Text touches the border or glow of my theme's panels and buttons</h3>
-<p><strong>Cause:</strong> the theme's shapes draw an edge inside their outline, deeper than the space the layouts leave (so it shows in some themes only).</p>
-<p><strong>Fix:</strong> set <strong>Edge Padding</strong> on the theme to how deep its shapes' drawn edge goes on each side, in pixels. Your own layouts need the <strong>Themed Padding</strong> component on their layout group (or a stretched text area) to follow it; the kit's prefabs have it.</p>
-<h3 id="a-small-buttons-label-is-tiny-or-missing-in-my-theme">A small button's label is tiny or missing in my theme</h3>
-<p><strong>Cause:</strong> a heavy drawn frame on a small button (the - and + buttons) leaves little room inside it.</p>
-<p><strong>Fix:</strong> lower <strong>Control Edge Scale</strong> on the theme (0.5 draws buttons' and fields' frames half as thick), and turn on <strong>Light Edge</strong> on bars and rows that hold controls.</p>
+<h3 id="text-touches-the-border-or-glow-of-my-themes-panels-and-buttons-or-a-small-buttons-label-is-tiny-or-missing">Text touches the border or glow of my theme's panels and buttons, or a small button's label is tiny or missing</h3>
+<p><strong>Cause:</strong> the theme's shapes draw an edge inside their outline, deeper than the space the layouts leave (so it shows in some themes only). On a small button (the - and + buttons), a heavy drawn frame leaves little room inside it.</p>
+<p><strong>Fix:</strong> set <strong>Edge Padding</strong> on the theme to how deep its shapes' drawn edge goes on each side, in pixels. Your own layouts need the <strong>Themed Padding</strong> component on their layout group (or a stretched text area) to follow it; the kit's prefabs have it. For small buttons, lower <strong>Control Edge Scale</strong> on the theme (0.5 draws buttons' and fields' frames half as thick), and turn on <strong>Light Edge</strong> on bars and rows that hold controls.</p>
 <h3 id="toast-or-button-text-is-hard-to-read-in-my-theme">Toast or button text is hard to read in my theme</h3>
 <p><strong>Cause:</strong> toasts and colored buttons use <strong>On Primary</strong> text on Primary, Success, Warning and Danger.</p>
 <p><strong>Fix:</strong> pick an On Primary color that contrasts with all four (the Dark theme uses dark text on bright buttons).</p>
@@ -1081,23 +819,19 @@ last.</p>
 <h3 id="clicking-in-a-text-field-selects-everything-or-a-double-click-doesnt-select-a-word">Clicking in a text field selects everything, or a double-click doesn't select a word</h3>
 <p><strong>Cause:</strong> the kit's fields click like a browser's (a click places the caret, a double-click selects the word, a triple-click all, through each field's <strong>Input Field Select All</strong>; dragging and Ctrl+A select too). Your own field that selects everything on the first click has <strong>On Focus - Select All</strong> on.</p>
 <p><strong>Fix:</strong> on your own field, turn off On Focus - Select All, and add Input Field Select All for the triple-click.</p>
-<h3 id="i-changed-a-text-in-a-widgets-inspector-and-nothing-happened--the-field-is-gone">I changed a text in a widget's inspector and nothing happened / the field is gone</h3>
-<p><strong>Cause:</strong> texts live in the <strong>UI Strings</strong> assets (one per owner, in <code>Resources/DrawingKitStrings</code> folders; see UI.md "Text and translation").</p>
+<h3 id="i-changed-a-text-in-a-widgets-inspector-and-nothing-happened--the-field-is-gone-or-a-text-still-shows-the-old-wording">I changed a text in a widget's inspector and nothing happened / the field is gone, or a text still shows the old wording</h3>
+<p><strong>Cause:</strong> texts live in the <strong>UI Strings</strong> assets (one per owner, in <code>Resources/DrawingKitStrings</code> folders; see UI.md "Text and translation"). A label with no <strong>String Key</strong>, or your own text that isn't in the asset yet, keeps its wording. Game messages from your own mode need a key (<code>KitTextDefinition</code>) to be reworded; plain strings are shown as sent.</p>
 <p><strong>Fix:</strong> find the text with the inspector's search box (for example "(you)" or "Host") and change it there.</p>
-<h3 id="a-text-still-shows-the-old-wording">A text still shows the old wording</h3>
-<p><strong>Cause:</strong> the label has no <strong>String Key</strong>, or your own text isn't in the asset yet. Game messages from your own mode need a key (<code>KitTextDefinition</code>) to be reworded; plain strings are shown as sent.</p>
-<h3 id="some-players-see-english-messages-in-a-translated-game">Some players see English messages in a translated game</h3>
-<p><strong>Cause:</strong> their language has no text for that message, so English is shown (missing and empty translations both fall back).</p>
-<p><strong>Fix:</strong> find the text in the English UI Strings asset (search box), and add the same section and name to that language's copy with <strong>Add A Text</strong>.</p>
 <h3 id="the-text--doesnt-use-the-same-0-1-as-the-kits--so-the-english-is-shown-instead">"The text ... doesn't use the same {0}, {1}... as the kit's ..., so the English is shown instead"</h3>
 <p><strong>Cause:</strong> a reworded or translated text lost a value (<code>{0}</code>) or uses one that doesn't exist (<code>{2}</code> where there are two), so it would show a wrong sentence. The game shows the kit's English for that line.</p>
 <p><strong>Fix:</strong> select the UI Strings asset named in the message: its inspector marks the line (search for the key). Use the same <code>{0}</code>, <code>{1}</code>... as the English, in any order.</p>
-<h3 id="a-translation-doesnt-show-up">A translation doesn't show up</h3>
+<h3 id="a-translation-doesnt-show-up-or-some-players-see-english-messages">A translation doesn't show up, or some players see English messages</h3>
 <p><strong>Check:</strong></p>
 <ul>
 <li>The translated UI Strings asset is in a <code>Resources/DrawingKitStrings</code> folder, not inside an Editor folder (or added with <code>UIStrings.AddLibrary</code>). Its inspector warns otherwise, and <strong>Move It There</strong> fixes it. Select the Language to see every asset in it.</li>
 <li>Its <strong>Language</strong> is the one you switch to with <code>UIStrings.SetLanguage</code>.</li>
 <li>Players start in their device's language only if some asset has it; otherwise, call <code>SetLanguage</code> yourself.</li>
+<li><strong>Some messages in English:</strong> their language has no text for that message (missing and empty translations both fall back). Find the text in the English UI Strings asset (search box), and add the same section and name to that language's copy with <strong>Add A Text</strong>.</li>
 </ul>
 <h2 id="game-templates-setting-up">Game templates: setting up</h2>
 <h3 id="game-session-has-no-game-mode---has-no-settings-asset-assigned">"Game Session has no game mode" / "... has no settings asset assigned"</h3>
@@ -1105,13 +839,9 @@ last.</p>
 <h3 id="only-one-game-session-can-be-active-at-a-time">"Only one Game Session can be active at a time"</h3>
 <p><strong>Cause:</strong> a scene can have one Game Session.</p>
 <p><strong>Fix:</strong> remove the extra one.</p>
-<h3 id="the-game-session-controls-no-canvases-and-turns-clearing-and-palettes-do-nothing">"The Game Session controls no canvases", and turns, clearing and palettes do nothing</h3>
-<p><strong>Cause:</strong> the game controls only the canvases its Game Session names, never everything in the scene.</p>
-<p><strong>Fix:</strong> on the Game Session, set <strong>Canvases From</strong>: <strong>These Canvases</strong> and list the game's drawings, or <strong>A Player Canvas Pool</strong> and assign it.</p>
-<h3 id="the-toolbar-paints-on-the-wrong-canvas-or-does-nothing-in-a-pool-game">The toolbar paints on the wrong canvas or does nothing in a pool game</h3>
-<p><strong>Fix:</strong> on the <strong>Game Session</strong>, <strong>Canvases From</strong> must be <strong>A Player Canvas Pool</strong>, with the scene's pool assigned. The <strong>Game Canvas Director</strong> (on the game's UI root) follows that session, and moves the player's brush to the canvas the pool shows.</p>
-<h3 id="nothing-shows-until-the-game-starts">Nothing shows until the game starts</h3>
-<p><strong>Cause:</strong> a player's canvas appears when <code>BeginRound</code> gives them one; until then nothing is assigned, so nothing shows.</p>
+<h3 id="the-game-session-controls-no-canvases--the-game-session-has-no-player-canvas-pool-or-the-toolbar-paints-on-the-wrong-canvas-in-a-pool-game">"The Game Session controls no canvases" / "The Game Session has no Player Canvas Pool", or the toolbar paints on the wrong canvas in a pool game</h3>
+<p><strong>Cause:</strong> the game controls only the canvases its Game Session names (turns, clearing and palettes too), never everything in the scene.</p>
+<p><strong>Fix:</strong> on the Game Session, set <strong>Canvases From</strong>: <strong>These Canvases</strong> and list the game's drawings, or <strong>A Player Canvas Pool</strong> and assign the scene's pool (add a <strong>Player Canvas Pool</strong> to the scene if it has none: <a href="gamemodes.html"><code>GameModes.md</code></a>, Private canvases). The <strong>Game Canvas Director</strong> (on the game's UI root) follows that session, and moves the player's brush to the canvas the pool shows.</p>
 <h3 id="after-adding-a-games-ui-clicking-the-canvas-does-nothing">After adding a game's UI, clicking the canvas does nothing</h3>
 <p><strong>Check:</strong></p>
 <ul>
@@ -1119,29 +849,12 @@ last.</p>
 <li><strong>Is the drawing canvas inside its box?</strong> The scene's <strong>Canvas Placer</strong> puts it in the box the game asks for by name (in the examples, the <strong>Game Canvas Director</strong>'s boxes), in the showing layout's <strong>Canvas Boxes</strong>; the Console says if a layout has no box of that name. A panel covering it takes the clicks.</li>
 <li><strong>Did you add your own Image on top of the canvas?</strong> Turn off its <strong>Raycast Target</strong>.</li>
 </ul>
-<h3 id="the-canvas-shows-in-the-lobby-but-not-during-the-game">The canvas shows in the lobby but not during the game</h3>
-<p><strong>Cause:</strong> the game UI in your scene has saved overrides on its <strong>Canvas Area</strong> (Width and Height 0), so the canvas has no size. It happens when the UI prefabs were rebuilt and an old override now lands on another object.</p>
-<p><strong>Fix:</strong> in your scene, select the game UI's <strong>Game Screen &gt; Canvas Area</strong>, right-click its Rect Transform and choose <strong>Revert</strong> (or revert only that one in the prefab's Overrides list). Don't use <strong>Revert All</strong>: it also removes the canvas you added under the UI.</p>
-<h3 id="the-how-to-play-popup-never-opens-by-itself--opens-every-time">The how-to-play popup never opens by itself / opens every time</h3>
-<p><strong>Cause:</strong> it opens once per device per game (by <strong>Game Title</strong>), the first time a player reaches the lobby.</p>
-<p><strong>Fix:</strong> turn it off with <strong>Show How To Play First Time</strong> on the game mode settings. To see it again, delete the PlayerPrefs key <code>EZPZ.DrawingKit.HowToPlaySeen.&lt;Game Title&gt;</code> (or call <code>PlayerPrefs.DeleteAll()</code> while testing).</p>
 <h2 id="game-templates-lobby-chat-and-results">Game templates: lobby, chat and results</h2>
 <h3 id="the-start-game-button-does-nothing">The Start Game button does nothing</h3>
 <p><strong>Cause:</strong> only the room owner (the host) can start, and the game mode must agree. The reason appears in the chat, for example "At least 2 players are needed to start", "Waiting for 1 player to get ready" or "There are no words to draw".</p>
 <p><strong>Fix:</strong> who must be ready is the <strong>Ready Rule</strong> in the game mode settings (Not Needed / Everyone But Owner). The host never needs to be ready.</p>
 <h3 id="my-room-setting-change-was-ignored">My room setting change was ignored</h3>
 <p><strong>Cause:</strong> only the room owner can change room settings, values are clamped to the limits in the settings asset, and by default settings are locked while a game runs (<strong>Lock Room Settings During Game</strong>).</p>
-<h3 id="players-cant-join-this-game-has-already-started">Players can't join: "This game has already started"</h3>
-<p><strong>Cause:</strong> <strong>Late Join</strong> is set to Refuse in the game mode's settings, so a player joining a running game goes back to the menu.</p>
-<p><strong>Fix:</strong> wait for the game to end, or set Late Join to Join As Player or Spectate.</p>
-<h3 id="a-player-is-stuck-watching-watching">A player is stuck watching ("(watching)")</h3>
-<p><strong>Cause:</strong> they joined while the room was full or a game was running (<strong>Late Join</strong> = Spectate), or were idle.</p>
-<p><strong>Fix:</strong> spectators play again when the game returns to the lobby, if there's room under <strong>Max Players</strong>.</p>
-<h3 id="the-host-removed-you-from-the-game">"The host removed you from the game."</h3>
-<p><strong>Cause:</strong> the room owner kicked you (Kick in the player list). You can join again.</p>
-<p><strong>Fix:</strong> game makers can turn kicking off with <strong>Allow Kick</strong> in the game mode settings, or hide the button with <strong>Show Kick</strong> on the Player List.</p>
-<h3 id="theres-no-kick-button">There's no Kick button</h3>
-<p><strong>Cause:</strong> only the room owner sees it, on other players' rows, and only when <strong>Allow Kick</strong> is on in the game mode settings and <strong>Show Kick</strong> on the Player List.</p>
 <h3 id="a-players-name-or-chat-shows-asterisks">A player's name or chat shows asterisks</h3>
 <p><strong>Cause:</strong> the word filter matched a blocked word, possibly inside a longer word.</p>
 <p><strong>Fix:</strong> add false positives to a Word Filter asset's <strong>Allowed Words</strong>, or turn off <strong>Filter Names</strong> / <strong>Filter Chat</strong> in the game mode settings.</p>
@@ -1150,45 +863,21 @@ last.</p>
 <h3 id="youre-sending-messages-too-fast">"You're sending messages too fast"</h3>
 <p><strong>Cause:</strong> chat is rate limited.</p>
 <p><strong>Fix:</strong> change <strong>Chat Messages Per Second</strong> in the game mode settings.</p>
-<h3 id="a-word-can-never-be-guessed">A word can never be guessed</h3>
-<p><strong>Cause:</strong> the chat filter hides it (the guess arrives as asterisks).</p>
-<p><strong>Fix:</strong> select the Word List: its inspector lists such words. Remove them, or add them to your Word Filter's <strong>Allowed Words</strong>.</p>
-<h3 id="n-of-the-custom-words-were-left-out">"N of the custom words were left out"</h3>
-<p><strong>Cause:</strong> the game's Word Filter hides them (with Filter Chat on, nobody could type them as a guess, and they'd show as asterisks), or they're longer than the limit (32 characters in Guess the Drawing).</p>
-<p><strong>Fix:</strong> use other words, or add them to the filter's <strong>Allowed Words</strong>.</p>
-<h3 id="-has-too-few-words-here-so-every-category-is-used--use-only-custom-is-on-but-nothing-was-typed">"... has too few words here, so every category is used" / "Use Only Custom is on, but nothing was typed"</h3>
-<p><strong>Cause:</strong> the chosen category (in the chosen pack) or the custom words list has fewer words than a game needs (twice the Word Choices, at least 5).</p>
-<p><strong>Fix:</strong> pick another category or pack, or add more words.</p>
-<h3 id="-didnt-draw-anything-so-their-turn-is-skipped">"... didn't draw anything, so their turn is skipped"</h3>
-<p><strong>Cause:</strong> the drawer finished no stroke within <strong>Idle Skip After</strong> seconds (Guess the Drawing settings). After <strong>Idle Turns Before Spectating</strong> skips in a row, the player watches until the game ends.</p>
-<p><strong>Fix:</strong> raise Idle Skip After, or set it to 0 to never skip.</p>
+<h3 id="n-of-the-custom-words-were-left-out-or-a-word-can-never-be-guessed">"N of the custom words were left out", or a word can never be guessed</h3>
+<p><strong>Cause:</strong> the game's Word Filter hides them (with Filter Chat on, nobody could type them as a guess: a guess arrives as asterisks), or they're longer than the limit (32 characters in Guess the Drawing).</p>
+<p><strong>Fix:</strong> use other words, or add them to the filter's <strong>Allowed Words</strong>. To find them in a Word List, select it and pick your game's filter under <strong>Checking Against</strong>: its inspector lists such words.</p>
 <h3 id="the-game-went-back-to-the-lobby-on-its-own">The game went back to the lobby on its own</h3>
 <p><strong>Cause:</strong> too few players remained (below <strong>Min Players</strong>), for example after someone left or an idle drawer was moved to watching.</p>
 <p><strong>Fix:</strong> turn off <strong>End Game When Too Few Players</strong> to keep going.</p>
 <h3 id="the-results-screen-has-no-drawings">The results screen has no drawings</h3>
 <p><strong>Cause:</strong> drawings are captured when the reveal phase starts. Turns where nobody drew are skipped (<strong>Skip Empty Canvas</strong> on the Drawing Gallery), and players who joined mid-game only have the turns they saw.</p>
-<h3 id="players-cant-get-out-of-the-results">Players can't get out of the results</h3>
-<p><strong>Fix:</strong> everyone has <strong>Leave</strong> on the results screen.</p>
-<h3 id="the-results-never-go-away">The results never go away</h3>
+<h3 id="the-results-never-go-away-or-players-cant-get-out-of-them">The results never go away, or players can't get out of them</h3>
 <p><strong>Cause:</strong> they wait for the room owner to press <strong>Back to Lobby</strong>.</p>
-<p><strong>Fix:</strong> <strong>Results Hold Seconds</strong> in the game's settings sets how long before the room goes back by itself (0 = never).</p>
-<h3 id="theres-no-paintings-button">There's no Paintings button</h3>
-<p>It's on the main menu.</p>
-<h3 id="the-last-games-paintings-are-gone">The last game's paintings are gone</h3>
-<p><strong>Cause:</strong> they're only kept if saved.</p>
-<p><strong>Fix:</strong> press <strong>Take Picture</strong> or <strong>Save Painting</strong> while viewing one in the results (Saving.md, "What players keep").</p>
+<p><strong>Fix:</strong> everyone has <strong>Leave</strong> on the results screen. <strong>Results Hold Seconds</strong> in the game's settings sets how long before the room goes back by itself (0 = never).</p>
 <h2 id="object-paint-contest-and-picture-stack">Object Paint Contest and Picture Stack</h2>
-<h3 id="this-scene-has-no-player-canvas-pool">"This scene has no Player Canvas Pool"</h3>
-<p><strong>Fix:</strong> add a <strong>Player Canvas Pool</strong> to the scene (see <a href="gamemodes.html"><code>GameModes.md</code></a>, Private canvases).</p>
 <h3 id="there-are-no-themes">"There are no themes"</h3>
 <p><strong>Cause:</strong> the settings' <strong>Theme Lists</strong> has no Word List with words (the template uses <strong>Contest Themes</strong> in its <code>Words</code> folder).</p>
 <p><strong>Fix:</strong> add one, or type custom themes in the lobby.</p>
-<h3 id="no-themes-in-that-category">"No themes in that category"</h3>
-<p><strong>Cause:</strong> the chosen category has no themes, so every theme can come up.</p>
-<p><strong>Fix:</strong> add some to that category, or pick another.</p>
-<h3 id="the-lobby-has-no-shared-canvas-to-paint-on">The lobby has no shared canvas to paint on</h3>
-<p><strong>Cause:</strong> <strong>Drawing In Lobby</strong> is off in the game's settings (Object Paint Contest, Picture Stack).</p>
-<p><strong>Fix:</strong> turn it on.</p>
 <h3 id="the-object-sits-behind-the-panels-or-the-picture-in-the-gallery-is-missing">The object sits behind the panels, or the picture in the gallery is missing</h3>
 <p><strong>Check the UI root:</strong></p>
 <ul>
@@ -1196,9 +885,6 @@ last.</p>
 <li>The <strong>Canvas Placer</strong> has its <strong>Layout Switcher</strong>, and <strong>Frame 3D Objects</strong> on with its <strong>Orbit Camera</strong> (it frames the object in the box).</li>
 <li><strong>Contest Stage</strong> has its Orbit Camera too: gallery pictures are taken from that camera.</li>
 </ul>
-<h3 id="everything-looks-flat-or-dark-on-my-stage">Everything looks flat or dark on my stage</h3>
-<p><strong>Cause:</strong> the template's stage is plain, with only a default light.</p>
-<p><strong>Fix:</strong> add your own lights. On HDRP, add a Global Volume with sky and exposure settings.</p>
 <h3 id="the-object-has-no-mesh-in-a-mesh-filter">"The object has no mesh in a Mesh Filter"</h3>
 <p><strong>Cause:</strong> the model in <strong>Objects</strong> must contain a regular mesh (not a Skinned Mesh Renderer). Models with several meshes use only the first.</p>
 <p><strong>Fix:</strong> use a model with a regular mesh, joining several meshes into one first.</p>
@@ -1225,15 +911,9 @@ last.</p>
 <li>Lower Max Layers or Undo Checkpoints.</li>
 </ol>
 <p>See Performance.md.</p>
-<h3 id="painting-is-slow-on-a-detailed-model">Painting is slow on a detailed model</h3>
-<p><strong>Cause:</strong> each stamp looks up the triangles around it, so very detailed models, big brushes and brushes with many stamps (spray) cost the most.</p>
-<p><strong>Fix:</strong> use a lower-detail model on phones and in browsers: Check My Model calls one dense past 100,000 triangles.</p>
-<h3 id="a-big-brush-or-a-spray-stutters-on-one-detailed-model">A big brush or a spray stutters on one detailed model</h3>
-<p><strong>Cause:</strong> a stamp on a 3D object works on every triangle under it, so the cost grows with the brush's area times the model's triangles per area (a 40 cm spray on a model of 86,000 triangles in 80 cm took 12 to 15 ms a stamp).</p>
-<p><strong>Fix:</strong> paint a lighter mesh of that model: in Unity 6.2 and later, <code>MeshLodUtility.GenerateMeshLods</code> makes simpler levels with the same texture layout. Save one level's triangles as a mesh of its own and use it on the object before Make Paintable (3DPainting.md, "Big brushes on detailed models"). Or lower the Painter's <strong>Largest Size In World</strong> (or the Paint Tool's Largest Size).</p>
-<h3 id="paint-trails-a-moment-behind-a-quick-brush-on-a-detailed-3d-model">Paint trails a moment behind a quick brush on a detailed 3D model</h3>
-<p><strong>Cause:</strong> each stamp on a 3D object costs the triangles under it (thousands for a big brush on a detailed character). Rather than stall a frame, the kit lays a quick stroke's stamps over the next few frames, never more than about four behind. Letting go lays the rest at once, and the finished paint is the same.</p>
-<p><strong>Fix:</strong> nothing is wrong. To make it rarer, use a smaller brush on that model, or a model with fewer triangles where it's painted.</p>
+<h3 id="painting-is-slow-on-a-detailed-model-or-a-big-brush-or-a-spray-stutters-on-one">Painting is slow on a detailed model, or a big brush or a spray stutters on one</h3>
+<p><strong>Cause:</strong> a stamp on a 3D object works on every triangle under it, so the cost grows with the brush's area times the model's triangles per area: very detailed models, big brushes and brushes with many stamps (spray) cost the most (a 40 cm spray on a model of 86,000 triangles in 80 cm took 12 to 15 ms a stamp).</p>
+<p><strong>Fix:</strong> paint a lighter mesh of that model (Check My Model calls one dense past 100,000 triangles; use lower-detail models on phones and in browsers): in Unity 6.2 and later, <code>MeshLodUtility.GenerateMeshLods</code> makes simpler levels with the same texture layout. Save one level's triangles as a mesh of its own and use it on the object before Make Paintable (3DPainting.md, "Big brushes on detailed models"). Or lower the Painter's <strong>Largest Size In World</strong> (or the Paint Tool's Largest Size).</p>
 <h3 id="painting-a-moving-character-is-slow">Painting a moving character is slow</h3>
 <p><strong>Symptom:</strong> frames drop only while the pointer is over an animating skinned model.</p>
 <p><strong>Cause:</strong> finding the brush spot needs a snapshot of the current pose, and rebuilding it costs more on heavy models. Nothing is rebuilt while the pose holds still.</p>
@@ -1242,18 +922,12 @@ last.</p>
 <p><strong>Cause:</strong> the canvas wakes and redraws from its strokes all at once, usually because your code called <code>SetAsleep(false)</code> on it. More strokes, bigger brushes and heavier models take longer.</p>
 <p><strong>Fix:</strong> use <code>PlayerCanvasPool.PreparePaintings</code>, or <code>DrawCanvas.WakeInBackground</code> with <code>ContinueWaking</code> each frame (GameModes.md). Reveal one at a time, just before it's shown.</p>
 <h2 id="updating-the-kit-and-your-own-copies">Updating the kit and your own copies</h2>
-<h3 id="my-changes-disappeared-after-updating-the-kit-or-changed-every-game">My changes disappeared after updating the kit, or changed every game</h3>
-<p><strong>Cause:</strong> the change was made to one of the kit's own files (inside <code>Assets/EZPZ Games/DrawingKit</code>). Kit updates replace those, and every game that uses one shares it.</p>
-<p><strong>Fix:</strong> change your own copies: select the kit's file and press <strong>Make My Copy</strong>, which also switches your open scene to the copy. For a whole game, see GameModes.md, "Start your own game from one".</p>
+<h3 id="my-changes-disappeared-after-updating-the-kit-or-changed-every-game-settings-prefabs-built-in-themes">My changes disappeared after updating the kit, or changed every game (settings, prefabs, built-in themes)</h3>
+<p><strong>Cause:</strong> the change was made to one of the kit's own files (inside <code>Assets/EZPZ Games/DrawingKit</code>), a prefab or a built-in theme included. Kit updates replace those, and every game that uses one shares it.</p>
+<p><strong>Fix:</strong> change your own copies: select the kit's file and press <strong>Make My Copy</strong>, which also switches your open scene to the copy (a copy of the game's theme becomes the game's theme). Copy a prefab to your own folder before changing it, and use your copy in your scenes. For a whole game, see GameModes.md, "Start your own game from one".</p>
 <h3 id="my-brushes-disappeared-after-updating-the-kit">My brushes disappeared after updating the kit</h3>
 <p><strong>Cause:</strong> they were added to the kit's Brush Library (<code>Settings/Resources/DrawingKitBrushes</code>), which a kit update replaces.</p>
 <p><strong>Fix:</strong> keep them in <strong>My Brushes</strong>: select the kit's Brush Library, press <strong>Make My Brushes</strong>, and add them there (Copy A Kit Brush copies one of the kit's in to tune). The kit uses its brushes and yours together, and never changes My Brushes.</p>
-<h3 id="my-changes-to-a-kit-prefab-disappeared">My changes to a kit prefab disappeared</h3>
-<p><strong>Cause:</strong> a kit update replaces the kit's prefabs.</p>
-<p><strong>Fix:</strong> copy a prefab to your own folder before changing it, and use your copy in your scenes.</p>
-<h3 id="my-changes-to-a-built-in-theme-were-lost">My changes to a built-in theme were lost</h3>
-<p><strong>Cause:</strong> a kit update replaces the built-in themes, like the prefabs.</p>
-<p><strong>Fix:</strong> select the theme, press <strong>Make My Copy</strong> and edit the copy (a copy of the game's theme becomes the game's theme).</p>
 <h2 id="still-stuck">Still stuck?</h2>
 <p>Write to <strong>bryan@ezpzgamestudio.com</strong> with your Unity version, kit version, netcode and its version, render pipeline, and the full Console message.</p>
 </article>

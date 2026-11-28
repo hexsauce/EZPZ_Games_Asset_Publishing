@@ -361,7 +361,7 @@
 <h2 id="your-own-messages-network-channels">Your own messages: network channels</h2>
 <p>Besides canvases, the kit's network carries <strong>channels</strong>: anything that implements <code>INetworkChannel</code> and registers with <code>NetworkChannels.Register(this)</code>. A game, a vote or a chat of your own plugs in this way, on any netcode.</p>
 <ul>
-<li><strong><code>ChannelId</code>:</strong> the same on every machine. The kit uses 1 (game session), 2 (paint tools), 3 (Shared Clock) and 4 (shared Place Replay): give yours 100 or more.</li>
+<li><strong><code>ChannelId</code>:</strong> the same on every machine. The kit uses 1 (game session), 2 (paint tools), 3 (Shared Clock), 4 (shared Place Replay) and 5 (room rules): give yours 100 or more.</li>
 <li><strong>Running:</strong> the router starts and stops it with the network and hands it its messages. It sends with the <code>INetworkChannelSender</code> it's given (<code>SendToClient</code>, <code>SendToServer</code>, <code>DisconnectPlayer</code>).</li>
 <li><strong>Delivery:</strong> reliable by default. Pass <code>reliable: false</code> for frequent small updates where only the newest counts: they may be lost or arrive out of order, and are never split.</li>
 </ul>
