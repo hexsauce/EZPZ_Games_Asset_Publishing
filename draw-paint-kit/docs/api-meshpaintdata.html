@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeshPaintData - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Core/MeshPaintData.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html" aria-current="page">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-painting-core.html">Painting core</a></p>
+<article>
+<h1 id="meshpaintdata">MeshPaintData</h1>
+<p><em>class</em> in <code>Runtime/Core/MeshPaintData.cs</code></p>
+<p>What the surface brush needs to know about a mesh: which triangles a stamp touches in 3D, across seams. A stamp walks outward from the triangle it landed on through triangles that share a 3D corner, so it follows the surface and doesn't jump to a fold of the same piece that only happens to be close by. A model built from separate pieces, like a beam on a wall, also gets paint on the other pieces inside the brush that face the same way. The stamp lies against the average of the faces under it, as one shape, so rough and folded surfaces don't break it up. Pure C# on the mesh's data, so every machine gets the same result.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MeshPaintData(Vector3[] meshVertices, Vector2[] meshUVs, Vector3[] meshNormals, int[] meshTriangles, UVIslandMap islandMap)</code></td>
+<td>Measures a mesh for the surface brush from its arrays (kept, not copied) and its UV pieces. Allocates per-triangle data: make one per mesh.</td>
+</tr>
+<tr>
+<td><code>UVIslandMap Islands</code></td>
+<td>The model's UV islands.</td>
+</tr>
+<tr>
+<td><code>float ObjectPerUV</code></td>
+<td>How long one whole canvas height is on the model, in the mesh's units, averaged over the model.</td>
+</tr>
+<tr>
+<td><code>float MaxWrapAngle</code></td>
+<td>How far around a bend paint goes, in degrees. A stamp paints faces turned up to this far from the way it faces (at most 89: it's laid on straight, so a face square to it has no size there); a stroke or scattered stamp goes on round bends up to it. Beyond it paint stops, so the far side of a thin wall stays clean.</td>
+</tr>
+<tr>
+<td><code>bool IsSkinned</code></td>
+<td>True when the model has a skin (<code>SetSkin</code>): stamps on it can be laid in a pose.</td>
+</tr>
+<tr>
+<td><code>Vector3 FaceNormal(int triangle)</code></td>
+<td>Which way a triangle faces (its flat normal).</td>
+</tr>
+<tr>
+<td><code>void Prepare()</code></td>
+<td>Works out now what the first stroke would otherwise stop to work out: which pieces of the model touch (for stamps that cross gaps), the grid that finds the triangle under a texture point, and the one that finds the triangles under a spray's card. Slow on dense models; a hitch in the middle of painting if left to the first stroke (the first spray on the demo's fire hydrant took 16 ms). Safe to call again.</td>
+</tr>
+<tr>
+<td><code>bool TryLocate(Vector2 uv, int width, int height, out SurfacePoint point)</code></td>
+<td>Finds the spot on the model at a canvas UV. False if no part of the model is there.</td>
+</tr>
+<tr>
+<td><code>bool IsConnectedTo(SurfacePoint from, SurfacePoint to, float tolerance)</code></td>
+<td>True if a walk over the model from one spot reaches another: they're on the same connected surface, not just near each other in space.</td>
+</tr>
+<tr>
+<td><code>SurfacePoint MoveToward(SurfacePoint start, Vector3 target)</code></td>
+<td>Moves a point across the model toward a target just off its surface, hopping through connected triangles (so across seams, but not onto the far side of a thin wall). Scattered stamps use this, so they land evenly on the surface.</td>
+</tr>
+<tr>
+<td><code>bool TryFlatStamp(SurfacePoint center, float radius, float cos, float sin, int width, int height, float maxPixels, Vector2[] corners)</code></td>
+<td>The flat four-cornered shape (0-1 UVs) a small stamp here covers in the texture, from this triangle's own map, so it needn't draw every triangle under it. False when it's wider than maxPixels, near a seam or near another part of the model.</td>
+</tr>
+<tr>
+<td><code>SurfacePoint CollectStamp(SurfacePoint landed, Vector3 facing, Vector3 middle, float radius, float reach, bool covers, List&lt;int&gt; results)</code></td>
+<td>The triangles a stamp here paints, and the stamp's card: one flat shape the tip is laid on straight from, so it keeps its shape whatever the surface does under it. The card faces <code>facing</code> (on the model: how the one who painted it held it). With none (zero: a stroke nobody aimed) it faces as the faces under it do on average, turned to lie on the surface under it as far as that surface is flat. Its middle is <code>middle</code> from where it landed (on the model; zero: there). It reaches outward from where it landed through triangles that share a 3D corner, and other pieces that touch; a face turned away from the card gets no paint.</td>
+</tr>
+<tr>
+<td><code>SurfacePoint CollectStamp(SurfacePoint landed, Vector3 facing, Vector3 middle, float radius, float reach, bool covers, float widening, List&lt;int&gt; results)</code></td>
+<td>As the one before, for a covering card seen from an eye (a spray's): its radius is the one it has at its middle, and it's wider by <code>widening</code> for each step farther from the eye (against its facing).</td>
+</tr>
+<tr>
+<td><code>Vector3 CardMiddle(SurfacePoint landed, Vector3 middle)</code></td>
+<td>Where a card's middle is on this model: <code>middle</code> (on the model) from where it landed, as the stamp's pose has it (<code>SetStampPose</code>).</td>
+</tr>
+<tr>
+<td><code>void CollectNear(SurfacePoint from, float radius, float reach, List&lt;int&gt; results)</code></td>
+<td>The triangles within a radius of a spot that a walk along the surface reaches from it (and other pieces that touch), whichever way they face: what's near the spot on the model, not just close by in space.</td>
+</tr>
+<tr>
+<td><code>float TurnAsLying(SurfacePoint landed, SurfacePoint lying, float turn)</code></td>
+<td>A stamp's turn (radians, in the canvas's pixels where it landed) as it lies on its card: its turn is a direction on the face it landed on, laid straight down onto the card (see <code>CollectStamp</code>).</td>
+</tr>
+<tr>
+<td><code>void GetCorner(int triangle, int corner, out Vector3 position, out Vector2 uv)</code></td>
+<td>A triangle's corner (0-2): its place on the model (in its rest shape) and in the texture.</td>
+</tr>
+<tr>
+<td><code>void GetPosedCorner(int triangle, int corner, out Vector3 position, out Vector2 uv)</code></td>
+<td>A triangle's corner (0-2) where the stamp's pose has it (<code>SetStampPose</code>), and its place in the texture.</td>
+</tr>
+<tr>
+<td><code>void SetSkin(BoneWeight[] weights)</code></td>
+<td>A skinned model's share of each bone at every corner (the mesh's bone weights): with them a stamp can be laid on the model as a pose had it (<code>SetStampPose</code>).</td>
+</tr>
+<tr>
+<td><code>void SetStampPose(SurfacePoint landed, StampPose pose)</code></td>
+<td>The pose the next stamps are laid in (<code>CollectStamp</code>, <code>GetPosedCorner</code>): the model as its bones had it round the spot the stamp landed on. An empty pose, or a model without a skin, is the rest shape.</td>
+</tr>
+<tr>
+<td><code>bool IsIslandBorder(int triangle, int edge)</code></td>
+<td>True if this triangle edge (corner to corner + 1) is on the border of its UV island.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

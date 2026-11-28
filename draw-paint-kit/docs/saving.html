@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saving and replays - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="A saved painting holds the finished picture, its strokes, a timeline of how it was made and a copy of the brushes it used. Loaded onto a canvas (by Auto...">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html" aria-current="page">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Saving</p>
+<article>
+<h1 id="saving-paintings">Saving Paintings</h1><section class="videos"><h2>Watch</h2><div><a class="video" href="../tutorials/#auto-save"><img src="../tutorials/thumbs/02.jpg" alt="" loading="lazy" width="1280" height="720"><span>How do I keep a painting between sessions?</span></a></div></section><nav class="on-page"><h2>On this page</h2><ul><li><a href="#auto-save-an-object-keeps-its-painting">Auto Save: an object keeps its painting</a></li><li><a href="#a-shared-world-auto-save-on-a-multiplayer-canvas">A shared world: Auto Save on a multiplayer canvas</a></li><li><a href="#where-saves-go-one-storage-door">Where saves go: one storage door</a></li><li><a href="#kept-paintings-from-code">Kept paintings, from code</a></li><li><a href="#what-players-keep">What players keep</a></li><li><a href="#the-3d-view">The 3D view</a></li><li><a href="#whats-inside">What's inside</a></li><li><a href="#replays">Replays</a></li><li><a href="#a-whole-place-played-again-place-replay">A whole place, played again (Place Replay)</a></li><li><a href="#rewinding">Rewinding</a></li><li><a href="#good-to-know">Good to know</a></li></ul></nav>
+<p>A saved painting holds the finished picture, its strokes, a timeline of how it was made and a copy of the brushes it used. Loaded onto a canvas (by Auto Save or your code), it carries on where it was: painting, undo, redo and rewinding.</p>
+<h2 id="auto-save-an-object-keeps-its-painting">Auto Save: an object keeps its painting</h2>
+<ol>
+<li>Select a painted object.</li>
+<li>Choose <strong>GameObject &gt; EZPZ Draw &amp; Paint Kit &gt; Add Auto Save</strong> (or right-click its Draw Canvas).</li>
+<li>Press Play, paint, stop, press Play again: the painting is back.</li>
+</ol>
+<p>It adds two components: <strong>Saved Painting</strong> says <em>which</em> painting this object is, and <strong>Auto Saver</strong> says <em>when</em> it saves.</p>
+<h3 id="saved-painting-which-painting">Saved Painting: which painting</h3>
+<p><strong>Key From</strong> sets the key it's saved under:</p>
+<ul>
+<li><strong>Its Place In The Scene</strong> (default): no setup. The editor stamps it from Unity's own id for the object in the scene file, so it survives renaming or moving the object or scene, and a copy (Ctrl+D) gets its own. A new scene needs saving once first (the Inspector says so).</li>
+<li><strong>This Key:</strong> a name you type, such as <code>player-house</code>.</li>
+<li><strong>Code (SetKey):</strong> for objects your game spawns while playing: <code>savedPainting.SetKey("car-" + saveSlot);</code></li>
+</ul>
+<p><strong>Save Picture Too</strong> also keeps the finished picture, for thumbnails in a save slot menu (off: smaller files that save quicker). While playing, the Inspector has <strong>Save Now</strong>, <strong>Load</strong> and <strong>Delete Save</strong>.</p>
+<h3 id="auto-saver-when">Auto Saver: when</h3>
+<ul>
+<li><strong>Auto Load:</strong> puts the painting back when the scene starts.</li>
+<li><strong>Auto Save:</strong> saves <strong>Save Delay</strong> seconds (2) after the last change (a stroke, undo, redo, clear or rewind; never mid-stroke), and when the game is paused, closed or leaves the scene.</li>
+</ul>
+<p>Turn both off, or remove Auto Saver, to do it from your own code:</p>
+<pre><code class="language-csharp">SavedPainting saved = wall.GetComponent&lt;SavedPainting&gt;();
+saved.Save();      // at your own checkpoint
+saved.Load();      // after your save slot menu
+saved.Delete();    // a &quot;new game&quot;: the painting stays on the wall until it's cleared
+</code></pre>
+<h3 id="without-either-component">Without either component</h3>
+<p>Save any canvas under your own key:</p>
+<pre><code class="language-csharp">PaintingSaver.Save(canvas, &quot;player-house&quot;, false);   // false: no picture inside, smaller and quicker
+PaintingSaver.Load(canvas, &quot;player-house&quot;);          // false if there's none
+PaintingSaver.Has(&quot;player-house&quot;);
+PaintingSaver.Delete(&quot;player-house&quot;);
+</code></pre>
+<h3 id="watch-out-for">Watch out for</h3>
+<ul>
+<li><strong>Two objects with one key</strong> overwrite each other (the first keeps it; the Console names both). A copy spawned while playing carries its original's key, so give it its own with <code>SetKey</code>.</li>
+<li><strong>A changed model</strong> (a game update edited its UVs): the old painting would land in the wrong places, so it isn't put on. The save is kept and the Console says so.</li>
+<li><strong>Browsers:</strong> closing the tab may skip the save on closing; the save a moment after painting stops covers it.</li>
+<li><strong>Saving</strong> runs on the main thread, only after a change, a moment after painting stops, so it lands in a pause.</li>
+</ul>
+<h2 id="a-shared-world-auto-save-on-a-multiplayer-canvas">A shared world: Auto Save on a multiplayer canvas</h2>
+<p>Add Auto Save to a multiplayer canvas (Make Selected Object Multiplayer first) and the painting persists for everyone. The machine running the server keeps it, a player hosting or a <strong>dedicated server</strong>:</p>
+<ul>
+<li><strong>When the server starts,</strong> it loads the painting; everyone sees it, late joiners too.</li>
+<li><strong>A moment after anyone paints</strong> (or undoes, redoes, clears), and <strong>when the server stops</strong>, it saves the server's painting (a dedicated server too).</li>
+<li><strong>Players' machines</strong> never save or load the shared painting. Offline (never hosted) it does nothing. Each player can still keep their own copy with Save Painting.</li>
+</ul>
+<p>Brushes are matched to the Brush Library <strong>by name</strong>; a brush that's gone shows as the round brush, and the Console names it.</p>
+<h3 id="undo-and-loaded-paint">Undo and loaded paint</h3>
+<p>Loaded paint is pinned: no player's undo reaches it, and their Undo and Redo buttons stay off for it. The host can always Clear. <strong>Loaded Paint Undone By</strong> on Saved Painting (multiplayer canvases only):</p>
+<ul>
+<li><em>Nobody</em> (default).</li>
+<li><em>The Host:</em> the host's undo takes loaded strokes back after its own, whoever painted them, and its redo puts them back.</li>
+</ul>
+<p>It's read when the server loads the painting, so a change takes effect the next time it starts.</p>
+<h3 id="who-keeps-the-world">Who keeps the world</h3>
+<p>With the kit's own storage, it's the device of whoever runs the server: the same host (or your dedicated server) each time keeps one world. For the same world whoever hosts, use a shared store (<code>Saves.Store = myCloudStore</code>, see <a href="#where-saves-go-one-storage-door">Where saves go</a>).</p>
+<blockquote>
+<p><strong>Note:</strong> Loaded strokes keep their old painters, so a canvas whose Visibility depends on the painter (Owner Only) shows them oddly. Persistent worlds use Everyone.</p>
+</blockquote>
+<h2 id="where-saves-go-one-storage-door">Where saves go: one storage door</h2>
+<p>Everything the kit keeps goes through one save store, <code>Saves.Store</code>: auto saves (in <strong>Saved Paintings</strong>), and the paintings and pictures players keep (a folder for each game). The kit's own store writes files in <strong>Drawings</strong> inside <code>Application.persistentDataPath</code> (the site's storage in a browser), and a crash never leaves half a file.</p>
+<pre><code class="language-csharp">Saves.Device.Root = myFolder;          // the kit's files somewhere else on this device
+Saves.Store = new MyCloudStore();      // or your game's own save system, once at startup
+</code></pre>
+<h3 id="your-own-store">Your own store</h3>
+<p>Implement <code>ISaveStore</code>: <code>Write(key, bytes)</code>, <code>OpenRead(key)</code> (a stream), <code>Delete(key)</code> and <code>List(folder, results)</code>. Keys are paths like <code>Saved Paintings/player-house.ezdrawing</code>. With your own store, <strong>Show Folder</strong> is hidden.</p>
+<blockquote>
+<p><strong>Note:</strong> The kit calls the store from the main thread and expects an answer right away, so a cloud store keeps a copy on the device and syncs on its own.</p>
+</blockquote>
+<p>A store that keeps everything in memory, as a starting point (a real one writes through to your save system):</p>
+<pre><code class="language-csharp">using System;
+using System.Collections.Generic;
+using System.IO;
+using EZPZ.DrawingKit;
+
+public class MyCloudStore : ISaveStore
+{
+    private readonly Dictionary&lt;string, byte[]&gt; files = new Dictionary&lt;string, byte[]&gt;();
+
+    public bool Write(string key, byte[] data)
+    {
+        files[key] = data;
+        return true;
+    }
+
+    public Stream OpenRead(string key)
+    {
+        byte[] data;
+        return files.TryGetValue(key, out data) ? new MemoryStream(data, false) : null;
+    }
+
+    public bool Delete(string key)
+    {
+        return files.Remove(key);
+    }
+
+    public void List(string folder, List&lt;SaveStoreEntry&gt; results)
+    {
+        string prefix = folder.Length &gt; 0 ? folder + &quot;/&quot; : string.Empty;
+
+        foreach (KeyValuePair&lt;string, byte[]&gt; file in files)
+        {
+            if (file.Key.StartsWith(prefix) &amp;&amp; file.Key.IndexOf('/', prefix.Length) &lt; 0)
+            {
+                SaveStoreEntry entry = new SaveStoreEntry();
+                entry.Key = file.Key;
+                entry.Size = file.Value.Length;
+                entry.WrittenUtc = DateTime.UtcNow;
+                results.Add(entry);
+            }
+        }
+    }
+}
+</code></pre>
+<h2 id="kept-paintings-from-code">Kept paintings, from code</h2>
+<pre><code class="language-csharp">// Keep what's on a canvas, the way Save Painting does.
+DrawingSave save = DrawingSave.Capture(canvas, &quot;My painting&quot;);
+string key = PaintingLibrary.Add(save);
+
+// List and load.
+List&lt;PaintingLibraryEntry&gt; kept = PaintingLibrary.List(); // newest first: Key, Title, CreatedUtc
+string error;
+DrawingSave loaded = PaintingLibrary.Load(kept[0].Key, out error);
+
+if (loaded != null)
+{
+    loaded.ApplyTo(canvas);
+}
+</code></pre>
+<p>To send a painting somewhere else (your own server, say), use <code>save.ToBytes()</code> and <code>DrawingSave.FromBytes(bytes, out error)</code>.</p>
+<h2 id="what-players-keep">What players keep</h2>
+<p>Players keep <strong>pictures</strong> (PNGs of what's on screen) and <strong>paintings</strong> (the painting itself, replay included), and find both on the <strong>Paintings Screen</strong>.</p>
+<blockquote>
+<p><strong>Note:</strong> Players can look at, turn, replay and take pictures of a kept painting, but not paint on it. To paint on one again, load it from your code (<code>loaded.ApplyTo(canvas)</code>, on the same model), or use Auto Save for an object that keeps its painting.</p>
+</blockquote>
+<h3 id="while-painting-the-toolbars-save">While painting: the toolbar's Save</h3>
+<p>The Drawing Toolbar's <strong>Save</strong> keeps what the brush is on in the player's Paintings. On a 3D object its thumbnail is a picture of the object from the main camera. <strong>Each Save</strong> sets what a press does:</p>
+<ul>
+<li><strong>Saves Over Its Painting</strong> (default): the first press adds the painting, later presses update that copy, and a press with nothing new says "Already saved". A Clear starts a new painting.</li>
+<li><strong>Saves A New Copy:</strong> every press adds one.</li>
+</ul>
+<p>The button shows a green tick after saving (a red cross if it couldn't). It finds its copy again after a restart by the painting's id (<code>canvas.PaintingId</code>), which Auto Save keeps too. Turn it off with <strong>Show Save Button</strong>.</p>
+<ul>
+<li>The toolbar's <strong>Paintings</strong> button (the Drawing Toolbar's top corner; in More on the Compact Toolbar) opens the <strong>Paintings Screen</strong>, as a game's main menu does.</li>
+<li>In multiplayer each player keeps what they see.</li>
+<li>A painting with <strong>layers</strong> keeps them (their order, opacity and hidden ones), each stroke on its layer (Layers.md).</li>
+</ul>
+<p>From code, <code>PaintingLibrary.Add(canvas, "Title")</code> adds a new copy, and <code>PaintingLibrary.Save(canvas, "Title", PaintingLibrary.FindCopy(canvas.PaintingId))</code> saves over the painting's copy (a new one when it has none).</p>
+<h3 id="after-a-game">After a game</h3>
+<p>Nothing is kept unless the player chooses to. Choosing a work in the results opens the <strong>Painting View Screen</strong>:</p>
+<ul>
+<li><strong>Take Picture:</strong> a PNG of exactly what's on screen, from the current angle, without the buttons. As many as you like.</li>
+<li><strong>Replay:</strong> watch it being painted again (<a href="#replays">Replays</a>).</li>
+<li><strong>Save Painting:</strong> keeps the painting itself, replay included.</li>
+</ul>
+<p><strong>Unsaved works are gone</strong> when a new game starts, the player leaves, or the results end or close.</p>
+<ul>
+<li><strong>Leave</strong> warns once if nothing was saved ("Not saved. Sure?"), and never blocks.</li>
+<li><strong>Back to Lobby</strong> doesn't ask, so the host ends the results in one press; turn on <strong>Warn If Unsaved</strong> on its Game Action Button for the question.</li>
+<li>A waiting player can't be warned when the host goes back to the lobby: a work they're viewing can still be saved; otherwise it's gone.</li>
+</ul>
+<p>Works stay in memory until the results end; nothing is encoded until a player saves, so games don't hitch.</p>
+<h3 id="the-paintings-screen">The Paintings Screen</h3>
+<p>The main menu's <strong>Paintings</strong> button opens it, with two tabs:</p>
+<ul>
+<li><strong>Pictures:</strong> PNGs the player took. Choose one to see it large, download it (browsers) or delete it.</li>
+<li><strong>Painting Files:</strong> saved paintings. Choose one to view it in 3D again and take more pictures, download or delete it.</li>
+</ul>
+<p>The newest 120 per tab are listed (<strong>Max Listed</strong>). A painting's thumbnail is stored in its file, not under Pictures. 3D paintings with no picture of them aren't listed, since their flat unwrapped texture means nothing to a player; they still load from code. Set <code>save.Preview</code> to include them (see <code>ObjectPicture.Render</code>).</p>
+<h3 id="where-the-files-are">Where the files are</h3>
+<p>The kit only writes inside <code>Application.persistentDataPath</code>, in Drawings/<em>Game</em>, never in a player's own folders such as Pictures. To use somewhere else, set <code>Saves.Device.Root</code> or your own <code>Saves.Store</code> (<a href="#where-saves-go-one-storage-door">Where saves go</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Pictures and painting files live in</th>
+<th>Getting them out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop</td>
+<td>The game's data folder</td>
+<td><strong>Show Folder</strong></td>
+</tr>
+<tr>
+<td>Browser</td>
+<td>The site's storage (clearing site data deletes them)</td>
+<td><strong>Download</strong></td>
+</tr>
+<tr>
+<td>Native phone</td>
+<td>The game's private folder</td>
+<td><strong>Download</strong>, once you set a custom export</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Each game has its own folder,</strong> so one game's saves never show in another's lists. It's named after <strong>Save Folder Name</strong> in the game's settings (it starts as the <strong>Game Title</strong>).</p>
+<blockquote>
+<p><strong>Note:</strong> Keep Save Folder Name the same after you ship, even if the title changes: renaming the folder hides older saves (the files stay on disk).</p>
+</blockquote>
+<p>A scene with no game mode (a demo, a single-player test) keeps a folder named after the scene. Your own game can set <code>SaveFolder.Name = "My Game";</code> (the kit's game session does it for you). Auto saves don't go in a game's folder: their keys are their own.</p>
+<h3 id="sharing-and-importing-files">Sharing and importing files</h3>
+<ul>
+<li><strong>PNG or painting file?</strong> A picture opens anywhere. A <code>.ezdrawing</code> file only opens in a game built with this kit, and only shows in 3D if that game has the same model.</li>
+<li><strong>Importing:</strong> on desktop, drop the file in the saves folder. Browsers have <strong>Import</strong> on the Painting Files tab (iPhone Safari can ignore its file picker, because Unity handles the tap a moment late; <strong>Download</strong> still works). Native phones get Import once you set a custom opener.</li>
+<li><strong>Files from strangers:</strong> files over 32 MB and pictures over 4096 pixels wide or tall are refused, titles lose their styling tags, and damaged or tampered files are refused or made safe when read, so they can't crash the game. They still show whatever someone drew: moderating shared art is up to your game.</li>
+</ul>
+<p>Your own Download and Import, and what the buttons do, from code:</p>
+<pre><code class="language-csharp">// using EZPZ.DrawingKit; using EZPZ.DrawingKit.UI;
+PictureExporter.CustomExport = MyExport;              // your own Download, such as a phone's photo library
+PaintingImporter.CustomOpener = MyOpener;             // your own Import: call done(bytes), or done(null) if it failed
+PaintingLibrary.Add(entry.ToSave(&quot;Title&quot;));           // what Save Painting does
+PictureLibrary.Add(png, &quot;Title&quot;);                     // what Take Picture does
+PaintingImporter.ChooseFileToImport(Done);            // what Import does
+</code></pre>
+<h3 id="in-the-game-templates">In the game templates</h3>
+<ul>
+<li><strong>Picture Stack</strong> saves a whole picture in one file, each slice its own painting (<code>save.Slices</code>), replaying together. Use <code>save.AddSlice(slice)</code> for your own. <code>ApplyTo</code> on such a file does nothing: apply its slices instead.</li>
+<li><strong>Guess the Drawing</strong> paintings are flat: they replay and take pictures but don't turn.</li>
+</ul>
+<h2 id="the-3d-view">The 3D view</h2>
+<p>The Painting View Screen shows a 3D painting on its object, to turn and zoom. It's view only and needs no connection.</p>
+<ul>
+<li>It opens facing the paint, turned a little (<strong>Start Yaw</strong>, <strong>Start Pitch</strong>).</li>
+<li><strong>Drag</strong> turns it like a turntable; <strong>mouse wheel</strong> or <strong>pinch</strong> zooms.</li>
+<li><strong>Spin</strong> turns it slowly until it's dragged (with Reduce Motion on too: it's the player's own press).</li>
+<li>Rotating a phone carries on where it was.</li>
+</ul>
+<h3 id="which-object-it-opens-on">Which object it opens on</h3>
+<p>A painting opens on its object in the open scene with nothing to set up: walls, props, characters (with their skeleton), and flat things like a sprite poster (its own picture under the paint). A game that paints one object with many models (the Object Paint Contest template, set up already) adds a <strong>Painting Viewer</strong> with its <strong>Canvas Prefab</strong> (what your game paints on) plus <strong>Object List</strong> or <strong>Extra Models</strong>.</p>
+<ul>
+<li><strong>How it's found:</strong> saves store the object's place (scene name and Hierarchy path, <code>save.Place</code>) and its mesh's name. The object at that place with the same model opens first, else a model of that name from the viewer's lists. Renaming or moving the object in the Hierarchy loses the place.</li>
+<li><strong>Elsewhere:</strong> in another scene (unless its Painting Viewer lists the prefab in <strong>Extra Models</strong>, matched by mesh name) or another game, a painting shows its saved picture.</li>
+<li><strong>Changing a model:</strong> saves also store a fingerprint of the model's UVs. After you change the unwrap, the player gets "painted on a different version of this object" and keeps the picture. Renaming a mesh also loses the link.</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> Keep your models' names stable once your game ships, or players' old files lose the 3D view.</p>
+</blockquote>
+<h3 id="showing-it-in-your-own-ui">Showing it in your own UI</h3>
+<pre><code class="language-csharp">PaintingViewer.Current.Show(save, modelPrefab);   // false if it was painted on something else
+myRawImage.texture = PaintingViewer.Current.Texture;
+byte[] png = PaintingViewer.Current.TakePicture();
+PaintingViewer.Current.Hide();
+</code></pre>
+<p>Put <strong>Painting View Gestures</strong> on your Raw Image, with Raycast Target on, for dragging and zooming.</p>
+<h3 id="how-it-draws">How it draws</h3>
+<p>A copy of the object at <strong>Stage Position</strong> is drawn by its own camera (with your main camera's settings) and light, so it reads in any scene and the game's camera, lights and objects aren't touched. The picture's shape and size are fixed, so what's on screen is what's saved, on any screen:</p>
+<ul>
+<li><strong>View Aspect:</strong> square by default.</li>
+<li><strong>View Size:</strong> 1536 pixels on the longest side. Lower it to save memory on phones.</li>
+</ul>
+<p>While open it costs one extra canvas and a view-sized texture, both freed on close. A very heavy painting can pause for a moment as it redraws.</p>
+<h2 id="whats-inside">What's inside</h2>
+<ul>
+<li><strong>The picture:</strong> <code>save.Image</code>, a PNG of the canvas. On a 3D object it's the flat unwrapped texture, so set <code>save.Preview</code> to your own render for galleries.</li>
+<li><strong>The strokes:</strong> loaded, you can paint on, undo and redo (what could be redone still can) and rewind. On a canvas painted alone, the player can undo every stroke, even ones others painted online.</li>
+<li><strong>The brushes:</strong> a copy of each stroke's brush, so old paintings redraw as painted after you change or reorder brushes. Custom Tip and Grain textures come from the Brush Library's brush of the same name.</li>
+<li><strong>The timeline:</strong> when each stroke, undo and redo happened. A save made while rewound remembers the step (<code>save.RewindPoint</code>), so the player can still go forward.</li>
+<li><strong>The look:</strong> size, background color, stamp spacing, fill settings and filter mode. A custom background image isn't stored: the canvas's own Background Texture is used (the Painting View shows the background color).</li>
+</ul>
+<h2 id="replays">Replays</h2>
+<p>A replay shows how a painting was made, one of two ways:</p>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>What it plays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Real Time</strong></td>
+<td>How it really went: every stroke, undo and redo at its moment and speed, strokes painted at once (by any number of players) together. Only time away is shortened (<strong>AFK Timer</strong>, below).</td>
+</tr>
+<tr>
+<td><strong>Quick</strong></td>
+<td>A steady pace fitted into <strong>Longest Replay</strong>: the finished painting's strokes, or every step with <strong>Include Undo/Redo</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="on-the-painting-view-screen">On the Painting View Screen</h3>
+<p>It has <strong>Replay</strong> (with Pause), a bar to scrub, a speed button (1x, 2x, 4x, set in <strong>Replay Speeds</strong>) and a <strong>Real Time</strong> / <strong>Quick</strong> switch. Shapes and fills appear whole, as placed, and a 3D object can still be turned. Take Picture captures whatever moment is on screen.</p>
+<pre><code class="language-csharp">PaintingViewer.Current.PlayReplay();
+PaintingViewer.Current.PauseReplay();
+PaintingViewer.Current.SeekReplay(0.5f);   // 0 to 1
+PaintingViewer.Current.ReplaySpeed = 2f;
+PaintingViewer.Current.SetReplayWay(ReplayMode.RealTime);
+</code></pre>
+<h3 id="replay-settings">Replay Settings</h3>
+<p><strong>Replay Settings</strong> (Create &gt; EZPZ Draw &amp; Paint Kit &gt; Replay Settings) set how the Painting View replays and what players may change. The kit's are <code>Settings/Resources/DrawingKitReplaySettings</code>; each example game's are on its game settings (<strong>Replay Settings</strong>), made active by its Game Session (<code>ReplaySettings.Active</code>, or <code>ReplaySettings.SetActive</code> from your code).</p>
+<ul>
+<li><strong>Starts As:</strong> Real Time or Quick, when a painting is opened.</li>
+<li><strong>Real Time:</strong><ul>
+<li><strong>AFK Timer:</strong> a wait longer than this with nobody painting counts as time away, and so does the time a painting was closed (0 = every wait, and the time closed, plays in full). A stroke held longer than this with nothing else happening also takes AFK Timer (the pen moves at an even speed within a stroke).</li>
+<li><strong>AFK Pause:</strong> what time away plays as.</li>
+</ul>
+</li>
+<li><strong>Quick:</strong><ul>
+<li><strong>Longest Replay:</strong> bigger paintings speed up to fit (0 = no limit).</li>
+<li><strong>Include Undo/Redo:</strong> show undos and redos too.</li>
+<li><strong>Advanced:</strong> the steady pace (<strong>Widths Per Second</strong>, <strong>Min</strong> and <strong>Max Stroke Seconds</strong>). Min Stroke Seconds is also how long a fill, a shape, an undo and a redo take.</li>
+</ul>
+</li>
+<li><strong>Players Choose The Way:</strong> shows the Real Time / Quick switch.</li>
+<li><strong>Show Time Away:</strong> in Real Time, a note says how long the painter was away ("3 hours later") while that time plays, and marks on the bar show where.</li>
+</ul>
+<h3 id="a-replay-your-game-runs-itself">A replay your game runs itself</h3>
+<p>A replay your game runs (Picture Stack's reveal, say) doesn't use Replay Settings. Give <code>StrokeReplay</code> your own numbers:</p>
+<pre><code class="language-csharp">QuickReplay quick = new QuickReplay();
+quick.LongestReplay = secondsLeft;          // fit into what's left of your reveal
+StrokeReplay replay = new StrokeReplay(canvas, save, quick);   // show the save on the canvas first: save.ApplyTo(canvas)
+replay.Seek(0f);                             // then Seek(seconds) every frame
+
+StrokeReplay real = new StrokeReplay(canvas, save, new RealTimeReplay());
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> Use a canvas that's only for viewing: a replay replaces what's on it.</p>
+</blockquote>
+<p><code>new StrokeReplay(canvas, strokes, quick)</code> plays any list of strokes, and <code>new StrokeReplay(canvas, timeline, realTime)</code> any timeline (<code>canvas.Timeline</code>). <code>replay.TimeAway</code> lists where a Real Time replay shows time away.</p>
+<h3 id="how-replays-behave">How replays behave</h3>
+<ul>
+<li><strong>Online, the host keeps the history</strong> and sends it with a canvas sent whole, so late joiners and private paintings shown to everyone replay in Real Time too (<strong>Send History</strong>, Networking.md). Strokes with no known drawing time (Send History off, or painted from code at once) draw at the steady pace.</li>
+<li><strong>Strokes painted at the same time online</strong> play together in Real Time (one after the other in Quick); the one finished last ends on top, as in the painting.</li>
+<li><strong>A replay starts at the last Clear</strong> (a player's Clear, which Undo can take back) and opens as it left the painting. Undo the Clear and the replay starts from the beginning again.</li>
+<li><strong>Time closed</strong> comes from the device's clock; a clock set back counts as no time.</li>
+<li><strong>A replay ends on the saved painting exactly,</strong> in either way (a painting saved while rewound ends where it was rewound to).</li>
+<li><strong>A held spray</strong> takes time to build up, even though the brush doesn't move.</li>
+<li><strong>Scrubbing backward costs more</strong> than playing forward: it redraws from the start, a few times a second at most while dragging, so heavy paintings may stutter.</li>
+<li><strong>Flat paintings</strong> need no setup: a viewer is made if the scene has none.</li>
+</ul>
+<h3 id="keeping-replays-smooth">Keeping replays smooth</h3>
+<p>Set <code>DrawCanvas.ViewOnly</code> on a canvas that only shows paintings, before loading strokes. It skips the work that keeps undo quick, which otherwise roughly doubles the cost of every stroke past Max Undo Steps.</p>
+<p>On a View Only canvas woken with <code>WakeInBackground</code>, scrubbing back starts from the nearest of 6 saved moments and draws the rest over several frames: call <code>ContinueWaking</code> and then <code>StrokeReplay.CatchUp</code> each frame.</p>
+<h3 id="your-own-replay-tools">Your own replay tools</h3>
+<ul>
+<li><code>save.GetStrokesAt(n, list)</code>, <code>save.GetEventTime(i)</code>, <code>save.GetFinalStrokes(list)</code>;</li>
+<li><code>stroke.StartTime</code> / <code>stroke.EndTime</code>;</li>
+<li><code>save.GetTimeline(list)</code>: each step's <code>Later</code> is true after the painting was opened again, with <code>TimeAway</code>: how long it was closed.</li>
+</ul>
+<p>Those times are real only on the machine that painted. Clearing the canvas starts a new timeline, so a save holds the history since the last clear.</p>
+<h2 id="a-whole-place-played-again-place-replay">A whole place, played again (Place Replay)</h2>
+<p>A <strong>Place Replay</strong> (Add Component &gt; EZPZ Draw &amp; Paint Kit) replays every painted object in a place together, in the order it really happened, on the objects themselves. Each goes back to how it started (its starting look or cover, or as its last Clear left it) and paints itself again.</p>
+<ul>
+<li><strong>Objects:</strong> every painted object in the scene, or the ones under its object.</li>
+<li><strong>Fit Into:</strong> how long the whole replay takes at normal speed (60 seconds by default), sped up to fit, never slower than it really went.</li>
+<li><strong>Longest Pause:</strong> a wait longer than this with nothing painted anywhere plays this long.</li>
+</ul>
+<p>It opens with half a second of nothing painted. While it's on, none of its objects takes paint.</p>
+<pre><code class="language-csharp">placeReplay.Play();            // starts one from the beginning, or plays on
+placeReplay.Pause();
+placeReplay.SeekTo(12f);       // seconds of the replay at normal speed (0 to Length)
+placeReplay.SetSpeed(4f);      // 0.25 to 16 times
+placeReplay.BackToNow();       // everything as it is now, and painting again
+</code></pre>
+<p><code>IsActive</code>, <code>IsPlaying</code>, <code>Position</code>, <code>Length</code>, <code>ObjectCount</code> and the <code>Changed</code> event tell your controls what to show; <code>FindObjects(list)</code> lists the painted objects it plays (to clear a room, say).</p>
+<ul>
+<li><strong>The paintings aren't touched:</strong> each object with paint shows a stand-in canvas replaying its history (its surface's <code>ShowInstead</code>) until <strong>Back To Now</strong> shows its own painting again, exactly as it was. Objects never painted show as they are.</li>
+<li><strong>Memory:</strong> each painted object has a second texture (its stand-in) while it plays, freed at Back To Now.</li>
+<li><strong>One clock:</strong> histories are timed on the <strong>Paint Clock</strong> (<code>PaintClock.Now</code>): this machine's time, or with a Shared Clock in the scene, the session's (Networking.md, "One time for everyone"). Each canvas's <code>TimelineStart</code> is when its history began.</li>
+<li><strong>Online,</strong> a <strong>Place Replay Sharer</strong> plays it for everyone (Networking.md, "A place replayed for everyone").</li>
+<li><strong>After a player's Clear</strong> an object replays only what was painted since. The Paint First Person demo's time-lapse board plays one, with a Clear Room button.</li>
+</ul>
+<h2 id="rewinding">Rewinding</h2>
+<p>Go back to any step of how a painting was made and keep painting from there:</p>
+<pre><code class="language-csharp">canvas.RewindTo(10);                      // the picture after 10 steps (0 = blank)
+canvas.RewindTo(canvas.Timeline.Count);   // forward again to now
+</code></pre>
+<p>Nothing is lost until something new happens, so rewind back and forth freely. Painting, undoing or redoing from a rewound step drops the steps after it, like a new stroke after an undo. <code>canvas.RewindPoint</code> says which step shows (-1 = the end); a step is a stroke, an undo or a redo (<code>canvas.Timeline</code>). Clearing the canvas starts a new timeline.</p>
+<blockquote>
+<p><strong>Note:</strong> Rewinding works on canvases painted alone. Online the host keeps the painting, so <code>RewindTo</code> returns false and the Console says why.</p>
+</blockquote>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><strong>3D objects:</strong> load a save on the model it was painted on; the Console warns if the model differs, because the paint would land wrong or look different.</li>
+<li><strong>Multiplayer:</strong> <code>ApplyTo</code> changes only this player's canvas, and a sync from the host replaces it, so load saves on a canvas that's offline or that only you see.</li>
+<li><strong>Browsers:</strong> if you write to <code>Application.persistentDataPath</code> yourself, call <code>BrowserStorage.Sync()</code> afterwards or your files are gone on reload; the kit does this for its own.</li>
+</ul>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

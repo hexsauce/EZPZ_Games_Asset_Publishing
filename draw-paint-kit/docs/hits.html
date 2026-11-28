@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint where things hit - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="Paint balls, splats, bursting balloons, footprints, a hose: anything that hits a painted object can paint it, on 3D objects and 2D sprites.">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html" aria-current="page">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Painting</p>
+<article>
+<h1 id="paint-where-things-hit">Paint where things hit</h1><nav class="on-page"><h2>On this page</h2><ul><li><a href="#hit-painter">Hit Painter</a></li><li><a href="#paint-burst">Paint Burst</a></li><li><a href="#how-much-is-painted">How much is painted</a></li><li><a href="#online">Online</a></li><li><a href="#from-code">From code</a></li><li><a href="#the-range-in-paint-first-person">The range in Paint First Person</a></li></ul></nav>
+<p>Paint balls, splats, bursting balloons, footprints, a hose: anything that hits a painted object can paint it, on 3D objects
+and 2D sprites.</p>
+<h2 id="hit-painter">Hit Painter</h2>
+<p>Add <strong>Hit Painter</strong> (Add Component &gt; EZPZ Draw &amp; Paint Kit) to the thing that hits: a ball, a projectile, a foot, a
+Particle System. Each hit paints where it touched. The thing that hits needs:</p>
+<ul>
+<li><strong>For 3D and 2D collisions:</strong> a collider and a Rigidbody (or Rigidbody 2D), as for any physics hit.</li>
+<li><strong>For particles:</strong> the Particle System's <strong>Collision</strong> module (World) and <strong>Send Collision Messages</strong> turned on.</li>
+</ul>
+<p>When it can't be hit as set up (no collider, no Rigidbody, a trigger, a kinematic body, particles that don't report
+hits), its Inspector says what to change.</p>
+<p>The painted object needs nothing new: a 3D object takes hits through its collider, a sprite through its own (add a Box or
+Polygon Collider 2D). A painted sprite in front of what a ball hits (a poster on a wall) needs none.</p>
+<p>Each hit is a finished stroke: Undo takes it back, and other players, late joiners, replays and saves have it. The object's Canvas Paint Rules apply (the brush must be one it takes), and online the player must be allowed to
+draw on it.</p>
+<h3 id="settings">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brush</strong></td>
+<td>The kit's <strong>Splat</strong> by default. Use a brush whose size follows pressure: droplets and drips are smaller marks of it.</td>
+</tr>
+<tr>
+<td><strong>Shape</strong></td>
+<td><strong>Splat</strong> (the default): a stylized splat painted at once as one stroke, not a paint simulation. <strong>Dab</strong>: one round dab (a footprint, a stamp).</td>
+</tr>
+<tr>
+<td><strong>Full Splat Speed</strong></td>
+<td>Sizes the splat and decides when droplets can start.</td>
+</tr>
+<tr>
+<td><strong>Droplets</strong></td>
+<td>How messy splats are (1 by default; below).</td>
+</tr>
+<tr>
+<td><strong>Drips</strong></td>
+<td>Off by default. On walls, a wet splat runs down in a short drip or two, likelier the bigger and faster the hit.</td>
+</tr>
+<tr>
+<td><strong>Drip Length</strong></td>
+<td>Scales the drips.</td>
+</tr>
+<tr>
+<td><strong>Colors</strong></td>
+<td>One color, a random one from a list, or the player's.</td>
+</tr>
+<tr>
+<td><strong>Meters</strong></td>
+<td>The size, the same on a big wall and a small model (a splat's width hit straight on at Full Splat Speed).</td>
+</tr>
+<tr>
+<td><strong>Size Variation</strong></td>
+<td>How much the size varies at random.</td>
+</tr>
+<tr>
+<td><strong>Seconds Between Hits</strong></td>
+<td>The least time between two hits.</td>
+</tr>
+<tr>
+<td><strong>Gone After Painting</strong></td>
+<td>For a ball that bursts on its first splat: it's gone on every machine, whichever paints it.</td>
+</tr>
+<tr>
+<td><strong>Paint While Touching</strong></td>
+<td>Off by default. While it touches a painted object (rolling, dragged), it paints a round dab every <strong>Touching Every</strong> meters (0.15 by default): a trail, a tire track.</td>
+</tr>
+<tr>
+<td><strong>Painted By</strong></td>
+<td>Which machine paints a hit online (<a href="#online">Online</a>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How a splat lands:</strong> round straight on and longer the lower it comes in (twice as long at 30 degrees, a streak with a thin
+tail when it skims). It grows with speed; past Full Splat Speed it throws droplets, all around straight on, in a fan ahead
+when it skims. Each mark lands on whatever painted object is there (a wall and the poster on it, the ground under it), and
+paint thrown past an edge into the open doesn't land.</p>
+<table>
+<thead>
+<tr>
+<th>Droplets</th>
+<th>How splats come out (the splat itself stays the same size)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Always clean.</td>
+</tr>
+<tr>
+<td>1 (the default)</td>
+<td>About two in three clean, a messy one rarely.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>About four in ten clean.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>About one in five clean, often messy.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Events:</strong> <strong>OnPainted</strong> says which canvas it painted, and where, on the machine that paints it. <strong>OnHit</strong> runs on every
+machine (<a href="#online">Online</a>). Trail dabs are painted where hits are (Painted By) and raise On Painted, but aren't hits, so
+On Hit doesn't run for them.</p>
+<h2 id="paint-burst">Paint Burst</h2>
+<p><strong>Paint Burst</strong> (Add Component &gt; EZPZ Draw &amp; Paint Kit) bursts an object into flying paint. Call <code>Burst()</code> from your script
+(a target hit enough, a balloon that pops, a kicked paint can): drops fly out, fall, and splat where they land (each is a
+small ball with a Hit Painter), drawn with the object's material in their color. <strong>OnBurst</strong> says where it burst.</p>
+<p>Its settings: <strong>Brush</strong>, <strong>Colors</strong> (one, a random one from a list, or the player's), <strong>Splat Size</strong> in meters, how many
+<strong>Drops</strong>, their <strong>Speed</strong> and <strong>Drop Size</strong>, and the <strong>Lifetime</strong> of a drop that lands nowhere.</p>
+<blockquote>
+<p><strong>Note:</strong> Paint Burst doesn't hide or remove the object: your script does (the demo's balloons hide and come back).</p>
+</blockquote>
+<p>A brush the painted objects' Canvas Paint Rules leave out is swapped for one they take (the Console says which, once per
+object), for Paint Burst and Hit Painter alike.</p>
+<h2 id="how-much-is-painted">How much is painted</h2>
+<p><code>canvas.MeasurePaintedShare()</code> says how much of a painting is painted, 0 to 1: the share that looks different from the blank
+paper (Canvas Settings' background). It waits for the graphics card, so measure now and then (a score, a meter once a
+second), not every frame. On a model it's the share of its whole texture, so a fully painted model reads below 100% (some of
+the texture is on no face).</p>
+<h2 id="online">Online</h2>
+<table>
+<thead>
+<tr>
+<th>Painted By</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The Owner</strong> (the default)</td>
+<td>Only the machine that owns the object paints its hits, so each is painted once for everyone.</td>
+</tr>
+<tr>
+<td><strong>Every Machine</strong></td>
+<td>For objects each machine moves on its own, with nothing about them shared.</td>
+</tr>
+<tr>
+<td><strong>Another Machine</strong></td>
+<td>Paints nothing here: the object only shows its hits (gone after painting if set so, <strong>OnHit</strong> runs), and the machine that paints them sends the paint. For a copy of something another machine paints, shared through your own messages (another player's paint ball).</td>
+</tr>
+</tbody>
+</table>
+<p>The owner is read from the object's netcode (Mirror's NetworkIdentity, Netcode for GameObjects' or Fish-Net's
+NetworkObject). A server-owned object is painted by the host; one not spawned, or without netcode, by the machine it's on.</p>
+<p><strong>OnHit</strong> runs on every machine where it hits, whichever paints it: play the splat sound or count a score there.</p>
+<ul>
+<li><strong>A projectile not on the network</strong> (each machine's copy of a player's shot) can follow its shooter's owner: set
+  <code>hitPainter.OwnerObject = shooter.gameObject</code> when you make it. A Paint Burst's drops follow the burst's object the same
+  way.</li>
+<li><strong>A burst object not on the network</strong> (your own message says it burst): call <code>Burst()</code> on the one machine that paints it
+  and <code>BurstShownOnly()</code> on the others, whose drops fly and paint nothing.</li>
+</ul>
+<h2 id="from-code">From code</h2>
+<p>Without the component, paint a dab at a point in the world:</p>
+<pre><code class="language-csharp">CanvasSurface surface = CanvasSurface.FindFor(hit.collider);
+Vector2 uv;
+if (surface != null)
+{
+    surface.PaintAt(hit.point, hit.normal, new BrushState(DrawTool.Brush, Color.red, 60f, 0), out uv);
+}
+</code></pre>
+<ul>
+<li>A whole hit as Hit Painter paints it: <code>hitPainter.PaintHit(hit.collider, hit.point, hit.normal, velocity)</code>.</li>
+<li><code>surface.CanvasPixelsPerMeter(point, normal)</code>: how many canvas pixels a meter is there, as the kit measures every size in
+  meters (tools, the brush cursor, hits), on every kind of painted object.</li>
+<li>At canvas positions (0 to 1): <code>canvas.PaintDab(uv, brushState)</code> paints one dab, and <code>canvas.PaintStroke(points, pressures,
+  brushState)</code> one stroke of many marks (one undo), with <code>Stroke.Break</code> between marks that aren't joined. With a brush whose
+  size follows pressure, each mark's pressure sets its size.</li>
+</ul>
+<h2 id="the-range-in-paint-first-person">The range in Paint First Person</h2>
+<p>In <code>Examples/Demos/PaintFirstPerson</code> (see its How It's Made page), through the courtyard's doorway, press <strong>6</strong> for the
+paintball gun and shoot the walls, the target boards and three balloons full of paint. Each ball splats its color (a Hit
+Painter); three hits burst a balloon (Paint Burst).</p>
+<p>Online it uses no netcode objects: its <strong>Paintball Sharer</strong> sends each shot to the others, who fly it with Another Machine,
+so only the shooter paints. The host says when a balloon bursts, and the player whose hit burst it paints the splats. It's
+an example of a network channel of your own (<a href="networking.html"><code>Networking.md</code></a>, "A channel of your own").</p>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

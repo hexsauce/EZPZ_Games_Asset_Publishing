@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaintToolMover - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Input/PaintToolMover.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html" aria-current="page">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-painting-core.html">Painting core</a></p>
+<article>
+<h1 id="painttoolmover">PaintToolMover</h1>
+<p><em>class</em> in <code>Runtime/Input/PaintToolMover.cs</code></p>
+<p>Moves a tool while it paints. One that touches (a brush, a marker, chalk, a roller): its tip glides to where the paint lands. One that turns with the stroke (a roller) lies on the surface there, its roller along the stamp's long side, across the line the Painter says the stamp lies across, so it lies exactly as the brush cursor shows. One that sprays from a long nozzle (a pressure washer): it turns to point where the paint lands, so the spray leaves straight out of it. When the press ends it goes back to where your game holds it. Put it beside the tool's Paint Tool. Others see it moved and turned too, because the Paint Tool Sharer reads the tip as it is.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>const float GlideSpeed</code></td>
+<td>How quickly a tool reaches out to the paint, turns and goes back (per second: it closes most of a gap in a tenth of a second). The brush cursor eases at the same pace, so the two move as one.</td>
+</tr>
+<tr>
+<td><code>bool ReachesOut</code></td>
+<td>While it paints, the tool moves so its tip touches where the paint lands (a brush on the wall), and back when the press ends.</td>
+</tr>
+<tr>
+<td><code>bool TurnsWithStroke</code></td>
+<td>Lays the tool on the surface across the way the paint moves while it paints, like a roller (its own X axis along the stamp), and back when the press ends.</td>
+</tr>
+<tr>
+<td><code>bool AimsAtPaint</code></td>
+<td>Turns the tool to point where the paint lands while it sprays, like a pressure washer's lance, and back when the press ends.</td>
+</tr>
+<tr>
+<td><code>float Aim</code></td>
+<td>How far it's turned from where it's held to aim at the paint now, in degrees (0 at rest).</td>
+</tr>
+<tr>
+<td><code>float Twist</code></td>
+<td>How far it's turned around the way it points at rest now, in degrees (0 at rest; a roller rolling up lies level, 0).</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

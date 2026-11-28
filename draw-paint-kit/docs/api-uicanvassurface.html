@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UICanvasSurface - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Core/Surfaces/UICanvasSurface.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html" aria-current="page">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-painting-core.html">Painting core</a></p>
+<article>
+<h1 id="uicanvassurface">UICanvasSurface</h1>
+<p><em>class</em> in <code>Runtime/Core/Surfaces/UICanvasSurface.cs</code></p>
+<p>Shows the canvas on a UI RawImage. Works with Screen Space Overlay, Screen Space Camera and World Space canvases. If an AspectRatioFitter is on the same object, it is kept in sync with the canvas resolution. It can zoom and pan (only this player's view; the drawing itself doesn't change): the Painter applies wheel, drag and pinch gestures, and code can call <code>ZoomAt</code>, <code>Pan</code> and <code>ResetView</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>event System.Action OnViewChanged</code></td>
+<td>The view changed (zoom or pan). Zoom buttons and labels listen to this.</td>
+</tr>
+<tr>
+<td><code>bool AllowZoom</code></td>
+<td>Players may zoom and pan this view (wheel, middle-drag, Space+drag, pinch, zoom buttons).</td>
+</tr>
+<tr>
+<td><code>bool IsOnScreen</code></td>
+<td>Flat on the screen: in front of anything in the 3D world under the same point. A board in the world (World Space) isn't: things can stand in front of it, and the Painter's sizes in centimeters and pressure from distance apply to it.</td>
+</tr>
+<tr>
+<td><code>float MaxZoom</code></td>
+<td>Closest zoom (1 = the whole canvas fits).</td>
+</tr>
+<tr>
+<td><code>CanvasView View</code></td>
+<td>The current view (zoom 1 = the whole canvas).</td>
+</tr>
+<tr>
+<td><code>float Zoom</code></td>
+<td>How far this player's view is zoomed in (1 = the whole canvas).</td>
+</tr>
+<tr>
+<td><code>RawImage RawImage</code></td>
+<td>The Raw Image the canvas shows on.</td>
+</tr>
+<tr>
+<td><code>void SetAllowZoom(bool value)</code></td>
+<td>Lets players zoom and pan, or not (turning it off shows the whole canvas again).</td>
+</tr>
+<tr>
+<td><code>bool IsUnder(Vector2 screenPoint)</code></td>
+<td>True if this screen point is over the image (the zoomed view included).</td>
+</tr>
+<tr>
+<td><code>void SetView(CanvasView newView)</code></td>
+<td>Shows this view (clamped to the zoom range and the canvas).</td>
+</tr>
+<tr>
+<td><code>void ZoomAt(Vector2 screenPosition, float factor)</code></td>
+<td>Zooms by a factor around a screen point (the canvas point under it stays put).</td>
+</tr>
+<tr>
+<td><code>void ZoomCenter(float factor)</code></td>
+<td>Zooms by a factor around the middle of the view (zoom buttons).</td>
+</tr>
+<tr>
+<td><code>void Pan(Vector2 fromScreen, Vector2 toScreen)</code></td>
+<td>Moves the view by a drag from one screen point to another (the drawing follows the drag).</td>
+</tr>
+<tr>
+<td><code>void ResetView()</code></td>
+<td>Back to the whole canvas.</td>
+</tr>
+<tr>
+<td><code>bool TryGetSurfacePosition(Vector2 screenPosition, out Vector2 normalized)</code></td>
+<td>Where a screen point is inside this image, 0-1 (0,0 = bottom-left). False if it can't be mapped.</td>
+</tr>
+<tr>
+<td><code>bool TryRaycast(Ray ray, float maxDistance, out float distance, out Vector3 normal)</code></td>
+<td>A board on a UI canvas in the world has no collider: a ray meets its plane, inside the image.</td>
+</tr>
+<tr>
+<td><code>bool TryGetPointerDistance(out float distance)</code></td>
+<td>How far from the pointing camera the pointer met a board in the world, in meters, when last found. False for a drawing on the screen.</td>
+</tr>
+<tr>
+<td><code>bool TryGetCanvasUV(Vector2 screenPosition, out Vector2 uv)</code></td>
+<td>Where a screen position is on the canvas, through the zoomed view (outside 0-1 off the image). False if it can't be mapped, or a board in the world is hidden there.</td>
+</tr>
+<tr>
+<td><code>Vector3 GetWorldPosition(Vector2 uv)</code></td>
+<td>The world position of a canvas UV on this image. Use it to place cursors or markers over the drawing.</td>
+</tr>
+<tr>
+<td><code>Vector2 GetCanvasUV(Vector3 worldPosition)</code></td>
+<td>The canvas UV at a world position on this image (the inverse of GetWorldPosition; outside the drawing too).</td>
+</tr>
+<tr>
+<td><code>float CanvasPixelsPerMeter(Vector3 worldPoint, Vector3 normal)</code></td>
+<td>The canvas lies over the image (a zoomed view shows part of it): the canvas's height in pixels over the height of the whole canvas in the world, as the image shows it. On the screen, per unit of the UI canvas.</td>
+</tr>
+<tr>
+<td><code>bool TryGetCanvasUVAt(Vector3 worldPoint, Vector3 normal, out Vector2 uv)</code></td>
+<td>Where a point on or by a board on a world canvas (a hit) lands on the canvas: straight onto the image's plane.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

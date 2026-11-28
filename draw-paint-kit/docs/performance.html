@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="What costs what, and which settings to turn when a phone or a browser is tight. Every test run checks the kit&#x27;s time per frame, stroke and undo, its...">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html" aria-current="page">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Look and platforms</p>
+<article>
+<h1 id="performance">Performance</h1><nav class="on-page"><h2>On this page</h2><ul><li><a href="#memory-textures">Memory: textures</a></li><li><a href="#build-size">Build size</a></li><li><a href="#time">Time</a></li><li><a href="#measuring-in-your-game">Measuring in your game</a></li></ul></nav>
+<p>What costs what, and which settings to turn when a phone or a browser is tight. Every test run checks the kit's time per
+frame, stroke and undo, its memory and its garbage against budgets.</p>
+<h2 id="memory-textures">Memory: textures</h2>
+<p>Paint lives in textures on the graphics card, each <strong>width × height × 4 bytes</strong> (a 1280 × 720 drawing: 3.5 MB; 2048 × 2048:
+16 MB). A drawing holds:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Textures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Its paint</strong></td>
+<td>One per layer.</td>
+</tr>
+<tr>
+<td><strong>The paint under the undo limit</strong> (strokes older than Max Undo Steps)</td>
+<td>One per layer, shared with the paint until strokes are that old.</td>
+</tr>
+<tr>
+<td><strong>Undo checkpoints</strong> (Canvas Settings &gt; Undo Checkpoints, 5 by default)</td>
+<td>Saved moments, so an undo redraws a few strokes, not all. Older ones keep only the 32 × 32 pixel squares that changed, together under two pictures' worth.</td>
+</tr>
+<tr>
+<td><strong>What's shown</strong></td>
+<td>One (a third more with Generate Mipmaps on), plus one or two while layers are stacked or a stroke is in progress.</td>
+</tr>
+</tbody>
+</table>
+<p>So a one-layer 1280 × 720 drawing uses about 17 MB, and one with eight layers, all being painted, about 106 MB.</p>
+<h3 id="3d-objects">3D objects</h3>
+<p>For each model and texture size they're painted at, 3D objects add a map of the model's UV pieces (9 bytes a pixel, in
+ordinary memory) and two lookup textures (8 bytes a pixel, on the graphics card). Objects sharing a model at the same size
+share them. A model whose unwrap is one piece filling its texture (Unity's Plane and Quad: walls, floors, boards) needs no
+lookup textures.</p>
+<p>Objects made paintable get a canvas sized to their surface at <strong>Sharpness</strong> (pixels a meter, 256 by default), up to
+<strong>Largest Canvas</strong> (2048): a 1 m crate about 800 by 800 (about 25 MB once painted), a 10 m floor 2048 by 2048 (about 140 MB).
+Largest Canvas over 2048 costs four times the memory or more for each big object.</p>
+<p>The Manager's My Scenes tab shows what the open scene's paint costs and its three biggest canvases. It warns over 1 GB (over
+256 MB when the project builds for a phone or a browser).</p>
+<h3 id="when-memory-is-tight">When memory is tight</h3>
+<ul>
+<li><strong>Sharpness and Largest Canvas</strong> for objects made paintable (the Manager's Settings tab, then Size This Scene's Objects To
+  Sharpness), <strong>Resolution</strong> for flat canvases: half the width and height is a quarter of the memory.</li>
+<li><strong>Max Layers</strong> (Canvas Settings, 8 by default): each layer is a texture; 1 turns layers off.</li>
+<li><strong>Undo Checkpoints</strong>: fewer means less memory, and undo redraws more strokes (about a millisecond per few strokes on a flat
+  drawing; tens of milliseconds for a long spray hold on a 3D object).</li>
+<li><strong>Max Undo Steps</strong>: how many presses (each maybe several strokes) a player can undo on a canvas; older ones are baked in.</li>
+<li><strong>Their own Canvas Settings</strong> for 3D objects, which often have big textures: a lower resolution or fewer layers.</li>
+</ul>
+<h2 id="build-size">Build size</h2>
+<ul>
+<li><strong>Stickers:</strong> about 20 KB each in a build, about 10 MB for all 496. They're built in only when some painted object takes
+  stickers (Canvas Paint Rules: Enable Stickers, and its Sticker Library). To trim them, remove the sets you don't use from
+  the Sticker Library (<code>Stickers/Sticker Library.asset</code>).</li>
+<li><strong>Brushes:</strong> their tips, grains and patterns are small.</li>
+</ul>
+<p>Web builds as a player downloads them (gzip):</p>
+<table>
+<thead>
+<tr>
+<th>Web build</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A scene of yours with one painted object and the kit's toolbar</td>
+<td>About 22 MB (9 MB content, 13 MB Unity's engine)</td>
+</tr>
+<tr>
+<td>A party game made from Guess the Drawing</td>
+<td>About 25 MB</td>
+</tr>
+<tr>
+<td>The kit's 2D test scene with every sticker set</td>
+<td>About 33 MB</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note:</strong> A web server compressing its files (Brotli or gzip) matters more than anything here.</p>
+</blockquote>
+<h2 id="time">Time</h2>
+<ul>
+<li><strong>Strokes</strong> are painted as they arrive, a few stamps per frame, on the graphics card. Brushes that read the paint under
+  them (smudge, blur, clone and the other effects), and brushes with paper grain or a pattern, cost more per stamp; so does
+  the eraser, which reads the paper.</li>
+<li><strong>On a 3D object</strong> a stamp costs the triangles under it (thousands for a detailed character under a big brush). A quick
+  stroke there catches up over the next few frames, at most about four behind, so the frame stays smooth; letting go lays
+  the rest at once.</li>
+<li><strong>Layers</strong> are stacked only while something changes; a still drawing costs nothing. Blend modes other than Normal add a
+  little work per layer while painting.</li>
+<li><strong>Undo</strong> redraws from the nearest checkpoint. In a browser, making a checkpoint waits a moment.</li>
+<li><strong>The first seconds:</strong> in the Editor and Mono builds (not IL2CPP), the kit compiles its own code ahead, about half a
+  millisecond a frame, so the first stroke doesn't stop for it.</li>
+<li><strong>No garbage per frame</strong> while painting or hovering, once those first seconds are past. A finished stroke allocates a
+  little for its history.</li>
+</ul>
+<h3 id="many-painted-objects">Many painted objects</h3>
+<p>In a big world, a canvas nobody's looking at can sleep: <code>canvas.SetAsleep(true)</code>. It keeps its strokes and goes on syncing,
+but lets go of its textures, so it costs almost no memory. Waking redraws it from its strokes, which takes a moment on a big
+painting: wake one as the player comes near, not as it comes into view.</p>
+<h2 id="measuring-in-your-game">Measuring in your game</h2>
+<p>Unity's Profiler shows the kit's work under its components (Draw Canvas, Painter, the toolbar's widgets). Most of a
+drawing's memory shows under Render Textures, named "DrawingKit ...".</p>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

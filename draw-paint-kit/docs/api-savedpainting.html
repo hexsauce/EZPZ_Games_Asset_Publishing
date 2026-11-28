@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SavedPainting - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Saving/SavedPainting.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html" aria-current="page">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-painting-core.html">Painting core</a></p>
+<article>
+<h1 id="savedpainting">SavedPainting</h1>
+<p><em>class</em> in <code>Runtime/Saving/SavedPainting.cs</code></p>
+<p>Which saved painting this object is: the key its painting is saved under, through <code>PaintingSaver</code>. Call <code>Save</code> and <code>Load</code> from your game, or add an <code>AutoSaver</code> to do it by itself.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>event Action OnSaved</code></td>
+<td>Saved, by <code>Save</code> (or the Auto Saver).</td>
+</tr>
+<tr>
+<td><code>event Action OnLoaded</code></td>
+<td>The saved painting was put back, by <code>Load</code> (or the Auto Saver).</td>
+</tr>
+<tr>
+<td><code>DrawCanvas Canvas</code></td>
+<td>The canvas on this object, whose painting is saved and loaded.</td>
+</tr>
+<tr>
+<td><code>PaintingKeySource KeyFrom</code></td>
+<td>Where its key comes from: its place in the scene (stamped by the editor, kept through renames and moves), a key you type, or your code's SetKey.</td>
+</tr>
+<tr>
+<td><code>string Key</code></td>
+<td>The key it's saved under now. Empty if it has none yet.</td>
+</tr>
+<tr>
+<td><code>string SceneKey</code></td>
+<td>The key the editor stamped from the object's place in its scene file. Empty for objects made while playing.</td>
+</tr>
+<tr>
+<td><code>bool SavePictureToo</code></td>
+<td>Also keeps the finished picture in the save, for thumbnails in a save menu (off: smaller, quicker saves).</td>
+</tr>
+<tr>
+<td><code>LoadedPaintUndo LoadedPaintUndoneBy</code></td>
+<td>Multiplayer canvases: who may undo the strokes of the painting loaded from the save (nobody, or the host after its own).</td>
+</tr>
+<tr>
+<td><code>bool KeepsPainting</code></td>
+<td>True if this machine keeps the painting: always for a canvas painted alone; for a multiplayer canvas, only while this machine runs the server (a host or a dedicated server). Elsewhere saving and loading quietly do nothing.</td>
+</tr>
+<tr>
+<td><code>bool IsLoading</code></td>
+<td>True while <code>Load</code> is putting the painting back, so listeners don't take it for new painting.</td>
+</tr>
+<tr>
+<td><code>void SetKeyFrom(PaintingKeySource value)</code></td>
+<td>Changes where its key comes from, and registers it under the new key.</td>
+</tr>
+<tr>
+<td><code>void SetKey(string newKey)</code></td>
+<td>Uses this key from now on (Key From becomes Code). For objects your game spawns, before Load or Save.</td>
+</tr>
+<tr>
+<td><code>bool SetSceneKey(string stamped)</code></td>
+<td>For the editor: sets the key stamped from the scene file. True if it changed.</td>
+</tr>
+<tr>
+<td><code>bool Save()</code></td>
+<td>Saves the painting under its key, replacing the last save. False if it couldn't (the Console says why).</td>
+</tr>
+<tr>
+<td><code>bool Load()</code></td>
+<td>Puts the painting saved under its key back. False if there's none or it couldn't (the Console says why).</td>
+</tr>
+<tr>
+<td><code>bool Delete()</code></td>
+<td>Deletes the save, for a "new game". The painting on the object stays until it's cleared.</td>
+</tr>
+<tr>
+<td><code>bool HasSave()</code></td>
+<td>True if a painting is saved under its key.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

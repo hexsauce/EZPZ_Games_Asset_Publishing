@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SnapshotChunk - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="struct in Runtime/Multiplayer/SnapshotChunk.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html" aria-current="page">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-multiplayer.html">Multiplayer</a></p>
+<article>
+<h1 id="snapshotchunk">SnapshotChunk</h1>
+<p><em>struct</em> in <code>Runtime/Multiplayer/SnapshotChunk.cs</code></p>
+<p>Part of a canvas snapshot for a joining player. Strokes are laid out back to back in Points.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bool IsFirst</code></td>
+<td>True on the snapshot's first chunk: the player starts over from it.</td>
+</tr>
+<tr>
+<td><code>bool IsLast</code></td>
+<td>True on its last chunk: the player's canvas shows the whole snapshot then.</td>
+</tr>
+<tr>
+<td><code>StrokeHeader[] Headers</code></td>
+<td>Each stroke in this chunk, without its points.</td>
+</tr>
+<tr>
+<td><code>int[] PointCounts</code></td>
+<td>How many points each stroke has in Points.</td>
+</tr>
+<tr>
+<td><code>bool[] InProgress</code></td>
+<td>True for each stroke still being painted: its points go on arriving.</td>
+</tr>
+<tr>
+<td><code>bool[] Pinned</code></td>
+<td>Strokes of a loaded shared painting: no player's undo reaches them (see StrokeHistory.Pin).</td>
+</tr>
+<tr>
+<td><code>float[] StartTimes</code></td>
+<td>The history (Send History): when each stroke was drawn, on the host's clock (seconds since the canvas's history began). Undone strokes come too, so a replay can show them: they're in the history only, not on the canvas.</td>
+</tr>
+<tr>
+<td><code>float[] EndTimes</code></td>
+<td>When each stroke was finished, in the same seconds as StartTimes (0 without Send History).</td>
+</tr>
+<tr>
+<td><code>bool[] Undone</code></td>
+<td>True for each stroke that was undone: it's in the history only, not on the canvas.</td>
+</tr>
+<tr>
+<td><code>double HistoryStart</code></td>
+<td>When the host's history started, on the <code>PaintClock</code> (its times count from here; -1 without one), so a player's copy lines up with every other painting in the place. On every chunk; the first one's is used.</td>
+</tr>
+<tr>
+<td><code>byte[] StepKinds</code></td>
+<td>The history's steps (any chunk may carry some): a stroke painted or redone, or undone, when, and which stroke (its place among every stroke the snapshot sends, in order).</td>
+</tr>
+<tr>
+<td><code>float[] StepTimes</code></td>
+<td>When each step happened, in the same seconds as StartTimes.</td>
+</tr>
+<tr>
+<td><code>int[] StepStrokes</code></td>
+<td>Which stroke each step is, by its place among every stroke the snapshot sends.</td>
+</tr>
+<tr>
+<td><code>ushort[] Points</code></td>
+<td>Every stroke's packed points, back to back in the order of Headers.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

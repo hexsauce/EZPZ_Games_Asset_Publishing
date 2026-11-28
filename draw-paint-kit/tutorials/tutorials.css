@@ -1,0 +1,61 @@
+/* EZPZ Draw & Paint Kit: the video tutorials page (made by the kit's DevTools/Media/tutorials_site.py). */
+
+.tut-hero .wrap { display: block; }
+.tut-hero h1 { margin-bottom: 14px; }
+.tut-hero p { max-width: 640px; margin: 0; font-size: 1.1rem; }
+
+.tut-tools { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-bottom: 30px; }
+.tut-search input {
+  font: inherit; font-size: 1rem; width: min(360px, 100%); padding: 10px 14px;
+  border: 3px solid var(--ink); background: #fff; box-shadow: var(--shadow-hard-sm);
+}
+.tut-search input:focus { outline: 3px solid var(--orange); outline-offset: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  font-family: "IBM Plex Mono", monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em;
+  padding: 7px 12px; border: 2px solid var(--ink); background: var(--paper); cursor: pointer;
+}
+.chip.on, .chip:hover { background: var(--ink); color: var(--paper); }
+
+.tuts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; }
+.tut { border: 3px solid var(--ink); background: #fff; box-shadow: var(--shadow-hard); display: flex; flex-direction: column; }
+.tut[hidden] { display: none; }
+.tut-play {
+  position: relative; display: block; width: 100%; padding: 0; border: 0; border-bottom: 3px solid var(--ink);
+  background: var(--ink); cursor: pointer; aspect-ratio: 16 / 9;
+}
+.tut-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tut-play::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; transform: translate(-50%, -50%);
+  border-radius: 50%; background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%230a0a0a'/%3E%3C/svg%3E") center / 34px no-repeat;
+  border: 3px solid var(--ink); box-shadow: var(--shadow-hard-sm);
+}
+.tut[data-id=""] .tut-play { cursor: default; }
+.tut[data-id=""] .tut-play::after { display: none; }
+.tut-play iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tut-length, .soon {
+  position: absolute; bottom: 10px; font-family: "IBM Plex Mono", monospace; font-size: 12px; background: var(--ink);
+  color: var(--paper); padding: 2px 7px;
+}
+.tut-length { right: 10px; }
+.soon { left: 10px; top: 10px; bottom: auto; background: var(--orange); color: var(--ink); font-weight: 600; }
+.tut-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.tut-body h3 { font-size: 1.15rem; text-transform: none; letter-spacing: 0; line-height: 1.15; }
+.tut-body p { margin: 0; }
+.tut-group { font-family: "IBM Plex Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.tut-doc { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted); margin-top: auto !important; }
+details summary { cursor: pointer; font-weight: 700; }
+.tut-chapters { margin: 8px 0 0; padding: 0; list-style: none; }
+.tut-chapters button {
+  font: inherit; font-size: 0.92rem; text-align: left; background: none; border: 0; padding: 4px 0; cursor: pointer; width: 100%;
+}
+.tut-chapters button:hover { text-decoration: underline; }
+.tut[data-id=""] .tut-chapters button { cursor: default; text-decoration: none; }
+.at { font-family: "IBM Plex Mono", monospace; font-size: 12px; background: var(--paper-warm); padding: 1px 5px; margin-right: 6px; }
+.tut-none { font-size: 1.05rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .masthead nav { gap: 14px; }
+  .tuts { grid-template-columns: 1fr; }
+}

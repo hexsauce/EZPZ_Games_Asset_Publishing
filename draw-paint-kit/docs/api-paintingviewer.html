@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaintingViewer - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/UI/Logic/PaintingViewer.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html" aria-current="page">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-ready-made-ui.html">Ready-made UI</a></p>
+<article>
+<h1 id="paintingviewer">PaintingViewer</h1>
+<p><em>class</em> in <code>Runtime/UI/Logic/PaintingViewer.cs</code></p>
+<p>Shows a saved painting to watch being painted again: on its 3D object, to turn around and zoom, or a flat one. View only: nothing can be painted, and it needs no connection. It draws to a texture from its own camera at a spot away from the scene, so the game's camera and objects are left alone. See Documentation/Saving.md.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PaintingViewer Current</code></td>
+<td>The viewer in this scene, or null.</td>
+</tr>
+<tr>
+<td><code>Texture Texture</code></td>
+<td>What to display while shown (a Raw Image, say).</td>
+</tr>
+<tr>
+<td><code>bool IsFlat</code></td>
+<td>True while showing a flat painting: there's nothing to turn or spin.</td>
+</tr>
+<tr>
+<td><code>bool ReplayPlaying</code></td>
+<td>True while the replay is running.</td>
+</tr>
+<tr>
+<td><code>float ReplayDuration</code></td>
+<td>How long the replay takes at normal speed, in seconds: the longest of the paintings shown (a stacked picture has several).</td>
+</tr>
+<tr>
+<td><code>float ReplayProgress</code></td>
+<td>How far through the replay it is, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>float ReplaySpeed</code></td>
+<td>Replay speed: 1 is normal.</td>
+</tr>
+<tr>
+<td><code>ReplayMode ReplayMode</code></td>
+<td>Real Time or Quick. Starts as the Replay Settings in use say (<code>Active</code>); a player's choice (<code>SetReplayWay</code>) lasts while they may choose (Players Choose The Way).</td>
+</tr>
+<tr>
+<td><code>float ShowingTimeAway</code></td>
+<td>How long the painter was away, in seconds, if the replay is playing a time away now; else 0.</td>
+</tr>
+<tr>
+<td><code>bool IsShown</code></td>
+<td>True while a painting is shown (from Show until Hide).</td>
+</tr>
+<tr>
+<td><code>bool Spinning</code></td>
+<td>True while it turns by itself. Touching it stops that.</td>
+</tr>
+<tr>
+<td><code>PaintingViewer Ensure()</code></td>
+<td>The viewer in this scene, made if there isn't one. A made one can only show flat paintings.</td>
+</tr>
+<tr>
+<td><code>void GetTimeAway(List&lt;ReplayAway&gt; results)</code></td>
+<td>Real Time: where the painter was away, oldest first, on every painting shown (a stacked picture has several).</td>
+</tr>
+<tr>
+<td><code>void SetReplayWay(ReplayMode mode)</code></td>
+<td>Replays this way from now on, instead of as the Replay Settings say (a player's choice). A replay under way starts again from the beginning; a finished painting stays finished.</td>
+</tr>
+<tr>
+<td><code>void PlayReplay()</code></td>
+<td>Plays from here, or from the start if it had finished.</td>
+</tr>
+<tr>
+<td><code>void PauseReplay()</code></td>
+<td>Stops the replay where it is; <code>PlayReplay</code> goes on from there.</td>
+</tr>
+<tr>
+<td><code>void SeekReplay(float progress)</code></td>
+<td>Jumps to a moment, 0 to 1. Called often while a bar is dragged, so the redraws are spaced out.</td>
+</tr>
+<tr>
+<td><code>bool CanShow(DrawingSave save)</code></td>
+<td>True if it can show this painting: a flat one, or one whose object is in the open scene or the viewer's lists.</td>
+</tr>
+<tr>
+<td><code>bool Show(DrawingSave save)</code></td>
+<td>Shows a painting: flat, or on its object from the viewer's lists. False if it can't.</td>
+</tr>
+<tr>
+<td><code>bool Show(DrawingSave save, GameObject model)</code></td>
+<td>Shows a painting on this model. False if it was painted on a different model, or a changed version of it.</td>
+</tr>
+<tr>
+<td><code>void Hide()</code></td>
+<td>Stops showing, and frees the textures.</td>
+</tr>
+<tr>
+<td><code>void Orbit(Vector2 pixels)</code></td>
+<td>Turns the view the way it was dragged (screen pixels), as on a turntable: round the object's upright, tilted up to straight above or below; it never rolls.</td>
+</tr>
+<tr>
+<td><code>void Zoom(float factor)</code></td>
+<td>Zooms the view. Over 1 = closer.</td>
+</tr>
+<tr>
+<td><code>byte[] TakePicture()</code></td>
+<td>A PNG of the view right now, with no UI on it. Null if nothing's shown.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetworkRouter - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Multiplayer/NetworkRouter.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html" aria-current="page">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-multiplayer.html">Multiplayer</a></p>
+<article>
+<h1 id="networkrouter">NetworkRouter</h1>
+<p><em>class</em> in <code>Runtime/Multiplayer/NetworkRouter.cs</code></p>
+<p>Routes the kit's messages between the network and its canvases and channels (<code>NetworkChannels</code>), whatever the netcode. A netcode's hub feeds in received bytes and says when it starts and stops; this does the rest. It knows nothing about what a channel is for. See <code>NetcodeHub</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NetworkRouter(INetworkPipe networkPipe, int maxJoinsWaiting)</code></td>
+<td>Makes a router over this netcode; at most maxJoinsWaiting joins wait for canvases this host hasn't made yet.</td>
+</tr>
+<tr>
+<td><code>float LastActivity</code></td>
+<td>When the server last heard someone draw, move a pointer or join (Time.unscaledTime), or started.</td>
+</tr>
+<tr>
+<td><code>bool ServerRunning</code></td>
+<td>True while the server side runs, between <code>StartServer</code> and <code>StopServer</code>.</td>
+</tr>
+<tr>
+<td><code>bool ClientRunning</code></td>
+<td>True while the client side runs, between <code>StartClient</code> and <code>StopClient</code>.</td>
+</tr>
+<tr>
+<td><code>int HostPlayerId</code></td>
+<td>The host's player id, or -1 on a dedicated server.</td>
+</tr>
+<tr>
+<td><code>void Attach()</code></td>
+<td>Starts following canvases and channels as they come and go.</td>
+</tr>
+<tr>
+<td><code>void Detach()</code></td>
+<td>Stops following canvases and channels, and stops the client and server sides.</td>
+</tr>
+<tr>
+<td><code>void StartServer()</code></td>
+<td>Starts the server side: every canvas starts serving, then every channel hears the server started.</td>
+</tr>
+<tr>
+<td><code>void StopServer()</code></td>
+<td>Stops the server side on every channel and canvas, and forgets who was connected. Does nothing if it isn't running.</td>
+</tr>
+<tr>
+<td><code>void StartClient()</code></td>
+<td>Starts the client side: every canvas and channel starts talking to the server.</td>
+</tr>
+<tr>
+<td><code>void StopClient()</code></td>
+<td>Stops the client side on every channel and canvas. Does nothing if it isn't running.</td>
+</tr>
+<tr>
+<td><code>void DetectDisconnects()</code></td>
+<td>Notices players who've gone. Call it regularly while hosting.</td>
+</tr>
+<tr>
+<td><code>void ReceiveOnServer(int sender, byte[] data)</code></td>
+<td>The netcode received these bytes from a player.</td>
+</tr>
+<tr>
+<td><code>void ReceiveOnClient(byte[] data)</code></td>
+<td>The netcode received these bytes from the server.</td>
+</tr>
+<tr>
+<td><code>void SendToClient(int playerId, byte[] data, bool reliable)</code></td>
+<td>Sends bytes to one player. A reliable message too big for the netcode to send whole goes in pieces.</td>
+</tr>
+<tr>
+<td><code>void SendToServer(byte[] data, bool reliable)</code></td>
+<td>Sends bytes to the server. A reliable message too big for the netcode to send whole goes in pieces.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

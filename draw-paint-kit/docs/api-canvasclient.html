@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CanvasClient - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Multiplayer/CanvasClient.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html" aria-current="page">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-multiplayer.html">Multiplayer</a></p>
+<article>
+<h1 id="canvasclient">CanvasClient</h1>
+<p><em>class</em> in <code>Runtime/Multiplayer/CanvasClient.cs</code></p>
+<p>Client side of a networked canvas. Netcode-agnostic: it watches the local canvas, sends your strokes in batches (they appear on your screen right away), applies other players' strokes, and rebuilds the canvas from snapshots. While running it is the canvas's <code>ICanvasAuthority</code>, so Undo, Redo and Clear become requests to the server.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>const float RemoteCursorTimeout</code></td>
+<td>Seconds without an update before another player's cursor is hidden (they may have lost connection).</td>
+</tr>
+<tr>
+<td><code>const float CursorHeartbeat</code></td>
+<td>Seconds between repeats of an unchanged visible cursor, so it doesn't time out on others' screens.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;SessionInfo&gt; OnSessionChanged</code></td>
+<td>Fired when the server tells this player who they are or what they may do. Update UI here.</td>
+</tr>
+<tr>
+<td><code>event Action OnSettingsApplied</code></td>
+<td>Fired after the host's canvas and brush rules were applied.</td>
+</tr>
+<tr>
+<td><code>event Action OnSnapshotLoaded</code></td>
+<td>Fired after a full canvas snapshot was loaded (on join or after a re-sync).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;int&gt; OnRemoteCursorChanged</code></td>
+<td>Another player's cursor moved, appeared or disappeared. The int is their player id.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;int&gt; OnStrokeRejected</code></td>
+<td>Fired when the server rejected one of your strokes and it was removed. The int is the stroke id.</td>
+</tr>
+<tr>
+<td><code>CanvasClient(DrawCanvas canvas, ICanvasClientTransport transport, SyncSettings sync)</code></td>
+<td>Makes the client side of this canvas, reaching the server through this transport. Nothing is sent until Start.</td>
+</tr>
+<tr>
+<td><code>DrawCanvas Canvas</code></td>
+<td>The canvas this client keeps in sync with the server.</td>
+</tr>
+<tr>
+<td><code>bool IsWelcomed</code></td>
+<td>True once the server has assigned this player an id.</td>
+</tr>
+<tr>
+<td><code>int PlayerId</code></td>
+<td>This player's id, given by the server (check IsWelcomed first).</td>
+</tr>
+<tr>
+<td><code>SessionInfo Session</code></td>
+<td>Who this player is and what they may do, as the server last said.</td>
+</tr>
+<tr>
+<td><code>bool CanDraw</code></td>
+<td>True when the server has welcomed this player and lets them draw.</td>
+</tr>
+<tr>
+<td><code>void Stop()</code></td>
+<td>Stops syncing: the canvas gets its own undo and its earlier interactable state back, and other players' unfinished strokes and cursors are removed.</td>
+</tr>
+<tr>
+<td><code>void Tick(float deltaTime)</code></td>
+<td>Call every frame with the frame time. Sends batched points on the configured interval.</td>
+</tr>
+<tr>
+<td><code>bool TryGetRemoteCursor(int playerId, out RemoteCursor cursor)</code></td>
+<td>Another player's cursor, if the server has sent one. Check IsVisible.</td>
+</tr>
+<tr>
+<td><code>void GetRemoteCursors(List&lt;RemoteCursor&gt; results)</code></td>
+<td>Copies every visible remote cursor into the list.</td>
+</tr>
+<tr>
+<td><code>void RequestResync()</code></td>
+<td>Asks the server for a fresh copy of the whole canvas.</td>
+</tr>
+<tr>
+<td><code>bool RequestUndo(DrawCanvas target)</code></td>
+<td>Asks the server to undo this player's last step (points still waiting go out first) when the session allows it; always true, so the canvas waits for the server.</td>
+</tr>
+<tr>
+<td><code>bool CanUndo(DrawCanvas target)</code></td>
+<td>The player's own strokes, or loaded paint the server lets them take back (the host, with The Host).</td>
+</tr>
+<tr>
+<td><code>bool CanRedo(DrawCanvas target)</code></td>
+<td>True if a redo request would do something now: the player's own undone strokes, or loaded ones they took back.</td>
+</tr>
+<tr>
+<td><code>bool RequestRedo(DrawCanvas target)</code></td>
+<td>Asks the server to redo this player's last undone step when the session allows it; always true, so the canvas waits for the server.</td>
+</tr>
+<tr>
+<td><code>bool MayClear(DrawCanvas target)</code></td>
+<td>True when the server lets this player clear the canvas.</td>
+</tr>
+<tr>
+<td><code>bool MayAdjust(DrawCanvas target)</code></td>
+<td>True when the server lets this player adjust the whole painting.</td>
+</tr>
+<tr>
+<td><code>bool MaySelect(DrawCanvas target)</code></td>
+<td>True when the server lets this player place a selection.</td>
+</tr>
+<tr>
+<td><code>bool MayChangeLayers(DrawCanvas target)</code></td>
+<td>True when the server lets this player change the layers.</td>
+</tr>
+<tr>
+<td><code>void ReceiveSession(SessionInfo info)</code></td>
+<td>Takes the server's word on who this player is and what they may do (drawing turns on or off to match), and raises OnSessionChanged.</td>
+</tr>
+<tr>
+<td><code>void ReceiveSettings(CanvasNetSettings settings)</code></td>
+<td>Applies the host's canvas settings and paint rules, whichever the message holds, and raises OnSettingsApplied.</td>
+</tr>
+<tr>
+<td><code>void ReceiveStrokeBegin(StrokeHeader header, ushort[] points)</code></td>
+<td>Starts another player's stroke here with its first points (this player's own strokes are skipped).</td>
+</tr>
+<tr>
+<td><code>void ReceiveStrokePoints(int ownerId, int strokeId, ushort[] points)</code></td>
+<td>Adds points to another player's stroke in progress.</td>
+</tr>
+<tr>
+<td><code>void ReceiveStrokeEnd(int ownerId, int strokeId, bool pressGoesOn)</code></td>
+<td>Another player's stroke is finished; with <code>pressGoesOn</code>, its press goes on in their next one.</td>
+</tr>
+<tr>
+<td><code>void ReceiveStrokeDiscard(int ownerId, int strokeId)</code></td>
+<td>Removes a stroke: another player's unfinished one, or one of this player's that the server rejected (raises OnStrokeRejected).</td>
+</tr>
+<tr>
+<td><code>void ReceiveStrokeComplete(StrokeHeader header, ushort[] points)</code></td>
+<td>Paints another player's whole stroke at once (short strokes and fills arrive this way).</td>
+</tr>
+<tr>
+<td><code>void ReceiveUndo(int ownerId, int strokeId)</code></td>
+<td>Undoes a player's stroke as the server says; asks for a fresh copy of the canvas if the stroke isn't here.</td>
+</tr>
+<tr>
+<td><code>void ReceiveRedo(int ownerId, int strokeId)</code></td>
+<td>Puts back a player's undone stroke as the server says; asks for a fresh copy of the canvas if the stroke isn't here.</td>
+</tr>
+<tr>
+<td><code>void ReceiveClear()</code></td>
+<td>Clears the canvas as the server says; strokes still in progress are dropped.</td>
+</tr>
+<tr>
+<td><code>void ReceiveSnapshot(SnapshotChunk chunk)</code></td>
+<td>Reads one part of the server's copy of the canvas; the last part replaces the painting and its history, and raises OnSnapshotLoaded.</td>
+</tr>
+<tr>
+<td><code>void ReceiveCursor(int ownerId, CursorState cursor)</code></td>
+<td>Updates another player's cursor (older updates are ignored) and raises OnRemoteCursorChanged.</td>
+</tr>
+<tr>
+<td><code>void Start()</code></td>
+<td>Starts syncing: the canvas's undo, redo and clear become requests to the server, this player can't draw until the server answers, and the server is told they're here.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

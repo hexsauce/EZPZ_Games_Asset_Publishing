@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThemeIcon - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="enum in Runtime/UI/Theme/ThemeIcon.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html" aria-current="page">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-ready-made-ui.html">Ready-made UI</a></p>
+<article>
+<h1 id="themeicon">ThemeIcon</h1>
+<p><em>enum</em> in <code>Runtime/UI/Theme/ThemeIcon.cs</code></p>
+<p>An icon slot in a <code>UITheme</code>. Buttons show their text label while an icon is empty.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>None</code></td>
+<td>No icon.</td>
+</tr>
+<tr>
+<td><code>Brush</code></td>
+<td>The brush tool.</td>
+</tr>
+<tr>
+<td><code>Eraser</code></td>
+<td>The eraser tool.</td>
+</tr>
+<tr>
+<td><code>Fill</code></td>
+<td>The fill tool.</td>
+</tr>
+<tr>
+<td><code>Eyedropper</code></td>
+<td>The eyedropper tool.</td>
+</tr>
+<tr>
+<td><code>Undo</code></td>
+<td>Undo.</td>
+</tr>
+<tr>
+<td><code>Redo</code></td>
+<td>Redo.</td>
+</tr>
+<tr>
+<td><code>Clear</code></td>
+<td>Clear the painting, or delete (a layer, a selection).</td>
+</tr>
+<tr>
+<td><code>Send</code></td>
+<td>Send a chat message.</td>
+</tr>
+<tr>
+<td><code>Close</code></td>
+<td>Close, cancel or done.</td>
+</tr>
+<tr>
+<td><code>Settings</code></td>
+<td>Open the settings.</td>
+</tr>
+<tr>
+<td><code>Owner</code></td>
+<td>The host's badge in the player list.</td>
+</tr>
+<tr>
+<td><code>Ready</code></td>
+<td>A ready player's badge.</td>
+</tr>
+<tr>
+<td><code>Drawing</code></td>
+<td>The marker for the player drawing now.</td>
+</tr>
+<tr>
+<td><code>Guessed</code></td>
+<td>The marker for a player who guessed.</td>
+</tr>
+<tr>
+<td><code>Timer</code></td>
+<td>A timer.</td>
+</tr>
+<tr>
+<td><code>Exit</code></td>
+<td>Leave or quit.</td>
+</tr>
+<tr>
+<td><code>Kick</code></td>
+<td>Remove a player from the game.</td>
+</tr>
+<tr>
+<td><code>Play</code></td>
+<td>Start or play.</td>
+</tr>
+<tr>
+<td><code>Help</code></td>
+<td>How to play.</td>
+</tr>
+<tr>
+<td><code>Save</code></td>
+<td>Save the painting.</td>
+</tr>
+<tr>
+<td><code>Music</code></td>
+<td>Music.</td>
+</tr>
+<tr>
+<td><code>Theme</code></td>
+<td>The theme choice.</td>
+</tr>
+<tr>
+<td><code>Check</code></td>
+<td>Done: a press worked (the toolbar's Save shows it for a moment).</td>
+</tr>
+<tr>
+<td><code>Gradient</code></td>
+<td>The gradient tool.</td>
+</tr>
+<tr>
+<td><code>CloneSource</code></td>
+<td>Set where the Clone brush copies from.</td>
+</tr>
+<tr>
+<td><code>PixelGrid</code></td>
+<td>The pixel grid on/off (by the zoom buttons, on pixel-art canvases).</td>
+</tr>
+<tr>
+<td><code>FlipAcross</code></td>
+<td>Flip a selection left to right.</td>
+</tr>
+<tr>
+<td><code>FlipUpDown</code></td>
+<td>Flip a selection upside down.</td>
+</tr>
+<tr>
+<td><code>Duplicate</code></td>
+<td>Duplicate a selection.</td>
+</tr>
+<tr>
+<td><code>Move</code></td>
+<td>The cursor over a selection: drag to move it.</td>
+</tr>
+<tr>
+<td><code>Turn</code></td>
+<td>A selection's turn handle.</td>
+</tr>
+<tr>
+<td><code>Eye</code></td>
+<td>A shown layer (tap to hide it).</td>
+</tr>
+<tr>
+<td><code>EyeHidden</code></td>
+<td>A hidden layer (tap to show it).</td>
+</tr>
+<tr>
+<td><code>AddLayer</code></td>
+<td>Add a layer.</td>
+</tr>
+<tr>
+<td><code>Grip</code></td>
+<td>A handle to drag a row by (a layer, to reorder).</td>
+</tr>
+<tr>
+<td><code>MergeDown</code></td>
+<td>Merge a layer down onto the one under it.</td>
+</tr>
+<tr>
+<td><code>Lock</code></td>
+<td>A layer whose clear areas are locked.</td>
+</tr>
+<tr>
+<td><code>Clip</code></td>
+<td>A layer clipped to the layer below.</td>
+</tr>
+<tr>
+<td><code>Paintings</code></td>
+<td>The player's saved paintings and pictures (the Paintings Screen).</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

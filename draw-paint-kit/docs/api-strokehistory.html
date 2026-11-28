@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StrokeHistory - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Core/StrokeHistory.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html" aria-current="page">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-painting-core.html">Painting core</a></p>
+<article>
+<h1 id="strokehistory">StrokeHistory</h1>
+<p><em>class</em> in <code>Runtime/Core/StrokeHistory.cs</code></p>
+<p>Keeps every stroke in draw order. Recent strokes stay undoable; older ones are "baked" so replaying the canvas after an undo stays cheap. Baked strokes are still kept as data so the canvas can be rebuilt at a new resolution or sent to late joiners. Undo and redo are per owner, so in multiplayer each player only undoes their own strokes. Pure data (no rendering), so the network server uses it too.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>const int AnyOwner</code></td>
+<td>Pass as the owner to undo and redo anyone's strokes: on a canvas painted alone, everything on it is the player's, including strokes loaded from a save painted online. Strokes keep their owner (their brush's random pattern depends on it).</td>
+</tr>
+<tr>
+<td><code>IReadOnlyList&lt;Stroke&gt; Baked</code></td>
+<td>The oldest strokes, drawn into the base picture: no one can undo them any more.</td>
+</tr>
+<tr>
+<td><code>IReadOnlyList&lt;Stroke&gt; Committed</code></td>
+<td>The finished strokes that can still be undone, oldest first.</td>
+</tr>
+<tr>
+<td><code>int LastRemovedIndex</code></td>
+<td>Where in <code>Committed</code> the last undo or removal took a stroke from (-1 = somewhere else).</td>
+</tr>
+<tr>
+<td><code>int UndoableCount</code></td>
+<td>How many strokes can still be undone.</td>
+</tr>
+<tr>
+<td><code>int TotalCount</code></td>
+<td>Every stroke kept, baked and undoable.</td>
+</tr>
+<tr>
+<td><code>bool ShowsPaint</code></td>
+<td>True if something painted shows: there are strokes, and the newest isn't a Clear of the whole painting.</td>
+</tr>
+<tr>
+<td><code>bool HasPinned</code></td>
+<td>True while a pinned stroke can still be taken back.</td>
+</tr>
+<tr>
+<td><code>bool HasPinnedRedo</code></td>
+<td>True while a pinned stroke that was taken back can be put back.</td>
+</tr>
+<tr>
+<td><code>void Add(Stroke stroke)</code></td>
+<td>Adds a finished stroke; its owner's redo list is dropped.</td>
+</tr>
+<tr>
+<td><code>void AddKeepingRedo(Stroke stroke)</code></td>
+<td>Adds a finished stroke and keeps its owner's redo list (a stroke loaded or replayed).</td>
+</tr>
+<tr>
+<td><code>Stroke BakeOldest()</code></td>
+<td>Moves the oldest undoable stroke into the baked ones, and returns it.</td>
+</tr>
+<tr>
+<td><code>bool CanUndo(int ownerId)</code></td>
+<td>True when this player has a stroke to undo.</td>
+</tr>
+<tr>
+<td><code>bool CanRedo(int ownerId)</code></td>
+<td>True when this player has a stroke to redo.</td>
+</tr>
+<tr>
+<td><code>bool TryUndo(int ownerId, out Stroke stroke)</code></td>
+<td>Takes this player's newest stroke back, if they have one.</td>
+</tr>
+<tr>
+<td><code>bool TryUndoStep(int ownerId, List&lt;Stroke&gt; undone)</code></td>
+<td>Undoes this owner's last step: their newest stroke, and the ones before it that the same press painted here (<code>ContinuesPress</code>). The strokes go into the list, newest first. False if there was nothing.</td>
+</tr>
+<tr>
+<td><code>bool TryRedoStep(int ownerId, List&lt;Stroke&gt; redone)</code></td>
+<td>Redoes this owner's last undone step whole, its first stroke first. False if there was nothing.</td>
+</tr>
+<tr>
+<td><code>void BakePastSteps(int maxSteps, List&lt;Stroke&gt; bakedNow)</code></td>
+<td>Bakes the oldest strokes until at most this many steps (presses) can be undone, with the rest of a baked press: a stroke at the front that continues a press whose start is baked. The baked strokes go into the list, oldest first.</td>
+</tr>
+<tr>
+<td><code>bool TryRedo(int ownerId, out Stroke stroke)</code></td>
+<td>Puts back the stroke this player undid last, if there is one.</td>
+</tr>
+<tr>
+<td><code>bool TryUndoStroke(int ownerId, int strokeId, out Stroke stroke)</code></td>
+<td>Undoes one specific stroke if it is still undoable.</td>
+</tr>
+<tr>
+<td><code>bool TryRedoStroke(int ownerId, int strokeId, out Stroke stroke)</code></td>
+<td>Redoes one specific stroke if it is in the redo stack.</td>
+</tr>
+<tr>
+<td><code>bool Remove(int ownerId, int strokeId)</code></td>
+<td>Removes a stroke from anywhere in the history, with no redo.</td>
+</tr>
+<tr>
+<td><code>bool Contains(int ownerId, int strokeId)</code></td>
+<td>True when this player's stroke with this number is kept.</td>
+</tr>
+<tr>
+<td><code>void Pin(Stroke stroke)</code></td>
+<td>No player's undo reaches this stroke (see <code>TryUndoPinned</code>).</td>
+</tr>
+<tr>
+<td><code>bool IsPinned(Stroke stroke)</code></td>
+<td>True when no player's undo may take this stroke (it came from a save).</td>
+</tr>
+<tr>
+<td><code>bool TryUndoPinned(out Stroke stroke)</code></td>
+<td>Takes back the newest pinned stroke, for whoever may (the host, if the game allows). <code>TryRedoPinned</code> puts it back.</td>
+</tr>
+<tr>
+<td><code>bool TryRedoPinned(out Stroke stroke)</code></td>
+<td>Puts back the pinned stroke taken back last, still pinned.</td>
+</tr>
+<tr>
+<td><code>void DropPinnedRedo()</code></td>
+<td>Pinned strokes taken back can't be put back any more (a new stroke ends what could be redone).</td>
+</tr>
+<tr>
+<td><code>void CopyRedo(List&lt;Stroke&gt; results)</code></td>
+<td>Copies the strokes that can be redone, oldest undo first.</td>
+</tr>
+<tr>
+<td><code>void RestoreRedo(IList&lt;Stroke&gt; strokes)</code></td>
+<td>Puts back strokes that can be redone (from a save), oldest undo first, replacing any there.</td>
+</tr>
+<tr>
+<td><code>int CountUndoable(int ownerId)</code></td>
+<td>How many steps (presses) by this owner can be undone.</td>
+</tr>
+<tr>
+<td><code>int CountRedoable(int ownerId)</code></td>
+<td>How many steps (presses) by this owner can be redone.</td>
+</tr>
+<tr>
+<td><code>void CopyAll(List&lt;Stroke&gt; results)</code></td>
+<td>Every kept stroke, baked then undoable, into results.</td>
+</tr>
+<tr>
+<td><code>void Clear()</code></td>
+<td>Forgets every stroke and every redo.</td>
+</tr>
+<tr>
+<td><code>void DropRedo(int ownerId)</code></td>
+<td>Nothing of this owner's (or anyone's, with <code>AnyOwner</code>) can be redone any more.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

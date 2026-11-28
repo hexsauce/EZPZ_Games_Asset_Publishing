@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UITexts - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/UI/Text/UITexts.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html" aria-current="page">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-ready-made-ui.html">Ready-made UI</a></p>
+<article>
+<h1 id="uitexts">UITexts</h1>
+<p><em>class</em> in <code>Runtime/UI/Text/UITexts.cs</code></p>
+<p>Every text the UI kit's widgets write themselves (suffixes, formats, menu and status messages), with its English default. Rebuild UI Prefabs puts them all in the UI Strings asset, which is where you change them.</p>
+<table>
+<thead>
+<tr>
+<th>Text</th>
+<th>Key</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ToolbarSaved</code></td>
+<td><code>toolbar.saved</code></td>
+<td>Saved</td>
+</tr>
+<tr>
+<td><code>ToolbarSaveFailed</code></td>
+<td><code>toolbar.saveFailed</code></td>
+<td>Couldn't save</td>
+</tr>
+<tr>
+<td><code>CursorFallbackName</code></td>
+<td><code>cursor.fallbackName</code></td>
+<td>Player {0}</td>
+</tr>
+<tr>
+<td><code>ZoomPercent</code></td>
+<td><code>zoom.percent</code></td>
+<td>{0}%</td>
+</tr>
+<tr>
+<td><code>BrushGroupDrawing</code></td>
+<td><code>brushes.group.drawing</code></td>
+<td>Drawing</td>
+</tr>
+<tr>
+<td><code>BrushGroupDryMedia</code></td>
+<td><code>brushes.group.dryMedia</code></td>
+<td>Dry Media</td>
+</tr>
+<tr>
+<td><code>BrushGroupPaint</code></td>
+<td><code>brushes.group.paint</code></td>
+<td>Paint</td>
+</tr>
+<tr>
+<td><code>BrushGroupSpray</code></td>
+<td><code>brushes.group.spray</code></td>
+<td>Spray</td>
+</tr>
+<tr>
+<td><code>BrushGroupPatterns</code></td>
+<td><code>brushes.group.patterns</code></td>
+<td>Patterns</td>
+</tr>
+<tr>
+<td><code>BrushGroupEffects</code></td>
+<td><code>brushes.group.effects</code></td>
+<td>Effects</td>
+</tr>
+<tr>
+<td><code>ShapesOff</code></td>
+<td><code>shapes.off</code></td>
+<td>Off</td>
+</tr>
+<tr>
+<td><code>ShapesButton</code></td>
+<td><code>shapes.button</code></td>
+<td>Shapes</td>
+</tr>
+<tr>
+<td><code>SelectButton</code></td>
+<td><code>select.button</code></td>
+<td>Select</td>
+</tr>
+<tr>
+<td><code>SelectBox</code></td>
+<td><code>select.box</code></td>
+<td>Box</td>
+</tr>
+<tr>
+<td><code>SelectFreeShape</code></td>
+<td><code>select.freeShape</code></td>
+<td>Free Shape</td>
+</tr>
+<tr>
+<td><code>LayerName</code></td>
+<td><code>layers.name</code></td>
+<td>Layer {0}</td>
+</tr>
+<tr>
+<td><code>LayersBackground</code></td>
+<td><code>layers.background</code></td>
+<td>Background</td>
+</tr>
+<tr>
+<td><code>LayerBlendNormal</code></td>
+<td><code>layers.blend.normal</code></td>
+<td>Normal</td>
+</tr>
+<tr>
+<td><code>LayerBlendMultiply</code></td>
+<td><code>layers.blend.multiply</code></td>
+<td>Multiply</td>
+</tr>
+<tr>
+<td><code>LayerBlendScreen</code></td>
+<td><code>layers.blend.screen</code></td>
+<td>Screen</td>
+</tr>
+<tr>
+<td><code>LayerBlendOverlay</code></td>
+<td><code>layers.blend.overlay</code></td>
+<td>Overlay</td>
+</tr>
+<tr>
+<td><code>LayerBlendAdd</code></td>
+<td><code>layers.blend.add</code></td>
+<td>Add</td>
+</tr>
+<tr>
+<td><code>LayerBlendDarken</code></td>
+<td><code>layers.blend.darken</code></td>
+<td>Darken</td>
+</tr>
+<tr>
+<td><code>LayerBlendLighten</code></td>
+<td><code>layers.blend.lighten</code></td>
+<td>Lighten</td>
+</tr>
+<tr>
+<td><code>LayerBlendColor</code></td>
+<td><code>layers.blend.color</code></td>
+<td>Color</td>
+</tr>
+<tr>
+<td><code>LayerOpacity</code></td>
+<td><code>layers.opacity</code></td>
+<td>{0}%</td>
+</tr>
+<tr>
+<td><code>SymmetryButton</code></td>
+<td><code>symmetry.button</code></td>
+<td>Symmetry</td>
+</tr>
+<tr>
+<td><code>SymmetryOff</code></td>
+<td><code>symmetry.off</code></td>
+<td>Off</td>
+</tr>
+<tr>
+<td><code>SymmetryLeftRight</code></td>
+<td><code>symmetry.leftRight</code></td>
+<td>Left-right</td>
+</tr>
+<tr>
+<td><code>SymmetryTopBottom</code></td>
+<td><code>symmetry.topBottom</code></td>
+<td>Top-bottom</td>
+</tr>
+<tr>
+<td><code>SymmetryBoth</code></td>
+<td><code>symmetry.both</code></td>
+<td>Four ways</td>
+</tr>
+<tr>
+<td><code>SymmetryRadial</code></td>
+<td><code>symmetry.radial</code></td>
+<td>Radial {0}</td>
+</tr>
+<tr>
+<td><code>ShortcutBrushTool</code></td>
+<td><code>shortcut.brushTool</code></td>
+<td>Brush</td>
+</tr>
+<tr>
+<td><code>ShortcutEraserTool</code></td>
+<td><code>shortcut.eraserTool</code></td>
+<td>Eraser</td>
+</tr>
+<tr>
+<td><code>ShortcutFillTool</code></td>
+<td><code>shortcut.fillTool</code></td>
+<td>Fill</td>
+</tr>
+<tr>
+<td><code>ShortcutEyedropperTool</code></td>
+<td><code>shortcut.eyedropperTool</code></td>
+<td>Eyedropper</td>
+</tr>
+<tr>
+<td><code>ShortcutUndo</code></td>
+<td><code>shortcut.undo</code></td>
+<td>Undo</td>
+</tr>
+<tr>
+<td><code>ShortcutRedo</code></td>
+<td><code>shortcut.redo</code></td>
+<td>Redo</td>
+</tr>
+<tr>
+<td><code>ShortcutClear</code></td>
+<td><code>shortcut.clear</code></td>
+<td>Clear canvas</td>
+</tr>
+<tr>
+<td><code>ShortcutSizeUp</code></td>
+<td><code>shortcut.sizeUp</code></td>
+<td>Bigger brush</td>
+</tr>
+<tr>
+<td><code>ShortcutSizeDown</code></td>
+<td><code>shortcut.sizeDown</code></td>
+<td>Smaller brush</td>
+</tr>
+<tr>
+<td><code>ShortcutZoomIn</code></td>
+<td><code>shortcut.zoomIn</code></td>
+<td>Zoom in</td>
+</tr>
+<tr>
+<td><code>ShortcutZoomOut</code></td>
+<td><code>shortcut.zoomOut</code></td>
+<td>Zoom out</td>
+</tr>
+<tr>
+<td><code>ShortcutZoomFit</code></td>
+<td><code>shortcut.zoomFit</code></td>
+<td>Show whole canvas</td>
+</tr>
+<tr>
+<td><code>ShortcutPan</code></td>
+<td><code>shortcut.pan</code></td>
+<td>Pan (hold and drag)</td>
+</tr>
+<tr>
+<td><code>ShortcutLineTool</code></td>
+<td><code>shortcut.lineTool</code></td>
+<td>Line</td>
+</tr>
+<tr>
+<td><code>ShortcutRectangleTool</code></td>
+<td><code>shortcut.rectangleTool</code></td>
+<td>Rectangle</td>
+</tr>
+<tr>
+<td><code>ShortcutEllipseTool</code></td>
+<td><code>shortcut.ellipseTool</code></td>
+<td>Ellipse</td>
+</tr>
+<tr>
+<td><code>ShortcutCycleSymmetry</code></td>
+<td><code>shortcut.cycleSymmetry</code></td>
+<td>Next symmetry mode</td>
+</tr>
+<tr>
+<td><code>ShortcutGradientTool</code></td>
+<td><code>shortcut.gradientTool</code></td>
+<td>Gradient</td>
+</tr>
+<tr>
+<td><code>ShortcutSwapColors</code></td>
+<td><code>shortcut.swapColors</code></td>
+<td>Swap colors</td>
+</tr>
+<tr>
+<td><code>ShortcutPixelGrid</code></td>
+<td><code>shortcut.pixelGrid</code></td>
+<td>Pixel grid on/off</td>
+</tr>
+<tr>
+<td><code>ShortcutSelectTool</code></td>
+<td><code>shortcut.selectTool</code></td>
+<td>Select tool</td>
+</tr>
+<tr>
+<td><code>ShortcutFinishSelection</code></td>
+<td><code>shortcut.finishSelection</code></td>
+<td>Finish the selection</td>
+</tr>
+<tr>
+<td><code>ShortcutCancelSelection</code></td>
+<td><code>shortcut.cancelSelection</code></td>
+<td>Let go of the selection</td>
+</tr>
+<tr>
+<td><code>ShortcutDeleteSelection</code></td>
+<td><code>shortcut.deleteSelection</code></td>
+<td>Delete the selection</td>
+</tr>
+<tr>
+<td><code>ShortcutCopySelection</code></td>
+<td><code>shortcut.copySelection</code></td>
+<td>Copy the selection</td>
+</tr>
+<tr>
+<td><code>ShortcutPasteSelection</code></td>
+<td><code>shortcut.pasteSelection</code></td>
+<td>Paste</td>
+</tr>
+<tr>
+<td><code>ShortcutDuplicateSelection</code></td>
+<td><code>shortcut.duplicateSelection</code></td>
+<td>Duplicate the selection</td>
+</tr>
+<tr>
+<td><code>ShortcutNotSet</code></td>
+<td><code>shortcut.notSet</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>ShortcutPressKey</code></td>
+<td><code>shortcut.pressKey</code></td>
+<td>Press a key...</td>
+</tr>
+<tr>
+<td><code>ShortcutChange</code></td>
+<td><code>shortcut.change</code></td>
+<td>Change</td>
+</tr>
+<tr>
+<td><code>ShortcutReset</code></td>
+<td><code>shortcut.reset</code></td>
+<td>Reset</td>
+</tr>
+<tr>
+<td><code>ShortcutHint</code></td>
+<td><code>shortcut.hint</code></td>
+<td>Press a key for {0}. Esc cancels.</td>
+</tr>
+<tr>
+<td><code>ShortcutSwapped</code></td>
+<td><code>shortcut.swapped</code></td>
+<td>{0} now uses {1} (swapped with {2}).</td>
+</tr>
+<tr>
+<td><code>ShortcutCleared</code></td>
+<td><code>shortcut.cleared</code></td>
+<td>{0} now uses {1}. {2} has no key now.</td>
+</tr>
+<tr>
+<td><code>ShortcutSet</code></td>
+<td><code>shortcut.set</code></td>
+<td>{0} now uses {1}.</td>
+</tr>
+<tr>
+<td><code>ShortcutReserved</code></td>
+<td><code>shortcut.reserved</code></td>
+<td>{0} can't be used: Esc cancels and 1-9 pick colors.</td>
+</tr>
+<tr>
+<td><code>ShortcutNone</code></td>
+<td><code>shortcut.none</code></td>
+<td>No keyboard shortcuts in this scene.</td>
+</tr>
+<tr>
+<td><code>GalleryCaption</code></td>
+<td><code>gallery.caption</code></td>
+<td>{0} by {1}</td>
+</tr>
+<tr>
+<td><code>GalleryDownloaded</code></td>
+<td><code>gallery.downloaded</code></td>
+<td>Downloaded {0}</td>
+</tr>
+<tr>
+<td><code>GalleryDownloadFailed</code></td>
+<td><code>gallery.downloadFailed</code></td>
+<td>The browser blocked the download. Check its download settings and try again.</td>
+</tr>
+<tr>
+<td><code>GallerySaved</code></td>
+<td><code>gallery.saved</code></td>
+<td>Saved to {0}</td>
+</tr>
+<tr>
+<td><code>GallerySaveFailed</code></td>
+<td><code>gallery.saveFailed</code></td>
+<td>Couldn't save the drawing: {0}</td>
+</tr>
+<tr>
+<td><code>PaintingImported</code></td>
+<td><code>painting.imported</code></td>
+<td>Painting added.</td>
+</tr>
+<tr>
+<td><code>PaintingsNoPictures</code></td>
+<td><code>painting.noPictures</code></td>
+<td>No pictures yet. Take some while viewing a painting.</td>
+</tr>
+<tr>
+<td><code>PaintingsNoFiles</code></td>
+<td><code>painting.noFiles</code></td>
+<td>No paintings yet. Save some after a game.</td>
+</tr>
+<tr>
+<td><code>PaintingPictureSaved</code></td>
+<td><code>painting.pictureSaved</code></td>
+<td>Picture saved. Find it under Paintings.</td>
+</tr>
+<tr>
+<td><code>PaintingFileSaved</code></td>
+<td><code>painting.fileSaved</code></td>
+<td>Painting saved. Find it under Paintings.</td>
+</tr>
+<tr>
+<td><code>PaintingSaveFailed</code></td>
+<td><code>painting.saveFailed</code></td>
+<td>That couldn't be done. The Console or log says why.</td>
+</tr>
+<tr>
+<td><code>PaintingSave</code></td>
+<td><code>painting.save</code></td>
+<td>Save Painting</td>
+</tr>
+<tr>
+<td><code>PaintingSavedShort</code></td>
+<td><code>painting.savedShort</code></td>
+<td>Saved</td>
+</tr>
+<tr>
+<td><code>PaintingSpin</code></td>
+<td><code>painting.spin</code></td>
+<td>Spin</td>
+</tr>
+<tr>
+<td><code>PaintingStopSpin</code></td>
+<td><code>painting.stopSpin</code></td>
+<td>Stop Spin</td>
+</tr>
+<tr>
+<td><code>PaintingReplay</code></td>
+<td><code>painting.replay</code></td>
+<td>Replay</td>
+</tr>
+<tr>
+<td><code>PaintingPause</code></td>
+<td><code>painting.pause</code></td>
+<td>Pause</td>
+</tr>
+<tr>
+<td><code>PaintingSpeed</code></td>
+<td><code>painting.speed</code></td>
+<td>{0}x</td>
+</tr>
+<tr>
+<td><code>PaintingWayReal</code></td>
+<td><code>painting.wayReal</code></td>
+<td>Real Time</td>
+</tr>
+<tr>
+<td><code>PaintingWayQuick</code></td>
+<td><code>painting.wayQuick</code></td>
+<td>Quick</td>
+</tr>
+<tr>
+<td><code>PaintingAwaySeconds</code></td>
+<td><code>painting.awaySeconds</code></td>
+<td>{0} seconds later</td>
+</tr>
+<tr>
+<td><code>PaintingAwayMinute</code></td>
+<td><code>painting.awayMinute</code></td>
+<td>A minute later</td>
+</tr>
+<tr>
+<td><code>PaintingAwayMinutes</code></td>
+<td><code>painting.awayMinutes</code></td>
+<td>{0} minutes later</td>
+</tr>
+<tr>
+<td><code>PaintingAwayHour</code></td>
+<td><code>painting.awayHour</code></td>
+<td>An hour later</td>
+</tr>
+<tr>
+<td><code>PaintingAwayHours</code></td>
+<td><code>painting.awayHours</code></td>
+<td>{0} hours later</td>
+</tr>
+<tr>
+<td><code>PaintingAwayDay</code></td>
+<td><code>painting.awayDay</code></td>
+<td>A day later</td>
+</tr>
+<tr>
+<td><code>PaintingAwayDays</code></td>
+<td><code>painting.awayDays</code></td>
+<td>{0} days later</td>
+</tr>
+<tr>
+<td><code>PaintingDelete</code></td>
+<td><code>painting.delete</code></td>
+<td>Delete</td>
+</tr>
+<tr>
+<td><code>PaintingOtherModel</code></td>
+<td><code>painting.otherModel</code></td>
+<td>This was painted on a different version of this object, so only its picture can be shown.</td>
+</tr>
+<tr>
+<td><code>PaintingOpenFailed</code></td>
+<td><code>painting.openFailed</code></td>
+<td>That painting couldn't be opened.</td>
+</tr>
+<tr>
+<td><code>PaintingNoPicture</code></td>
+<td><code>painting.noPicture</code></td>
+<td>That file has no picture to show.</td>
+</tr>
+<tr>
+<td><code>ConfirmSure</code></td>
+<td><code>confirm.sure</code></td>
+<td>Sure?</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

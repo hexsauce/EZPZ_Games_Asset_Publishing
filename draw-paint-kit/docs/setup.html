@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup and settings - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="For a first scene, see QUICKSTART.md.">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html" aria-current="page">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Start here</p>
+<article>
+<h1 id="setup-and-settings">Setup and settings</h1><section class="videos"><h2>Watch</h2><div><a class="video" href="../tutorials/#own-colors"><img src="../tutorials/thumbs/13.jpg" alt="" loading="lazy" width="1280" height="720"><span>How do I give players my own colors?</span></a></div></section><nav class="on-page"><h2>On this page</h2><ul><li><a href="#requirements">Requirements</a></li><li><a href="#names-in-plain-words">Names, in plain words</a></li><li><a href="#the-manager">The Manager</a></li><li><a href="#your-files-and-kit-updates">Your files and kit updates</a></li><li><a href="#what-the-menus-add">What the menus add</a></li><li><a href="#canvas-settings-and-paint-rules">Canvas settings and paint rules</a></li><li><a href="#color-palettes">Color palettes</a></li><li><a href="#your-own-input">Your own input</a></li><li><a href="#default-shortcuts">Default shortcuts</a></li><li><a href="#demos-and-example-games">Demos and example games</a></li><li><a href="#components">Components</a></li><li><a href="#removing-the-kit">Removing the kit</a></li></ul></nav>
+<p>For a first scene, see <a href="quickstart.html"><code>QUICKSTART.md</code></a>.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong>Unity 6 (6000.0 LTS) or newer.</strong></li>
+<li><strong>Built-in, URP or HDRP.</strong> The demos, games and paint tools are made in URP: in Built-in or HDRP, press <strong>Fit the Kit</strong>
+  (the Manager's <strong>Render Pipeline</strong> step) once, or their materials show pink.</li>
+<li><strong>The Input System or the legacy Input Manager</strong> in your scenes. The demos and games use the Input System (in Unity 6's
+  templates): the Manager's <strong>Input</strong> step adds it, with Active Input Handling on <em>Both</em> so your Input code keeps working.</li>
+<li><strong>TextMeshPro</strong> for the UI kit (in Unity 6's UI package).</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> On the first Play, Unity asks you to <strong>Import TMP Essentials</strong>: do it, or no text shows. Or do it first in
+<strong>Window &gt; TextMeshPro &gt; Import TMP Essential Resources</strong>.</p>
+</blockquote>
+<h2 id="names-in-plain-words">Names, in plain words</h2>
+<ul>
+<li><strong>Painter</strong>: the player's hand (what paints, where it aims, the brush); one per scene.</li>
+<li><strong>Draw Canvas</strong>: one object's painting: its strokes, layers and undo.</li>
+<li><strong>Surface</strong>: where on a painted object a point lands (Mesh, UI or Sprite Canvas Surface).</li>
+<li><strong>Canvas Paint Rules</strong>: what a painted object takes: brushes, tools, its own colors.</li>
+<li><strong>Canvas Settings</strong>: a painting's size and paper.</li>
+<li><strong>Brush</strong>: a look for paint (Pencil, Spray, Roller...), from the <strong>Brush Library</strong>.</li>
+<li><strong>Paint Tool</strong>: a tool held in a game (a spray can), setting up the Painter while it's out.</li>
+<li><strong>UI Theme</strong>: the UI's colors, fonts, shapes, icons and sounds.</li>
+<li><strong>Game Session</strong> and <strong>game mode</strong>: a game's rules (lobby, rounds, scores), run by the host.</li>
+<li><strong>Auto Save</strong>: keeps a painting between sessions.</li>
+</ul>
+<h2 id="the-manager">The Manager</h2>
+<p><strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong> is the kit's one stop, in three tabs.</p>
+<h3 id="get-started">Get Started</h3>
+<p>It opens by itself the first time: three steps, one screen each, with Back and Next.</p>
+<ol>
+<li>What players paint: a model or a UI panel (its check shows right away).</li>
+<li>Who paints it: just the player, or everyone together.</li>
+<li>Try it.</li>
+</ol>
+<h3 id="project-setup">Project Setup</h3>
+<p>The top line shows each step's state; <strong>Project Setup</strong> opens the steps, each with its fix:</p>
+<ul>
+<li><strong>Essentials</strong>: TextMeshPro Essentials.</li>
+<li><strong>Input</strong>: the Input System, for the demos and games.</li>
+<li><strong>Render Pipeline</strong>: Fit the Kit, in Built-in or HDRP.</li>
+<li><strong>Multiplayer (optional)</strong>: Netcode for GameObjects, Mirror or Fish-Net. Single-player drawing needs none.</li>
+<li><strong>Online rooms (optional)</strong>: room codes on Unity Relay or Steam.</li>
+</ul>
+<p><strong>Examples</strong>, at the bottom, opens each demo and example game, with its How It's Made page.</p>
+<h3 id="my-scenes">My Scenes</h3>
+<p>Every object you made paintable, in the open scene and your others (the kit's demos and games are under Examples), with the
+open scene's paint memory. Each has <strong>Make It Multiplayer</strong> (or <strong>Just One Player</strong>), <strong>Remove Painting</strong> (also offering
+to remove the files the kit made for it) and <strong>Make Paintable Again</strong>.</p>
+<p>Shift+click and Ctrl+click (Cmd on a Mac) select several, <strong>Select All</strong> every painted object in the scene. An action on
+several is one undo step: Select All, then Make It Multiplayer, shares the whole scene.</p>
+<blockquote>
+<p><strong>Note:</strong> Nothing the kit removes is deleted for good: it goes to your system trash.</p>
+</blockquote>
+<h3 id="settings">Settings</h3>
+<p>Project-wide, with a note when a value is likely a bad choice:</p>
+<ul>
+<li><strong>Sharpness</strong>: how fine paint is on objects made paintable, in canvas pixels a meter, so big and small ones look as sharp.</li>
+<li><strong>Largest Canvas</strong>.</li>
+</ul>
+<h3 id="around-the-window">Around the window</h3>
+<ul>
+<li><strong>Check My Model</strong> opens wherever a model is in hand: a painted object, the walkthrough, Check A Model.</li>
+<li><strong>?</strong> (top right) opens the guides; the clock beside it is <strong>History</strong>, everything the kit did.</li>
+<li>The bottom briefly shows what the kit just did, installs included (the Console clears when Unity recompiles).</li>
+<li>It floats: drag its tab beside the Inspector, or any window, to dock it. It reopens where you left it.</li>
+</ul>
+<h2 id="your-files-and-kit-updates">Your files and kit updates</h2>
+<p><strong>Change your copies, not the kit's files:</strong> the kit's folder is replaced on every update, and shared by everything that
+uses it. What the kit makes for your project goes into <code>Assets/My Drawing Kit</code>, which updates never touch (an older
+install's files move there once):</p>
+<table>
+<thead>
+<tr>
+<th>Folder in <code>Assets/My Drawing Kit</code></th>
+<th>What's in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Painted Objects</code></td>
+<td>Each painted object's files</td>
+</tr>
+<tr>
+<td><code>Copies</code></td>
+<td>Your copies</td>
+</tr>
+<tr>
+<td>My Brushes</td>
+<td>Your own brushes</td>
+</tr>
+<tr>
+<td><code>Resources</code></td>
+<td>The game's theme and the network settings</td>
+</tr>
+<tr>
+<td><code>Networking</code></td>
+<td>The network prefab Set Up Multiplayer makes</td>
+</tr>
+</tbody>
+</table>
+<p>Selecting one of the kit's files shows <strong>Make My Copy</strong>: it copies the file to <code>Copies</code> and switches your open scene to the
+copy.</p>
+<h2 id="what-the-menus-add">What the menus add</h2>
+<ul>
+<li><strong>Drawing Canvas (UI)</strong> (Hierarchy right-click → <strong>EZPZ Draw &amp; Paint Kit</strong>): a canvas with tools and a palette.
+  <strong>Drawing Board (World Space)</strong>: a whiteboard in a 3D scene.</li>
+<li><strong>Make Selected Object Paintable</strong>, on a 3D model or a UI panel under a Canvas (the panel frames a canvas inside it),
+  adds what the scene lacks:<ul>
+<li>the <strong>Painter</strong>: which button paints, where it aims, on or off, the brush, its brush cursor;</li>
+<li>a <strong>Drawing Toolbar</strong>: buttons, palette, pickers.</li>
+</ul>
+</li>
+<li>It adds no keys: <strong>Add Keyboard Shortcuts</strong> adds them as their own object, and logs which.</li>
+<li>The Painter, shortcuts, toolbars and Event System go in one top-level <strong>Drawing Kit</strong> object; your objects stay put.</li>
+<li>Input components (Input System or legacy Input Manager) follow <em>Project Settings → Player → Active Input Handling</em>.</li>
+<li>Defaults come from the kit's own <code>Settings/Canvas</code> and <code>Settings/Input</code> (a missing one is made again there). The network
+  settings are made in <code>Assets/My Drawing Kit/Resources</code> the first time.</li>
+</ul>
+<p><strong>Your own UI?</strong> Delete the Drawing Toolbar object: painting and the cursor keep working. <strong>Add Drawing Toolbar</strong> brings it
+back, full or <strong>Compact</strong> (a strip on a screen edge; <a href="ui.html"><code>UI.md</code></a>).</p>
+<h2 id="canvas-settings-and-paint-rules">Canvas settings and paint rules</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Canvas Settings</strong> asset</td>
+<td>Resolution, filter mode (Point for pixel art), background color/image, undo depth, max points per stroke, smoothness, fill tolerance.</td>
+</tr>
+<tr>
+<td><strong>Canvas Paint Rules</strong> asset</td>
+<td>A painted object's rules: its own colors (optional, can be locked), enabled tools, allowed brushes.</td>
+</tr>
+<tr>
+<td><strong>Painter</strong></td>
+<td>The player's starting brush, color and size. Brush sizes are the Painter's alone: centimeters in the world, pixels on flat canvases.</td>
+</tr>
+<tr>
+<td><strong>Brush Library</strong></td>
+<td>Each brush's edge (Hardness).</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Tick <em>Override Preset</em> on a <strong>Draw Canvas</strong> for values in one scene only.</li>
+<li>New presets: <strong>Create → EZPZ Draw &amp; Paint Kit</strong>.</li>
+<li>In Play mode, the Draw Canvas inspector shows a live preview, palette swatches and Undo/Redo/Clear/Save PNG buttons.</li>
+</ul>
+<h2 id="color-palettes">Color palettes</h2>
+<h3 id="getting-a-palette">Getting a palette</h3>
+<ul>
+<li><strong>A file:</strong> drop in a <code>.hex</code> (Lospec), <code>.gpl</code> (GIMP, Aseprite, Krita) or <code>.pal</code> (JASC) file: it becomes a
+  <strong>Color Palette</strong> asset that follows edits to the file.</li>
+<li><strong>An image:</strong> right-click a PNG → <strong>Create → EZPZ Draw &amp; Paint Kit → Palette From Texture</strong>. Each unique color
+  becomes an entry, left-to-right, top-to-bottom.</li>
+<li><strong>Starter palettes</strong> in <code>Palettes/</code>: Party (default), Retro 16, Grayscale, Pastel.</li>
+<li><strong>At runtime</strong>, players load their own: <a href="scripting.html"><code>Scripting.md</code></a>.</li>
+</ul>
+<p>A palette holds up to 256 colors, so a color goes over the network as one byte.</p>
+<h3 id="whose-colors">Whose colors</h3>
+<p>Players pick from the Painter's <strong>Palette</strong>. A painted object's Canvas Paint Rules can set <strong>Colors: Its Own</strong>, offering its
+own palette while it's painted, with a <strong>Color Mode</strong>:</p>
+<ul>
+<li><em>Free</em>: any color; the palette suggests.</li>
+<li><em>Locked to Palette</em>: every color snaps to the nearest of its colors (eyedropper included).</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> With locked palettes, give brushes Hardness 1 (in the Brush Library) so soft edges make no in-between colors.</p>
+</blockquote>
+<h2 id="your-own-input">Your own input</h2>
+<p>The Painter paints with the left mouse button, a finger or a pen. To drive it from your own input:</p>
+<ul>
+<li><strong>An Input Action:</strong> set the Painter's <strong>Paints With</strong> to <strong>Input Action</strong> and drag yours (an Attack, a trigger) into
+  <strong>Paint Action</strong>; the kit never turns your actions on or off. Without the Input System, <strong>Key</strong> takes a KeyCode.</li>
+<li><strong>Any event:</strong> call the Painter's <code>Press()</code> and <code>Release()</code> from a UnityEvent (Player Input's events, a UI button) or
+  code; <strong>Paints With: Code Only</strong> turns the mouse off.</li>
+<li><strong>Where:</strong> <strong>Paints At</strong>: the pointer, the screen's center (a crosshair), or along the front of the object in hand.</li>
+<li><strong>Your own cursor</strong> (a gamepad's): with the Input System, Unity's <strong>Virtual Mouse Input</strong> moves a virtual mouse the kit
+  follows; otherwise call <code>painter.PointAt(screenPosition)</code> each frame it moves.</li>
+<li><strong>Buttons and sliders</strong> for Undo, a tool, a brush, a color or the size, no code: <a href="ui.html"><code>UI.md</code></a>, "Your own buttons and
+  sliders".</li>
+<li><strong>Events out:</strong> <strong>Paint Events</strong> on a painted object has Inspector slots for a stroke started, finished, undone and the
+  painting cleared (a sound, a score). C# events: <a href="scripting.html"><code>Scripting.md</code></a>.</li>
+</ul>
+<p>Mouse, fingers and pens reach the Painter through two assets in <code>Settings/Input</code> (PointerPress, PointerPosition), set up by
+the menus: leave them alone.</p>
+<h2 id="default-shortcuts">Default shortcuts</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brush / Eraser / Fill / Eyedropper</td>
+<td>B / E / G / I</td>
+</tr>
+<tr>
+<td>Gradient / Swap the two colors</td>
+<td>J / X</td>
+</tr>
+<tr>
+<td>Clone: set where it copies from</td>
+<td>Alt+click</td>
+</tr>
+<tr>
+<td>Line / Rectangle / Ellipse</td>
+<td>L / R / O (hold Shift: straight 45°, square, circle)</td>
+</tr>
+<tr>
+<td>Next symmetry mode</td>
+<td>M</td>
+</tr>
+<tr>
+<td>Undo / Redo</td>
+<td>Ctrl+Z / Ctrl+Y (hold to keep going)</td>
+</tr>
+<tr>
+<td>Clear</td>
+<td>Ctrl+Delete</td>
+</tr>
+<tr>
+<td>Brush size</td>
+<td>[ and ]</td>
+</tr>
+<tr>
+<td>Palette colors 1–9</td>
+<td>1–9</td>
+</tr>
+<tr>
+<td>Zoom in / out / whole canvas</td>
+<td>= / - / 0, or the mouse wheel (toward the pointer), pinch on touch</td>
+</tr>
+<tr>
+<td>Pan (while zoomed)</td>
+<td>Middle-drag, or hold Space and drag; two fingers on touch</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Defaults</strong> are on the <strong>Canvas Shortcuts</strong> component (the pan key is <strong>Pan Key</strong>).</li>
+<li><strong>Players</strong> change their own keys in <strong>Settings → Controls</strong>, saved on the device.</li>
+<li><strong>Shortcuts pause</strong> while a text field has focus.</li>
+<li><strong>Holding Undo or Redo</strong> (key or button) repeats: one step, a short pause, then faster. <strong>Repeat Undo While Held</strong> under
+  the Painter's <strong>Advanced</strong> turns it off.</li>
+</ul>
+<h2 id="demos-and-example-games">Demos and example games</h2>
+<p><code>Examples/Demos</code> shows each way to use the kit in your own project, <code>Examples/Games</code> the example games. Deleting <code>Examples</code>
+leaves the kit working.</p>
+<p>Each demo is a folder in <code>Examples/Demos/</code>, its scene on top. It starts alone; Host / Join on the Connect Bar make it
+together, in the same scene. Its <strong>Music</strong> object plays one of the kit's CC0 tracks (<code>Examples/Music</code>): delete it for
+silence.</p>
+<ul>
+<li><strong>Draw2D:</strong> a flat canvas with the full toolbar; together, one drawing everyone draws on, like a whiteboard.</li>
+<li><strong>Paint3D:</strong> paint 3D models; its panel frames the next model and compares brushes (<a href="3dpainting.html"><code>3DPainting.md</code></a>).</li>
+<li><strong>PaintFirstPerson:</strong> a first-person game with a painter's tools, switched like weapons (Paint Tool): a spray can that
+  behaves like one (small and solid up close, a wide haze far away, a mist and a hiss), and a paintbrush, marker, chalk and
+  roller that paint within arm's reach, with the crosshair and the Compact Toolbar. It starts on Play Alone, Host and Join;
+  online, everyone paints the same alley, and the others show as the tool in their hand. Its range (a paintball gun, target
+  boards, balloons full of paint) paints where things hit (Hit Painter, Paint Burst).</li>
+</ul>
+<h3 id="the-example-games">The example games</h3>
+<p><strong>GuessTheDrawing</strong>, <strong>ObjectPaintContest</strong> and <strong>PictureStack</strong> (<code>Examples/Games/</code>) are full multiplayer games, each folder
+with its scene and settings, on the kit's game framework (<code>Runtime/Games</code>: lobby, turns, players, chat, results), which your
+game can use too. To start your own from one: <a href="gamemodes.html"><code>GameModes.md</code></a>, "Start your own game from one".</p>
+<h2 id="components">Components</h2>
+<p><strong>Painting</strong></p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Painter</td>
+<td>The player's hand: which button paints, where it aims, the brush; finds the painted object under the pointer and paints there. Ignores presses on UI above it. One per scene.</td>
+</tr>
+<tr>
+<td>Draw Canvas</td>
+<td>Texture, strokes, history, tool and color state. No input or networking.</td>
+</tr>
+<tr>
+<td>UI Canvas Surface</td>
+<td>Shows the canvas on a RawImage. Keeps an AspectRatioFitter in sync.</td>
+</tr>
+<tr>
+<td>Mesh Canvas Surface</td>
+<td>Shows and paints the canvas on any mesh with a MeshCollider. See <a href="3dpainting.html"><code>3DPainting.md</code></a>.</td>
+</tr>
+<tr>
+<td>Player Canvas Pool</td>
+<td>One private canvas per player, revealed when your game says so. See <a href="gamemodes.html"><code>GameModes.md</code></a>.</td>
+</tr>
+<tr>
+<td>Canvas Orbit Camera</td>
+<td>Orbits and zooms the camera around a painted 3D object.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Input</strong></p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input Action Event Bridge</td>
+<td>Input System actions → event channels.</td>
+</tr>
+<tr>
+<td>Legacy Input Bridge</td>
+<td>Input Manager mouse/keys/touch → event channels.</td>
+</tr>
+<tr>
+<td>Canvas Shortcuts / Legacy Canvas Shortcuts</td>
+<td>Rebindable keyboard shortcuts.</td>
+</tr>
+<tr>
+<td>Click / Point Event Listener</td>
+<td>Channel → UnityEvents, for no-code hookups.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Multiplayer</strong></p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Networked Canvas</td>
+<td>Makes a canvas multiplayer (netcode-agnostic). Holds its id and Permissions.</td>
+</tr>
+<tr>
+<td>Network Bootstrap</td>
+<td>Spawns the project's network prefab in a scene.</td>
+</tr>
+<tr>
+<td>Mirror Canvas Hub</td>
+<td>Lives in the Mirror Network prefab; carries all canvas traffic over Mirror.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>UI kit</strong></p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drawing Kit UI</td>
+<td>Root of a UI kit layout: takes the game's theme (or one of its own) and holds the sounds.</td>
+</tr>
+<tr>
+<td>Show When</td>
+<td>Shows a UI object only while its conditions match (can draw, plus Show When In Game's joined, lobby/game, phase, host).</td>
+</tr>
+<tr>
+<td>Toolbar / Palette / Player List / Chat / Timer / Word Display</td>
+<td>UI kit widgets.</td>
+</tr>
+<tr>
+<td>Prompt Popup / Toast / Room Settings / State Text / Game Action Button</td>
+<td>More UI kit widgets.</td>
+</tr>
+<tr>
+<td>Themed Image / Text / Icon / Selectable</td>
+<td>Take colors, fonts, shapes, icons and button tints from the UI Theme.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="removing-the-kit">Removing the kit</h2>
+<ol>
+<li>In each scene that uses it: <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>, My Scenes, select every painted object, press
+   <strong>Remove Painting</strong>. It takes off what the kit added, through Undo; the scene's Drawing Kit group goes with the last
+   painted object (if it stays, delete it).</li>
+<li>Delete <code>Assets/EZPZ Games/DrawingKit</code>. Your project compiles without it, with no settings or defines left behind.</li>
+<li>Delete <code>Assets/My Drawing Kit</code> too if you don't need your copies and settings.</li>
+</ol>
+<p>TextMesh Pro's resources and the Input System package stay: they're Unity's, and your game may use them.</p>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

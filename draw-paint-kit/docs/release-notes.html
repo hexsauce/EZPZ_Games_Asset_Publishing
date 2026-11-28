@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release notes - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="The first release.">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html" aria-current="page">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Help</p>
+<article>
+<h1 id="release-notes">Release Notes</h1>
+<h2 id="100">1.0.0</h2>
+<p>The first release.</p>
+<h3 id="whats-in-it">What's in it</h3>
+<ul>
+<li><strong>Painting for your own game:</strong> a drawing canvas in your UI, a board in the world, any 3D model (animated characters
+  included, painted where they stand in their pose), 2D sprites, and paint where things hit. One menu makes an object
+  paintable; Check My Model says what to fix before you paint.</li>
+<li><strong>Tools:</strong> 37 brushes in groups, fill, shapes, symmetry, 496 stickers, selection, layers, pixel art, an eyedropper,
+  palettes you paste, import or load from a file, and keyboard shortcuts you can change. Six paint tools to hold in a
+  first-person game.</li>
+<li><strong>Multiplayer</strong> on Mirror, Netcode for GameObjects or Fish-Net, beside your own NetworkManager or the kit's:<ul>
+<li>every stroke as it's drawn, late joiners, each player's own undo;</li>
+<li>permissions per object, and objects your netcode spawns;</li>
+<li>room codes on Unity Relay or Steam;</li>
+<li>browsers on desktops and phones join from a web build.</li>
+</ul>
+</li>
+<li><strong>Saving</strong> with each painting's whole history: replays in real time or quick, pictures, Auto Save, and a whole place
+  played back as a time-lapse.</li>
+<li><strong>A ready-made UI:</strong> a full toolbar or a compact strip, nine themes, portrait and landscape layouts, every text in one
+  place.</li>
+<li><strong>Games:</strong> a game framework (lobby, turns, scores, chat) and three games on it: Guess the Drawing, Object Paint Contest
+  and Picture Stack.</li>
+<li><strong>Demos:</strong> Draw 2D, Paint 3D and Paint First Person.</li>
+<li><strong>The Manager</strong> (Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager): adding painting to your project in three steps, the project's
+  setup, every painted object in your scenes, and the project's settings.</li>
+</ul>
+<h3 id="works-with">Works with</h3>
+<ul>
+<li>Unity 6.0 LTS (6000.0) or newer; checked on 6000.0, 6000.3 and 6000.6 in new projects.</li>
+<li>Built-in, URP and HDRP.</li>
+<li>The Input System or the legacy Input Manager.</li>
+<li>Tested with Netcode for GameObjects 2.13.3, Fish-Net 4.7.4, Mirror from the Asset Store, Unity Relay (Multiplayer
+  Services) and Steamworks.NET 2025.164.1.</li>
+</ul>
+<h3 id="not-in-this-version-yet">Not in this version yet</h3>
+<ul>
+<li>The drawing toolbars don't keep clear of a phone's notch by themselves (Mobile.md says how to place them).</li>
+<li>A player's own saved painting brought into a shared game (Networking.md).</li>
+<li>Patterns that follow a 3D model's surface (Brushes.md).</li>
+<li>Cursors on world-space boards (UI.md).</li>
+<li>Palettes from image files and a file picker (UI.md).</li>
+<li>Color-blind palettes of the kit's own and a text size setting (UI.md).</li>
+</ul>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

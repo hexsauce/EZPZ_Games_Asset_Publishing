@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selection - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="The Select tool marks an area of a drawing to change it: move it, copy it, resize it, turn it, flip it or delete it.">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html" aria-current="page">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Painting</p>
+<article>
+<h1 id="selection">Selection</h1><nav class="on-page"><h2>On this page</h2><ul><li><a href="#using-it">Using it</a></li><li><a href="#turning-it-on-and-off">Turning it on and off</a></li><li><a href="#from-code">From code</a></li></ul></nav>
+<p>The <strong>Select</strong> tool marks an area of a drawing to change it: move it, copy it, resize it, turn it, flip it or delete it.</p>
+<p>While a player adjusts a selection, only they see it. When they finish, it becomes one step for everyone, like Clear: other
+players, late joiners, replays and saves all get it, and the player's Undo takes it back.</p>
+<blockquote>
+<p><strong>Note:</strong> Selection is for <strong>drawings made with Unity UI only</strong> (a Drawing Canvas (UI), on the screen or on a world-space
+canvas): the selection's box and handles are drawn in that UI. Objects in the world (models, floors, the Drawing Board,
+sprites) take no Select. The toolbar hides it when nothing in the scene takes it, and dims it while the brush is on an
+object that doesn't.</p>
+</blockquote>
+<h2 id="using-it">Using it</h2>
+<h3 id="making-a-selection">Making a selection</h3>
+<ul>
+<li><strong>Select</strong> in the toolbar's menus row: <strong>Box</strong> (drag corner to corner) or <strong>Free Shape</strong> (draw round the area). Off goes
+  back to the brush.</li>
+<li>The <strong>S</strong> key takes the Select tool with the shape last used.</li>
+<li>The cursor tells you what a drag will do: a crosshair to select, move arrows over the selection (and while it's dragged).</li>
+</ul>
+<h3 id="changing-it">Changing it</h3>
+<ul>
+<li><strong>Drag inside</strong> the selection to move it.</li>
+<li><strong>Corner handles</strong> resize it (Shift keeps its proportions).</li>
+<li>The <strong>handle above</strong> it, with the turn icon, turns it (Shift snaps to 15 degree steps).</li>
+<li>A handle grows and lights up while the pointer is over it or dragging it.</li>
+<li>The <strong>bar under it</strong>:<ul>
+<li><strong>Flip left to right</strong> and <strong>Flip upside down</strong>.</li>
+<li><strong>Duplicate</strong>: the area stays; a copy floats on top to move.</li>
+<li><strong>Delete</strong>: clears the area to the paper.</li>
+<li><strong>Done</strong>.</li>
+<li><strong>Let Go</strong>: changes nothing.</li>
+</ul>
+</li>
+<li>On a <strong>pixel-art</strong> drawing, a selection moves whole pixels and keeps hard ones.</li>
+</ul>
+<h3 id="keys">Keys</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enter</td>
+<td>Finishes</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Lets go</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>Deletes</td>
+</tr>
+<tr>
+<td>Ctrl+D</td>
+<td>Duplicates</td>
+</tr>
+<tr>
+<td>Ctrl+C</td>
+<td>Copies the area</td>
+</tr>
+<tr>
+<td>Ctrl+V</td>
+<td>Pastes it as a new selection to move into place (the paste copies the drawing there as it is when it's finished)</td>
+</tr>
+</tbody>
+</table>
+<p>Players can change the keys in Settings &gt; Controls.</p>
+<h3 id="finishing">Finishing</h3>
+<p>A press outside the selection finishes it and starts a new one. Picking another tool, or painting another object, finishes
+it too.</p>
+<h3 id="undo-and-redo">Undo and Redo</h3>
+<ul>
+<li><strong>While a selection is held</strong>, Undo and Redo step through its own changes first: each drag, each handle drag (one step
+  however far it goes), each flip and duplicate.</li>
+<li><strong>Past its first step</strong>, Undo lets go of it (Redo brings it back, with the steps after it); then Undo works on the
+  painting as usual.</li>
+<li><strong>Once finished</strong>, the whole selection is one step: one Undo takes it back, one Redo puts it back.</li>
+</ul>
+<p>The Undo and Redo buttons stay on for a selection's steps, online too (they're only yours).</p>
+<h2 id="turning-it-on-and-off">Turning it on and off</h2>
+<ul>
+<li><strong>Canvas Paint Rules &gt; Enable Selection</strong>, on each painted object (on by default). Off, the Select menu hides and the host
+  refuses selections.</li>
+<li>Online, the Networked Canvas's <strong>Selection Permission</strong> says who may (Host Only by default; the same choices as Clear
+  Permission), since a selection moves other players' paint too. The host checks every finished selection.<ul>
+<li>Guess the Drawing uses <strong>Anyone Who Can Draw</strong>, so it follows the drawer each turn.</li>
+</ul>
+</li>
+</ul>
+<h2 id="from-code">From code</h2>
+<h3 id="on-the-painter">On the Painter</h3>
+<ul>
+<li><code>painter.SetSelectionShape(SelectionShape.Box)</code> takes the tool.</li>
+<li><code>painter.FinishSelection()</code>, <code>CancelSelection()</code>, <code>DeleteSelection()</code>, <code>DuplicateSelection()</code>,
+  <code>FlipSelection(leftToRight)</code>, <code>CopySelection()</code>, <code>PasteSelection()</code>.</li>
+</ul>
+<h3 id="on-a-painted-object">On a painted object</h3>
+<p>Its selection is <code>canvas.Selection</code> (a <code>SelectionKeeper</code>):</p>
+<ul>
+<li><code>IsHeld</code>, <code>Current</code> (a <code>SelectionMove</code>: its area, offset, scale, turn and action).</li>
+<li><code>MoveBy(delta)</code>, <code>SetShape(scale, turn)</code>, <code>Flip(leftToRight)</code>, <code>Finish()</code>, <code>Cancel()</code>, <code>Delete()</code>, <code>Duplicate()</code>,
+  <code>Copy()</code>, <code>Paste()</code>.</li>
+<li><code>OnChanged</code>, and <code>IsAllowed</code> (whether this player may select).</li>
+<li><code>canvas.Selection.BeginChange()</code> / <code>EndChange()</code> make many changes one undo step (the handles use them).</li>
+<li><code>HasUndo</code> and <code>HasRedo</code> say whether Undo and Redo act on the selection.</li>
+</ul>
+<h3 id="selections-as-strokes">Selections as strokes</h3>
+<p>A finished selection is a <code>Stroke</code> with <code>Tool = DrawTool.MoveSelection</code>. <code>SelectionMove.From(stroke)</code> reads it and
+<code>WriteTo(stroke)</code> writes one, so your code can place selections like any stroke.</p>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stickers - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="A sticker is a picture placed on a painting in one go: a star, a cat, a pizza. Players tap to place one, or press where its middle goes and drag its...">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html" aria-current="page">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Painting</p>
+<article>
+<h1 id="stickers">Stickers</h1><nav class="on-page"><h2>On this page</h2><ul><li><a href="#the-kits-stickers">The kit's stickers</a></li><li><a href="#placing-stickers">Placing stickers</a></li><li><a href="#turning-stickers-on-and-off">Turning stickers on and off</a></li><li><a href="#your-own-stickers">Your own stickers</a></li><li><a href="#from-code">From code</a></li></ul></nav>
+<p>A <strong>sticker</strong> is a picture placed on a painting in one go: a star, a cat, a pizza. Players tap to place one, or press where
+its middle goes and drag its corner to size and turn it. Stickers work on flat drawings and on painted 3D objects.</p>
+<p>Once placed, a sticker is part of the painting like any stroke: undo takes it back, other players see it, late joiners get
+it, replays show it and saves keep it.</p>
+<h2 id="the-kits-stickers">The kit's stickers</h2>
+<p>The kit comes with <strong>496 stickers in 15 sets</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Colors</th>
+<th>Sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Their own colors</td>
+<td><strong>Emotes</strong> (pixel-art speech balloons, sharp at any size), <strong>Animal Faces</strong>, <strong>Face Parts</strong> (eyes, brows, mouths, whole faces), <strong>Characters</strong> (hands and bodies to build them)</td>
+</tr>
+<tr>
+<td>The player's color</td>
+<td><strong>Faces</strong>, <strong>Animals</strong>, <strong>Food</strong>, <strong>Nature</strong>, <strong>Party</strong>, <strong>Travel</strong>, <strong>Games</strong>, <strong>Board Games</strong>, <strong>Signs</strong> (arrows, ticks, crosses, marks), <strong>Shapes</strong>, <strong>Sparkles</strong> (glows, stars and flames that keep their soft edges)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="placing-stickers">Placing stickers</h2>
+<ol>
+<li>Press the toolbar's <strong>Stickers</strong> button (in the row with Brush, Shapes, Symmetry and Adjust). The sticker menu opens: a
+   tab per set, and that set's stickers.</li>
+<li>Pick one. That takes the <strong>Sticker tool</strong>, and the Stickers button stays highlighted while it's in use.</li>
+<li>Place it on the painting:<ul>
+<li><strong>Tap</strong>: the sticker lands upright, at the default size (below).</li>
+<li><strong>Press and drag</strong>: the press is the sticker's middle and the pointer is its bottom-right corner, so the drag sizes and
+  turns it at once. Hold <strong>Shift</strong> (the shapes key) to snap the turn to 15 degree steps.</li>
+</ul>
+</li>
+<li>Pick the brush or any other tool to stop placing stickers.</li>
+</ol>
+<p>A tapped sticker's size is on the Painter:</p>
+<ul>
+<li><strong>Sticker Size In World</strong>, on an object in the world: 20 cm by default, the same on every object.</li>
+<li><strong>Sticker Size On Screen</strong>, on a flat canvas on the screen: a share of the canvas's height, 0.2 by default.</li>
+</ul>
+<h3 id="on-a-3d-object">On a 3D object</h3>
+<ul>
+<li>The drag is measured on the model where you pressed, as if on a sheet laid there. So the sticker grows smoothly even when
+  the pointer crosses the model's seams or leaves its edge.</li>
+<li>It sits on the side it's placed on, like a decal. Grown big, it covers that side and stops where the model turns about 70
+  degrees away.</li>
+</ul>
+<h3 id="with-other-tools-and-canvases">With other tools and canvases</h3>
+<ul>
+<li><strong>Symmetry</strong> works: mirror copies are mirror images of the sticker, radial copies are turned.</li>
+<li>On a <strong>pixel-art</strong> canvas a sticker is cut to whole pixels like everything else.</li>
+</ul>
+<h2 id="turning-stickers-on-and-off">Turning stickers on and off</h2>
+<p>Each painted object decides: <strong>Canvas Paint Rules &gt; Enable Stickers</strong> (on by default). Where it's off, the Stickers button
+hides and the host refuses sticker strokes. Online, the host's setting reaches every player.</p>
+<p>The kit's example games (Guess the Drawing, Object Paint Contest, Picture Stack) turn it off: drawing is the point there.</p>
+<h2 id="your-own-stickers">Your own stickers</h2>
+<p>Stickers live in <strong>Sticker Sets</strong>. The <strong>Sticker Library</strong> (<code>Stickers/Sticker Library.asset</code>) lists the sets players can
+pick from, one tab per set, in its order.</p>
+<p>Each <strong>Canvas Paint Rules</strong> with Enable Stickers on points at a library (its <strong>Sticker Library</strong> field, filled with the kit's
+when you turn stickers on). A painted object using those rules makes it the game's library. Use the same library everywhere
+in a game.</p>
+<h3 id="make-a-set">Make a set</h3>
+<ol>
+<li><strong>Create &gt; EZPZ Draw &amp; Paint Kit &gt; Sticker Set</strong>.</li>
+<li>Give it a <strong>Set Name</strong> (its tab).</li>
+<li>Add stickers, each with:<ul>
+<li>a <strong>Name</strong>;</li>
+<li>a <strong>Picture</strong>: a PNG with see-through parts; any shape, it keeps its proportions;</li>
+<li><strong>Colors</strong>: <strong>Own Colors</strong> or <strong>Player's Color</strong> (below).</li>
+</ul>
+</li>
+<li>Add the set to the library's list.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Colors</th>
+<th>What it shows</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Own Colors</strong></td>
+<td>The picture as it is.</td>
+<td>A colorful emote, a fruit</td>
+</tr>
+<tr>
+<td><strong>Player's Color</strong></td>
+<td>Its shape in the color the player picked. Edges stay crisp at any size, unless <strong>Soft Edges</strong> is on.</td>
+<td>One-color icons; with Soft Edges, glows, smoke and sparkles keep their softness</td>
+</tr>
+</tbody>
+</table>
+<p>A pixel-art picture stays sharp when you set its texture's <strong>Filter Mode</strong> to Point (the kit's Emotes do).</p>
+<h3 id="leave-sets-out">Leave sets out</h3>
+<p>Remove them from the library's list. Only listed sets go into a build.</p>
+<h3 id="what-goes-into-a-build">What goes into a build</h3>
+<p>A build carries the sticker pictures only when some painted object in it takes stickers. A game with stickers off
+everywhere (like the kit's example games) carries none of them.</p>
+<h3 id="picture-size">Picture size</h3>
+<p>128 to 256 pixels is plenty. Every listed sticker is loaded with the library, so keep pictures small: the kit's 496 take
+about 11 MB of graphics memory. On phones and the web, list only the sets your game needs.</p>
+<h3 id="every-player-needs-the-same-sets">Every player needs the same sets</h3>
+<p>A placed sticker travels as its place in the library, so all players must run the same build (they always do).</p>
+<p>Saved paintings name each sticker by set and name ("Food/Pizza"), so they still find their stickers after you add, remove or
+reorder sets. A sticker the project no longer has draws nothing (the Console says so once).</p>
+<h2 id="from-code">From code</h2>
+<ul>
+<li><code>painter.SetSticker("Food/Pizza")</code> or <code>painter.SetSticker(index)</code>: picks a sticker and the Sticker tool.</li>
+<li><code>painter.CurrentSticker</code>, <code>painter.StickerSize</code>, <code>painter.OnStickerChanged</code>.</li>
+<li><code>StickerLibrary.Active</code> (sets, stickers, <code>IndexOf("Set/Sticker")</code>), <code>StickerLibrary.SetActive(library)</code> for a library
+  built in code.</li>
+<li><code>canvas.Takes(DrawTool.Sticker)</code>, <code>rules.EnableStickers</code>.</li>
+</ul>
+<h3 id="sticker-strokes">Sticker strokes</h3>
+<p>A sticker stroke is a <code>Stroke</code> with <code>Tool = DrawTool.Sticker</code> and <code>Sticker</code> set:</p>
+<ul>
+<li>its middle is its first point;</li>
+<li>its turn is its second point (a direction);</li>
+<li>its side is in <code>Size</code>.</li>
+</ul>
+<p><code>StickerShape.Write(stroke, middle, sidePixels, turn, canvasHeight)</code> and <code>StickerShape.Read</code> write and read one.
+<code>canvas.Shapes.SizeSticker(side, turn)</code> sizes the one being placed (a surface measuring the drag itself does).</p>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

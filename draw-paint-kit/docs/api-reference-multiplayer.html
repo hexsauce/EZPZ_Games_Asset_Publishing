@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplayer - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="The scripting API&#x27;s EZPZ.DrawingKit.Multiplayer namespace: 90 types, from the code&#x27;s own comments.">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html" aria-current="page">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API</p>
+<article>
+<h1 id="multiplayer">Multiplayer</h1>
+<p>The scripting API's <code>EZPZ.DrawingKit.Multiplayer</code> namespace: 90 types, from the code's own comments.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="api-canvasclient.html">CanvasClient</a></td>
+<td>Client side of a networked canvas.</td>
+</tr>
+<tr>
+<td><a href="api-canvaslink.html">CanvasLink</a></td>
+<td>One canvas's connection to the network: turns its calls into tagged bytes.</td>
+</tr>
+<tr>
+<td><a href="api-canvasnetsettings.html">CanvasNetSettings</a></td>
+<td>The host's canvas and brush rules, sent to clients so everyone draws under the same rules.</td>
+</tr>
+<tr>
+<td><a href="api-canvasnetworkhub.html">CanvasNetworkHub</a></td>
+<td>The one object per netcode that carries all Drawing Kit traffic (MirrorCanvasHub for Mirror).</td>
+</tr>
+<tr>
+<td><a href="api-canvaspermissionpolicy.html">CanvasPermissionPolicy</a></td>
+<td>Inspector-friendly base for custom rules.</td>
+</tr>
+<tr>
+<td><a href="api-multiplayer-canvaspermissions.html">CanvasPermissions</a></td>
+<td>Who may do what on one networked canvas (its Networked Canvas's): paint, clear, adjust, select, change layers, undo, redo, and who sees the strokes.</td>
+</tr>
+<tr>
+<td><a href="api-canvasserver.html">CanvasServer</a></td>
+<td>Server side of a networked canvas.</td>
+</tr>
+<tr>
+<td><a href="api-canvaswire.html">CanvasWire</a></td>
+<td>The kit's network messages as bytes, so each netcode only has to carry bytes.</td>
+</tr>
+<tr>
+<td><a href="api-clearpermission.html">ClearPermission</a></td>
+<td>Who may clear a networked canvas.</td>
+</tr>
+<tr>
+<td><a href="api-connectiontexts.html">ConnectionTexts</a></td>
+<td>What players are told when their connection ends for a reason they should know: removed by the host, the host left, or a game already running turned them away; connecting and hosting messages; online rooms; the Host / Join bar.</td>
+</tr>
+<tr>
+<td><a href="api-cursorstate.html">CursorState</a></td>
+<td>Where a player is pointing on a canvas.</td>
+</tr>
+<tr>
+<td><a href="api-disconnectedstrokehandling.html">DisconnectedStrokeHandling</a></td>
+<td>What happens to a stroke a player was drawing when they disconnect.</td>
+</tr>
+<tr>
+<td><a href="api-disconnectreason.html">DisconnectReason</a></td>
+<td>Why this machine went offline.</td>
+</tr>
+<tr>
+<td><a href="api-drawingkitnetworksettings.html">DrawingKitNetworkSettings</a></td>
+<td>The project's multiplayer settings: which netcode (the network prefab), online rooms, and how every networked canvas syncs (<code>SyncSettings</code>).</td>
+</tr>
+<tr>
+<td><a href="api-drawpermission.html">DrawPermission</a></td>
+<td>Who may draw on a networked canvas.</td>
+</tr>
+<tr>
+<td><a href="api-fishnetcanvashub.html">FishNetCanvasHub</a></td>
+<td>Carries all Drawing Kit traffic over Fish-Net with broadcasts, so it needs no NetworkObject and no spawning.</td>
+</tr>
+<tr>
+<td><a href="api-fishnetkittransport.html">FishNetKitTransport</a></td>
+<td>The kit's Fish-Net transports' common part: the five notices Fish-Net listens to, raised by the Handle methods Fish-Net requires.</td>
+</tr>
+<tr>
+<td><a href="api-fishnetrelayrooms.html">FishNetRelayRooms</a></td>
+<td>Online rooms for Fish-Net, on Fish-Net Relay Transport.</td>
+</tr>
+<tr>
+<td><a href="api-fishnetrelaytransport.html">FishNetRelayTransport</a></td>
+<td>A Fish-Net transport over Unity Relay, for rooms with codes and no port forwarding.</td>
+</tr>
+<tr>
+<td><a href="api-fishnetroomswitch.html">FishNetRoomSwitch</a></td>
+<td>The network prefab's transport: passes everything to the normal transport, or to a room's.</td>
+</tr>
+<tr>
+<td><a href="api-fishnetroomtransport.html">FishNetRoomTransport</a></td>
+<td>A Fish-Net transport over a room's connections, for any room service.</td>
+</tr>
+<tr>
+<td><a href="api-fishnetsteamrooms.html">FishNetSteamRooms</a></td>
+<td>Steam rooms for Fish-Net.</td>
+</tr>
+<tr>
+<td><a href="api-icanvasclienttransport.html">ICanvasClientTransport</a></td>
+<td>How <code>CanvasClient</code> reaches the server.</td>
+</tr>
+<tr>
+<td><a href="api-icanvaspermissionpolicy.html">ICanvasPermissionPolicy</a></td>
+<td>Custom multiplayer rules for a canvas, checked on the server.</td>
+</tr>
+<tr>
+<td><a href="api-icanvasservertransport.html">ICanvasServerTransport</a></td>
+<td>How <code>CanvasServer</code> reaches clients.</td>
+</tr>
+<tr>
+<td><a href="api-ifishnetroomservice.html">IFishNetRoomService</a></td>
+<td>An online room service that runs on a Fish-Net transport.</td>
+</tr>
+<tr>
+<td><a href="api-ilocaltimesource.html">ILocalTimeSource</a></td>
+<td>Where a <code>SharedClockChannel</code> reads this machine's own time: seconds, always going up.</td>
+</tr>
+<tr>
+<td><a href="api-imirrorroomservice.html">IMirrorRoomService</a></td>
+<td>An online room service that runs on a Mirror transport.</td>
+</tr>
+<tr>
+<td><a href="api-inetworkchannel.html">INetworkChannel</a></td>
+<td>Something besides canvases that talks over the kit's network, on whichever netcode is running: a game session, or a system of your own.</td>
+</tr>
+<tr>
+<td><a href="api-inetworkchannelsender.html">INetworkChannelSender</a></td>
+<td>How a channel sends its messages.</td>
+</tr>
+<tr>
+<td><a href="api-inetworkpipe.html">INetworkPipe</a></td>
+<td>All a netcode has to do for the kit: carry bytes between the server and players.</td>
+</tr>
+<tr>
+<td><a href="api-ingoroomservice.html">INgoRoomService</a></td>
+<td>A room service that runs on its own NGO transport, not Unity Transport.</td>
+</tr>
+<tr>
+<td><a href="api-ionlineroomservice.html">IOnlineRoomService</a></td>
+<td>Online rooms with codes, through a service such as Unity Relay.</td>
+</tr>
+<tr>
+<td><a href="api-iroomengine.html">IRoomEngine</a></td>
+<td>A room's connections, whatever carries them: Unity Relay or Steam.</td>
+</tr>
+<tr>
+<td><a href="api-iroominvites.html">IRoomInvites</a></td>
+<td>A room service that can offer inviting friends through its own overlay.</td>
+</tr>
+<tr>
+<td><a href="api-iwiresender.html">IWireSender</a></td>
+<td>How <code>CanvasLink</code> sends its bytes.</td>
+</tr>
+<tr>
+<td><a href="api-kitfishnetmessage.html">KitFishNetMessage</a></td>
+<td>The only message the kit sends through Fish-Net: bytes from the kit's own format (see <code>CanvasWire</code>).</td>
+</tr>
+<tr>
+<td><a href="api-kitmessage.html">KitMessage</a></td>
+<td>The only message the kit sends through Mirror: bytes from the kit's own format (see <code>CanvasWire</code>).</td>
+</tr>
+<tr>
+<td><a href="api-mirrorcanvashub.html">MirrorCanvasHub</a></td>
+<td>Carries all Drawing Kit traffic over Mirror, every networked canvas and the game session: put it on your NetworkManager's object.</td>
+</tr>
+<tr>
+<td><a href="api-mirrorroomtransport.html">MirrorRoomTransport</a></td>
+<td>A Mirror transport over a room's connections, for any room service.</td>
+</tr>
+<tr>
+<td><a href="api-mirrorsteamrooms.html">MirrorSteamRooms</a></td>
+<td>Steam rooms for Mirror.</td>
+</tr>
+<tr>
+<td><a href="api-netcodehub.html">NetcodeHub</a></td>
+<td>The shared part of every netcode's hub: hosting, joining, leaving, online rooms, and telling the player what happened.</td>
+</tr>
+<tr>
+<td><a href="api-netcodemanagers.html">NetcodeManagers</a></td>
+<td>Lets the kit use a game's own netcode: its NetworkManager instead of spawning one, and its network objects, whose id and owner a Networked Canvas on one takes.</td>
+</tr>
+<tr>
+<td><a href="api-networkbootstrap.html">NetworkBootstrap</a></td>
+<td>Put one in each multiplayer scene.</td>
+</tr>
+<tr>
+<td><a href="api-networkchannels.html">NetworkChannels</a></td>
+<td>Every registered network channel.</td>
+</tr>
+<tr>
+<td><a href="api-networkconnectionstate.html">NetworkConnectionState</a></td>
+<td>Where this machine is in the connection lifecycle.</td>
+</tr>
+<tr>
+<td><a href="api-networkedcanvas.html">NetworkedCanvas</a></td>
+<td>Marks a <code>DrawCanvas</code> as multiplayer.</td>
+</tr>
+<tr>
+<td><a href="api-networkedcanvas-idsource.html">NetworkedCanvas.IdSource</a></td>
+<td>Where a Networked Canvas's id comes from.</td>
+</tr>
+<tr>
+<td><a href="api-networkedcanvasregistry.html">NetworkedCanvasRegistry</a></td>
+<td>Every active <code>NetworkedCanvas</code>, looked up by network id.</td>
+</tr>
+<tr>
+<td><a href="api-networkobjectreader.html">NetworkObjectReader</a></td>
+<td>Reads one netcode's network objects (Mirror's NetworkIdentity, the NetworkObject of Netcode for GameObjects or Fish-Net), so a Networked Canvas on an object the game spawns goes online under that object's network id, owned by its owner, and a Hit Painter paints its hits on the owner's machine, with no code.</td>
+</tr>
+<tr>
+<td><a href="api-networkrouter.html">NetworkRouter</a></td>
+<td>Routes the kit's messages between the network and its canvases and channels (<code>NetworkChannels</code>), whatever the netcode.</td>
+</tr>
+<tr>
+<td><a href="api-ngobrowserdriver.html">NgoBrowserDriver</a></td>
+<td>NGO's usual driver, but with packets small enough for apps in a browser's room.</td>
+</tr>
+<tr>
+<td><a href="api-ngocanvashub.html">NgoCanvasHub</a></td>
+<td>Carries all Drawing Kit traffic over Netcode for GameObjects (NGO) with named messages, so it needs no NetworkObject and no spawning.</td>
+</tr>
+<tr>
+<td><a href="api-ngorelayrooms.html">NgoRelayRooms</a></td>
+<td>Online rooms for Netcode for GameObjects, on its Unity Transport.</td>
+</tr>
+<tr>
+<td><a href="api-ngoroomtransport.html">NgoRoomTransport</a></td>
+<td>An NGO transport over a room's connections, for services other than Unity Relay, which Unity Transport carries itself.</td>
+</tr>
+<tr>
+<td><a href="api-ngosteamrooms.html">NgoSteamRooms</a></td>
+<td>Steam rooms for Netcode for GameObjects.</td>
+</tr>
+<tr>
+<td><a href="api-onlineroomsservice.html">OnlineRoomsService</a></td>
+<td>What Host Online and room codes run on.</td>
+</tr>
+<tr>
+<td><a href="api-painttoolchannel.html">PaintToolChannel</a></td>
+<td>The network side of players' paint tools (<code>PaintToolSharer</code> drives it): this player's tool goes to the server, the server passes each player's on to everyone else, and every machine keeps the latest it heard of the others'.</td>
+</tr>
+<tr>
+<td><a href="api-painttoolsharer.html">PaintToolSharer</a></td>
+<td>Shares this player's paint tool with the other players while it's out, on whichever netcode runs the kit's network: the tool the Painter holds (a Paint Tool that's out), which tool it is, where paint leaves it, which way it points and how it's turned, and, from its Paint Effect, what it sprays; or a tool in hand that paints its own way (a paintball gun), which your code shows with <code>ShowToolInHand</code>.</td>
+</tr>
+<tr>
+<td><a href="api-painttoolstate.html">PaintToolState</a></td>
+<td>One player's paint tool as the others see it: whether it's out, which tool it is, where paint leaves it, which way it points and what it sprays.</td>
+</tr>
+<tr>
+<td><a href="api-placereplaychannel.html">PlaceReplayChannel</a></td>
+<td>The network side of a <code>PlaceReplaySharer</code>: one Place Replay for everyone.</td>
+</tr>
+<tr>
+<td><a href="api-placereplayrequest.html">PlaceReplayRequest</a></td>
+<td>What a player asks a shared Place Replay to do.</td>
+</tr>
+<tr>
+<td><a href="api-placereplaysharer.html">PlaceReplaySharer</a></td>
+<td>Plays a <code>PlaceReplay</code> for everyone at once, on whichever netcode runs the kit's network: call its Play, Pause, Seek To, Set Speed and Back To Now instead of the replay's own.</td>
+</tr>
+<tr>
+<td><a href="api-placereplaystate.html">PlaceReplayState</a></td>
+<td>A shared Place Replay as the host keeps it: whether it plays, where it was at a moment of the shared time, how fast, and who controls it.</td>
+</tr>
+<tr>
+<td><a href="api-playernames.html">PlayerNames</a></td>
+<td>Who each player is, by player id, for anything that shows other players (their cursors on a canvas).</td>
+</tr>
+<tr>
+<td><a href="api-privatecanvasgroup.html">PrivateCanvasGroup</a></td>
+<td>One private canvas per player, server side: each player paints their own and nobody else can see it until it's revealed.</td>
+</tr>
+<tr>
+<td><a href="api-relayengine.html">RelayEngine</a></td>
+<td>The part of a room connection that's the same for every netcode without Relay support of its own: the Unity Transport driver, its players, queues and connection events.</td>
+</tr>
+<tr>
+<td><a href="api-relayroomsbase.html">RelayRoomsBase</a></td>
+<td>Online rooms with codes through Unity Relay, signing players in anonymously, for any netcode.</td>
+</tr>
+<tr>
+<td><a href="api-remotecursor.html">RemoteCursor</a></td>
+<td>Another player's cursor as this client last heard it.</td>
+</tr>
+<tr>
+<td><a href="api-roomcodes.html">RoomCodes</a></td>
+<td>Tells a room code from an address, so one Join field can take either.</td>
+</tr>
+<tr>
+<td><a href="api-roomengineswitcher.html">RoomEngineSwitcher</a></td>
+<td>Connects a netcode's room transport to the room engine carrying its traffic, and switches it to another: the old engine stops reaching the transport first, so switching room services never handles a message twice.</td>
+</tr>
+<tr>
+<td><a href="api-roomlimits.html">RoomLimits</a></td>
+<td>What one message in a room may be, on any service.</td>
+</tr>
+<tr>
+<td><a href="api-roomrules.html">RoomRules</a></td>
+<td>When a host closes its room by itself, after a minute's warning to everyone: nobody has drawn or moved a pointer for a while, or the room has been open its longest.</td>
+</tr>
+<tr>
+<td><a href="api-roomruleschannel.html">RoomRulesChannel</a></td>
+<td>The network side of <code>RoomRules</code>.</td>
+</tr>
+<tr>
+<td><a href="api-sessioninfo.html">SessionInfo</a></td>
+<td>A player's view of the session: who they are and what they may do.</td>
+</tr>
+<tr>
+<td><a href="api-sharedclock.html">SharedClock</a></td>
+<td>One time for everyone in a session: the host's, which every joining player takes over (measured, so the trip across the network doesn't make them late).</td>
+</tr>
+<tr>
+<td><a href="api-sharedclockchannel.html">SharedClockChannel</a></td>
+<td>The network side of the <code>SharedClock</code>: one time for everyone in a session.</td>
+</tr>
+<tr>
+<td><a href="api-snapshotchunk.html">SnapshotChunk</a></td>
+<td>Part of a canvas snapshot for a joining player.</td>
+</tr>
+<tr>
+<td><a href="api-steamengine.html">SteamEngine</a></td>
+<td>A room's connections over Steam's relay network, so nobody needs an address or an open port.</td>
+</tr>
+<tr>
+<td><a href="api-steamroomsbase.html">SteamRoomsBase</a></td>
+<td>Online rooms through Steam, for any netcode: a lobby tagged with a room code, so joining works just as it does with Unity Relay, plus invites through the Steam overlay.</td>
+</tr>
+<tr>
+<td><a href="api-steamruntime.html">SteamRuntime</a></td>
+<td>Starts Steam once for the kit.</td>
+</tr>
+<tr>
+<td><a href="api-stepkeeper.html">StepKeeper</a></td>
+<td>Plays an animation clip on this object at the <code>SharedClock</code>'s time, looped, so every player sees the same pose at the same moment (a dancer in a multiplayer scene); a player who joins late sees it where everyone else does.</td>
+</tr>
+<tr>
+<td><a href="api-strokecodec.html">StrokeCodec</a></td>
+<td>Converts strokes to and from their network form.</td>
+</tr>
+<tr>
+<td><a href="api-strokeheader.html">StrokeHeader</a></td>
+<td>Everything about a stroke except its points, packed small for the network.</td>
+</tr>
+<tr>
+<td><a href="api-strokevisibility.html">StrokeVisibility</a></td>
+<td>Who receives a player's strokes.</td>
+</tr>
+<tr>
+<td><a href="api-syncsettings.html">SyncSettings</a></td>
+<td>How every networked canvas in the project syncs: sending, limits and cursors.</td>
+</tr>
+<tr>
+<td><a href="api-unityrelayrooms.html">UnityRelayRooms</a></td>
+<td>Online rooms for Mirror, on Unity Relay Transport.</td>
+</tr>
+<tr>
+<td><a href="api-unityrelaytransport.html">UnityRelayTransport</a></td>
+<td>A Mirror transport over Unity Relay, for rooms with codes and no port forwarding.</td>
+</tr>
+<tr>
+<td><a href="api-wirefragments.html">WireFragments</a></td>
+<td>Splits messages too big for a netcode to send whole, and puts them back together on the other side.</td>
+</tr>
+<tr>
+<td><a href="api-wirekind.html">WireKind</a></td>
+<td>What a kit message is.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

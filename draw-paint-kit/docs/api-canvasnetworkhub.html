@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CanvasNetworkHub - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Multiplayer/CanvasNetworkHub.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html" aria-current="page">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-multiplayer.html">Multiplayer</a></p>
+<article>
+<h1 id="canvasnetworkhub">CanvasNetworkHub</h1>
+<p><em>class</em> in <code>Runtime/Multiplayer/CanvasNetworkHub.cs</code></p>
+<p>The one object per netcode that carries all Drawing Kit traffic (MirrorCanvasHub for Mirror). It also gives the UI a netcode-agnostic way to host, join and leave, so menus work with any netcode. Join takes an "address" whose meaning depends on the netcode: an IP address today, a room code for relay services.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>const string CannotHostMessage</code></td>
+<td>Text for players when hosting isn't possible here.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;NetworkConnectionState&gt; OnConnectionStateChanged</code></td>
+<td>The connection state changed (see <code>ConnectionState</code>).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;DisconnectReason, string&gt; OnDisconnected</code></td>
+<td>This machine went offline. The string is a message you can show the player.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;DisconnectReason&gt; OnRoomClosingSoon</code></td>
+<td>The host's room closes in a minute, for this reason (<code>RoomIdle</code>: nobody drew for a while; <code>RoomTimeUp</code>: it was open its longest). Raised on every player, the host too.</td>
+</tr>
+<tr>
+<td><code>CanvasNetworkHub Current</code></td>
+<td>The hub in use, or null when there's none (with two, the first one awake).</td>
+</tr>
+<tr>
+<td><code>bool IsServer</code></td>
+<td>True while this machine runs the server (a host or a dedicated server).</td>
+</tr>
+<tr>
+<td><code>bool IsClient</code></td>
+<td>True while this machine is connected as a player (a host's own player counts).</td>
+</tr>
+<tr>
+<td><code>string NetcodeName</code></td>
+<td>The netcode's name, such as "Mirror" or "Fish-Net"; online room services register under it.</td>
+</tr>
+<tr>
+<td><code>NetworkConnectionState ConnectionState</code></td>
+<td>Where this machine is now: offline, connecting, a client, a host or a dedicated server.</td>
+</tr>
+<tr>
+<td><code>string JoinAddressLabel</code></td>
+<td>What Join's address is for this netcode, shown as the hint in join fields.</td>
+</tr>
+<tr>
+<td><code>string RoomCode</code></td>
+<td>This online room's code, for sharing. Empty when not in one, or joined by address.</td>
+</tr>
+<tr>
+<td><code>string DefaultJoinAddress</code></td>
+<td>The address used when the player leaves the join field empty.</td>
+</tr>
+<tr>
+<td><code>bool CanHost</code></td>
+<td>False where this machine can't host: browsers (WebGL) can only join, because a web page may not open a server port. Menus hide Host when this is false.</td>
+</tr>
+<tr>
+<td><code>bool HasOnlineRooms</code></td>
+<td>True if Host makes an online room with a code. Otherwise it hosts on the local network, joined by address.</td>
+</tr>
+<tr>
+<td><code>bool CanHostLocally</code></td>
+<td>True if this platform can host on the local network. Browsers can't: a web page can't open a server port.</td>
+</tr>
+<tr>
+<td><code>void HostLocal()</code></td>
+<td>Hosts on the local network, even if online rooms are available. Needs no internet.</td>
+</tr>
+<tr>
+<td><code>void Host()</code></td>
+<td>Starts hosting: a server with a local player.</td>
+</tr>
+<tr>
+<td><code>void Join(string address)</code></td>
+<td>Joins a game. The address is an IP address or host name (or a room code for relay netcodes).</td>
+</tr>
+<tr>
+<td><code>void StartDedicatedServer()</code></td>
+<td>Starts a dedicated server with no local player.</td>
+</tr>
+<tr>
+<td><code>void Leave()</code></td>
+<td>Leaves the game, cancels joining, or stops hosting.</td>
+</tr>
+<tr>
+<td><code>void SetDebugHudVisible(bool visible)</code></td>
+<td>Shows or hides the netcode's own debug buttons (for example Mirror's HUD) when a real menu is used.</td>
+</tr>
+<tr>
+<td><code>void ExpectDisconnect(DisconnectReason reason, string message)</code></td>
+<td>The server said why it's about to disconnect us (kicked, host left). The next unplanned disconnect reports this reason and message instead of "connection lost". Game Session calls it; adapters don't need to.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

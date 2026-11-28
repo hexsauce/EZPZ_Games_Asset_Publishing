@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready-made UI - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="The scripting API&#x27;s EZPZ.DrawingKit.UI namespace: 118 types, from the code&#x27;s own comments.">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html" aria-current="page">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API</p>
+<article>
+<h1 id="ready-made-ui">Ready-made UI</h1>
+<p>The scripting API's <code>EZPZ.DrawingKit.UI</code> namespace: 118 types, from the code's own comments.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="api-actionbuttonui.html">ActionButtonUI</a></td>
+<td>Tells the Painter to undo, redo, clear or swap colors when its Button is clicked, and greys out while that can't be done (nothing to undo, not this player's turn).</td>
+</tr>
+<tr>
+<td><a href="api-adjustpaintingui.html">AdjustPaintingUI</a></td>
+<td>Adjust Painting: a button that opens a panel of sliders (brightness, contrast, hue, saturation) and Black &amp; White, Reset and Apply for the whole painting.</td>
+</tr>
+<tr>
+<td><a href="api-borrowslabelattribute.html">BorrowsLabelAttribute</a></td>
+<td>On a text field: the widget only borrows that label for a moment (a button that asks "Sure?" and then puts its own text back), so the label keeps its own translatable text (a String Key).</td>
+</tr>
+<tr>
+<td><a href="api-brushbuttonui.html">BrushButtonUI</a></td>
+<td>Paints with one brush when its Button is clicked, and shows when that brush is the player's.</td>
+</tr>
+<tr>
+<td><a href="api-brushcursorui.html">BrushCursorUI</a></td>
+<td>Shows the brush where it will paint: a light in the shape of the next stamp (its tip, size and turn), tinted with its color, in the theme's Cursor Look (on a 3D object the object draws it on itself; on a flat drawing or a board, the Light image); a small marker for fill and eyedropper, and for the Select tool a crosshair (move arrows over the selection).</td>
+</tr>
+<tr>
+<td><a href="api-brushpickerui.html">BrushPickerUI</a></td>
+<td>Picks a brush preset (pencil, marker, spray...): a button showing the current brush that opens a menu with a tab per brush group (Drawing, Paint, Effects...) and that group's brushes, plus an opacity slider (an Opacity Slider).</td>
+</tr>
+<tr>
+<td><a href="api-canvasbox.html">CanvasBox</a></td>
+<td>One named box in a layout.</td>
+</tr>
+<tr>
+<td><a href="api-canvasboxes.html">CanvasBoxes</a></td>
+<td>The boxes in this layout a drawing can go in, by name (on the layout's root).</td>
+</tr>
+<tr>
+<td><a href="api-canvasboxnameattribute.html">CanvasBoxNameAttribute</a></td>
+<td>Shows a string field as a dropdown of the box names this scene's layouts offer (their <code>CanvasBoxes</code>), so a name can't be mistyped.</td>
+</tr>
+<tr>
+<td><a href="api-canvaspaperui.html">CanvasPaperUI</a></td>
+<td>Lays the theme's Canvas Paper texture over the drawing canvas (a faint paper grain).</td>
+</tr>
+<tr>
+<td><a href="api-ready-made-ui-canvaspermissions.html">CanvasPermissions</a></td>
+<td>What the local player may do on a canvas right now.</td>
+</tr>
+<tr>
+<td><a href="api-canvasplacer.html">CanvasPlacer</a></td>
+<td>Puts painted objects on screen in named boxes of the layout showing (its <code>CanvasBoxes</code>): flat drawings moved into the box, 3D objects framed there by the orbit camera.</td>
+</tr>
+<tr>
+<td><a href="api-choicepickerui.html">ChoicePickerUI</a></td>
+<td>A button that opens a small list of choices (shapes, symmetry modes...).</td>
+</tr>
+<tr>
+<td><a href="api-colorbuttonui.html">ColorButtonUI</a></td>
+<td>Paints with one color of the palette the player sees when its Button is clicked, shows that color on the button (its Target Graphic) and shows when it's the player's.</td>
+</tr>
+<tr>
+<td><a href="api-colorpickerarea.html">ColorPickerArea</a></td>
+<td>A rectangle you can press and drag on (the color picker's saturation square and hue strip).</td>
+</tr>
+<tr>
+<td><a href="api-colorpickerlockmode.html">ColorPickerLockMode</a></td>
+<td>What the color picker does while the canvas only allows palette colors.</td>
+</tr>
+<tr>
+<td><a href="api-colorpickerui.html">ColorPickerUI</a></td>
+<td>A button showing the current color that opens a picker: saturation/brightness square, hue strip, hex field and recent colors.</td>
+</tr>
+<tr>
+<td><a href="api-compactslot.html">CompactSlot</a></td>
+<td>One of the Compact Toolbar's controls and which tool it is.</td>
+</tr>
+<tr>
+<td><a href="api-compacttool.html">CompactTool</a></td>
+<td>A control of the Compact Toolbar, on the strip (pinned) or in More.</td>
+</tr>
+<tr>
+<td><a href="api-compacttoolbaredge.html">CompactToolbarEdge</a></td>
+<td>The screen edge the Compact Toolbar sits on.</td>
+</tr>
+<tr>
+<td><a href="api-compacttoolbarshowing.html">CompactToolbarShowing</a></td>
+<td>When the Compact Toolbar shows.</td>
+</tr>
+<tr>
+<td><a href="api-compacttoolbarui.html">CompactToolbarUI</a></td>
+<td>A small floating strip of tools for painting inside a game: the pinned tools on the strip, the rest in More.</td>
+</tr>
+<tr>
+<td><a href="api-connectbarui.html">ConnectBarUI</a></td>
+<td>A small Host / Join bar for a multiplayer canvas outside a game: host, join by address or room code, see the room code, and leave.</td>
+</tr>
+<tr>
+<td><a href="api-connectionmessages.html">ConnectionMessages</a></td>
+<td>What to tell a player when they go offline, in their own wording (UI Strings).</td>
+</tr>
+<tr>
+<td><a href="api-currentcolorui.html">CurrentColorUI</a></td>
+<td>Shows the player's current color on a graphic (the Compact Toolbar's Color button).</td>
+</tr>
+<tr>
+<td><a href="api-dragrelay.html">DragRelay</a></td>
+<td>Passes a drag on this UI element (a handle) to whoever listens, with its screen position.</td>
+</tr>
+<tr>
+<td><a href="api-drawingkitui.html">DrawingKitUI</a></td>
+<td>The root of a Drawing Kit UI: its look and sound.</td>
+</tr>
+<tr>
+<td><a href="api-drawingkitui-themesource.html">DrawingKitUI.ThemeSource</a></td>
+<td>Where a Drawing Kit UI's look comes from.</td>
+</tr>
+<tr>
+<td><a href="api-drawingkituielement.html">DrawingKitUIElement</a></td>
+<td>Base class for UI kit widgets.</td>
+</tr>
+<tr>
+<td><a href="api-galleryentry.html">GalleryEntry</a></td>
+<td>One captured drawing.</td>
+</tr>
+<tr>
+<td><a href="api-galleryitemui.html">GalleryItemUI</a></td>
+<td>One drawing in a gallery: the picture and a caption.</td>
+</tr>
+<tr>
+<td><a href="api-inputfieldselectall.html">InputFieldSelectAll</a></td>
+<td>A triple-click on an input field selects all of its text, focused or not, as in a browser (the field itself puts the caret where it's clicked, selects the word on a double-click, and selects by dragging or with Ctrl+A).</td>
+</tr>
+<tr>
+<td><a href="api-invitefriendsui.html">InviteFriendsUI</a></td>
+<td>A button that opens the room service's invite dialog, such as the Steam overlay.</td>
+</tr>
+<tr>
+<td><a href="api-ishowcondition.html">IShowCondition</a></td>
+<td>An extra condition for a <code>ShowWhen</code> on the same object: the object shows only while every condition matches.</td>
+</tr>
+<tr>
+<td><a href="api-kitlanguage.html">KitLanguage</a></td>
+<td>One language players can play in.</td>
+</tr>
+<tr>
+<td><a href="api-layerrowui.html">LayerRowUI</a></td>
+<td>One layer in the Layers panel: tap it to paint on it; its eye shows or hides it; its grip drags it up or down the stack; a small picture shows what's on it.</td>
+</tr>
+<tr>
+<td><a href="api-layersui.html">LayersUI</a></td>
+<td>The Layers panel: the painting's layers, top first, over the background, with the current layer's settings and Add, Duplicate, Merge Down and Delete under the list.</td>
+</tr>
+<tr>
+<td><a href="api-localsettings.html">LocalSettings</a></td>
+<td>This device's own settings (volume, music volume, theme, fullscreen), remembered with PlayerPrefs and applied when the game starts.</td>
+</tr>
+<tr>
+<td><a href="api-opacitysliderui.html">OpacitySliderUI</a></td>
+<td>Sets how see-through new strokes are from a UI Slider (5% to 100% of each brush's own opacity), and moves with it when it changes any other way.</td>
+</tr>
+<tr>
+<td><a href="api-painteraction.html">PainterAction</a></td>
+<td>What an Action Button tells the Painter to do.</td>
+</tr>
+<tr>
+<td><a href="api-paintingfilereceiver.html">PaintingFileReceiver</a></td>
+<td>Receives a file from a browser's picker.</td>
+</tr>
+<tr>
+<td><a href="api-paintingimporter.html">PaintingImporter</a></td>
+<td>Adds a painting file someone sent to the player's kept paintings (<code>PaintingLibrary</code>): lets them choose the file, then checks it.</td>
+</tr>
+<tr>
+<td><a href="api-paintingsbuttonui.html">PaintingsButtonUI</a></td>
+<td>Opens the Paintings Screen: the pictures and paintings this player saved.</td>
+</tr>
+<tr>
+<td><a href="api-paintingsscreenui.html">PaintingsScreenUI</a></td>
+<td>What this player chose to keep, in two tabs: pictures they took, and painting files.</td>
+</tr>
+<tr>
+<td><a href="api-paintingviewer.html">PaintingViewer</a></td>
+<td>Shows a saved painting to watch being painted again: on its 3D object, to turn around and zoom, or a flat one.</td>
+</tr>
+<tr>
+<td><a href="api-paintingviewgesturesui.html">PaintingViewGesturesUI</a></td>
+<td>Turns and zooms the Painting Viewer: drag to turn, then the mouse wheel or a pinch to zoom.</td>
+</tr>
+<tr>
+<td><a href="api-paintingviewitem.html">PaintingViewItem</a></td>
+<td>One thing the Painting View Screen can show: a work from this game, a saved painting, or a saved picture.</td>
+</tr>
+<tr>
+<td><a href="api-paintingviewscreenui.html">PaintingViewScreenUI</a></td>
+<td>The full view of a painting: watch it painted again, turn it around in 3D and take pictures from any angle, or look at a saved picture.</td>
+</tr>
+<tr>
+<td><a href="api-paletteswatchui.html">PaletteSwatchUI</a></td>
+<td>One color button in the palette picker.</td>
+</tr>
+<tr>
+<td><a href="api-paletteui.html">PaletteUI</a></td>
+<td>Color swatches for the canvas's active palette.</td>
+</tr>
+<tr>
+<td><a href="api-pictureexporter.html">PictureExporter</a></td>
+<td>Copies a file out of the game where this platform can: a folder on desktop, a download in a browser.</td>
+</tr>
+<tr>
+<td><a href="api-pictureexportresult.html">PictureExportResult</a></td>
+<td>Where an exported picture went, for telling the player.</td>
+</tr>
+<tr>
+<td><a href="api-picturelibrary.html">PictureLibrary</a></td>
+<td>The pictures this player took (Take Picture), as PNG files listed in the Paintings screen.</td>
+</tr>
+<tr>
+<td><a href="api-picturereader.html">PictureReader</a></td>
+<td>Turns picture files (PNG) into textures safely: a small file can claim an enormous picture, so the size in its header is checked before anything is unpacked.</td>
+</tr>
+<tr>
+<td><a href="api-pixelgridui.html">PixelGridUI</a></td>
+<td>The pixel grid over a pixel-art canvas: a line between every two canvas pixels, shown once canvas pixels are big enough on screen (from Show From Pixel Size: zoomed in, or a small canvas), never over a view of tiny pixels.</td>
+</tr>
+<tr>
+<td><a href="api-popupkeeper.html">PopupKeeper</a></td>
+<td>On a pop-up menu's panel: keeps it above the canvas and on screen, keeps one menu open at a time, and closes it on a press outside it (a press on the painting then only closes, never paints).</td>
+</tr>
+<tr>
+<td><a href="api-popupmenuui.html">PopupMenuUI</a></td>
+<td>A button that opens a pop-up menu: the brush, sticker, color, layer and choice pickers and Adjust Painting.</td>
+</tr>
+<tr>
+<td><a href="api-popupopener.html">PopupOpener</a></td>
+<td>A button that opens and closes a pop-up panel (the Compact Toolbar's Size, Color and More).</td>
+</tr>
+<tr>
+<td><a href="api-popupside.html">PopupSide</a></td>
+<td>Which side of its button a pop-up menu opens on.</td>
+</tr>
+<tr>
+<td><a href="api-recentworks.html">RecentWorks</a></td>
+<td>The works finished on this machine since they were last cleared: pictures and paintings to look at, save or open in the painting viewer.</td>
+</tr>
+<tr>
+<td><a href="api-releaserelay.html">ReleaseRelay</a></td>
+<td>Tells whoever listens when a press on this UI element ends (a slider let go), so a widget can preview while it's dragged and make one step on release.</td>
+</tr>
+<tr>
+<td><a href="api-remotecursorsui.html">RemoteCursorsUI</a></td>
+<td>Shows where the other players are pointing on the drawing canvas, with their names.</td>
+</tr>
+<tr>
+<td><a href="api-remotecursorui.html">RemoteCursorUI</a></td>
+<td>One other player's cursor: a pointer and a name tag.</td>
+</tr>
+<tr>
+<td><a href="api-remotepainttool.html">RemotePaintTool</a></td>
+<td>How another player's paint tool looks (a spray can, a brush): the model, for a spray the Paint Effect where paint leaves it (Follows Painter off), a Paint Tinter for the parts in their paint color and a label with their name.</td>
+</tr>
+<tr>
+<td><a href="api-remotepainttools.html">RemotePaintTools</a></td>
+<td>Shows the other players' paint tools in the world: for each player whose tool is out, a copy of the Tool Look with their tool's number (a spray can, a brush...), where paint leaves their tool, pointing where it points and turned as theirs is, spraying when they spray (mist and sound, from what the Paint Tool Sharer hears), with their name.</td>
+</tr>
+<tr>
+<td><a href="api-repeatbutton.html">RepeatButton</a></td>
+<td>A button that keeps clicking while it's held, the way a held key repeats (<code>HoldRepeater</code>): the toolbar's Undo and Redo.</td>
+</tr>
+<tr>
+<td><a href="api-replaysettings.html">ReplaySettings</a></td>
+<td>How the Painting View replays paintings: the way it starts (Real Time or Quick), each way's settings, and what players may do.</td>
+</tr>
+<tr>
+<td><a href="api-ringgraphic.html">RingGraphic</a></td>
+<td>A circle outline that fills its rectangle and keeps the same line thickness at any size (a scaled ring sprite would get thicker).</td>
+</tr>
+<tr>
+<td><a href="api-roomcodeui.html">RoomCodeUI</a></td>
+<td>Shows this online room's code, with a Copy button, so the host can share it.</td>
+</tr>
+<tr>
+<td><a href="api-roomnoticetoasts.html">RoomNoticeToasts</a></td>
+<td>Shows the host's warning that its room closes in a minute (Room Rules) on the Toast beside it, for every player.</td>
+</tr>
+<tr>
+<td><a href="api-scaletofitparent.html">ScaleToFitParent</a></td>
+<td>Shrinks a fixed-size piece of UI evenly so it always fits inside its parent, on any screen shape.</td>
+</tr>
+<tr>
+<td><a href="api-selectionoutlinegraphic.html">SelectionOutlineGraphic</a></td>
+<td>A selection's outline: a dark line with a light one inside it, so it shows on any paint.</td>
+</tr>
+<tr>
+<td><a href="api-selectionui.html">SelectionUI</a></td>
+<td>The selection on a flat drawing: its outline (while it's drawn, and where it now stands), corner handles to resize it (Shift keeps its proportions), a handle above it to turn it (Shift snaps), and a bar of actions under it: Flip left to right, Flip upside down, Duplicate, Delete, Done and Let Go.</td>
+</tr>
+<tr>
+<td><a href="api-selectpickerui.html">SelectPickerUI</a></td>
+<td>Picks the Select tool and how it marks an area: a Box (drag corner to corner) or a Free Shape (draw round it), or Off to go back to the brush.</td>
+</tr>
+<tr>
+<td><a href="api-settingspopupui.html">SettingsPopupUI</a></td>
+<td>This device's settings: volume, music volume, theme and fullscreen (saved with PlayerPrefs, see <code>LocalSettings</code>), and on a Controls tab the keyboard shortcuts (<code>ShortcutListUI</code>).</td>
+</tr>
+<tr>
+<td><a href="api-shapepickerui.html">ShapePickerUI</a></td>
+<td>Picks a shape tool: line, rectangle or ellipse (drag on the canvas, release to place; Shift snaps), or Off to go back to freehand drawing.</td>
+</tr>
+<tr>
+<td><a href="api-shortcutlistui.html">ShortcutListUI</a></td>
+<td>The Controls list in Settings: every keyboard shortcut with its key, Change (press the new key; Esc cancels) and Reset, plus Reset All.</td>
+</tr>
+<tr>
+<td><a href="api-shortcutrowui.html">ShortcutRowUI</a></td>
+<td>One row of the Controls list: the shortcut's name, its key, Change and Reset.</td>
+</tr>
+<tr>
+<td><a href="api-showwhen.html">ShowWhen</a></td>
+<td>Shows this object only while its conditions match: what the player can do on the drawing canvas, plus any <code>IShowCondition</code> on the same object.</td>
+</tr>
+<tr>
+<td><a href="api-showwhencanvas.html">ShowWhenCanvas</a></td>
+<td>Which players a <code>ShowWhen</code> shows for, by what they can do on the UI's drawing canvas.</td>
+</tr>
+<tr>
+<td><a href="api-sizesliderui.html">SizeSliderUI</a></td>
+<td>Sets the brush size from a UI Slider, and moves with it when the size changes any other way (keys, the wheel, a tool).</td>
+</tr>
+<tr>
+<td><a href="api-stickerpickerui.html">StickerPickerUI</a></td>
+<td>Picks a sticker: a Stickers button that opens a menu with a tab per sticker set (Animals, Food...) and that set's stickers.</td>
+</tr>
+<tr>
+<td><a href="api-symmetryguidesui.html">SymmetryGuidesUI</a></td>
+<td>Faint lines over the canvas showing the mirror axes or radial slices while symmetry is on.</td>
+</tr>
+<tr>
+<td><a href="api-symmetrypickerui.html">SymmetryPickerUI</a></td>
+<td>Picks the symmetry mode: off, mirror left-right, top-bottom, both, or radial 4/6/8.</td>
+</tr>
+<tr>
+<td><a href="api-themecolor.html">ThemeColor</a></td>
+<td>A color slot in a <code>UITheme</code>.</td>
+</tr>
+<tr>
+<td><a href="api-themedelement.html">ThemedElement</a></td>
+<td>Base class for components that take their look from the <code>UITheme</code> of the nearest <code>DrawingKitUI</code> (or the default theme).</td>
+</tr>
+<tr>
+<td><a href="api-themedicon.html">ThemedIcon</a></td>
+<td>Shows a theme icon on this Image.</td>
+</tr>
+<tr>
+<td><a href="api-themedimage.html">ThemedImage</a></td>
+<td>Gives an Image (or any Graphic) its color and shape from the theme.</td>
+</tr>
+<tr>
+<td><a href="api-themedpadding.html">ThemedPadding</a></td>
+<td>Keeps what's inside a shape clear of the edge the theme draws on it (Neon's glowing tube, Comic's black border): on each side, this object's own spacing plus the theme's Edge Padding.</td>
+</tr>
+<tr>
+<td><a href="api-themedselectable.html">ThemedSelectable</a></td>
+<td>Gives a Button, Toggle or Slider the theme's hover / press / disabled tints, and plays the theme's click sound when a button is pressed.</td>
+</tr>
+<tr>
+<td><a href="api-themedtext.html">ThemedText</a></td>
+<td>Gives a TextMeshPro text its font, size and color from the theme.</td>
+</tr>
+<tr>
+<td><a href="api-themedtexture.html">ThemedTexture</a></td>
+<td>Tiles a theme texture (for example paper) across a Raw Image, multiplied by the theme's tint for that slot.</td>
+</tr>
+<tr>
+<td><a href="api-themefontsize.html">ThemeFontSize</a></td>
+<td>A text size slot in a <code>UITheme</code>.</td>
+</tr>
+<tr>
+<td><a href="api-themeicon.html">ThemeIcon</a></td>
+<td>An icon slot in a <code>UITheme</code>.</td>
+</tr>
+<tr>
+<td><a href="api-themesound.html">ThemeSound</a></td>
+<td>A sound slot in a <code>UITheme</code>.</td>
+</tr>
+<tr>
+<td><a href="api-themesprite.html">ThemeSprite</a></td>
+<td>A shape sprite slot in a <code>UITheme</code>.</td>
+</tr>
+<tr>
+<td><a href="api-themetexture.html">ThemeTexture</a></td>
+<td>A texture slot in a <code>UITheme</code> (tiled, for example paper).</td>
+</tr>
+<tr>
+<td><a href="api-timerformat.html">TimerFormat</a></td>
+<td>How a timer writes the time left.</td>
+</tr>
+<tr>
+<td><a href="api-toastkind.html">ToastKind</a></td>
+<td>What a toast is about, which picks its color.</td>
+</tr>
+<tr>
+<td><a href="api-toastui.html">ToastUI</a></td>
+<td>A banner for short messages, shown for a few seconds each, one after another.</td>
+</tr>
+<tr>
+<td><a href="api-toolbarsaving.html">ToolbarSaving</a></td>
+<td>What the toolbar's Save does when a painting was saved before.</td>
+</tr>
+<tr>
+<td><a href="api-toolbarui.html">ToolbarUI</a></td>
+<td>The Drawing Toolbar's own parts: it hides the Tool Buttons below it for tools no painted object in the scene takes (each button greys itself where only the object the brush is on refuses its tool), shows the brush size and color, Save (a green tick for a moment, a red cross if it couldn't save) and the Clone brush's Set Source.</td>
+</tr>
+<tr>
+<td><a href="api-toolbuttonui.html">ToolButtonUI</a></td>
+<td>Picks a drawing tool when its Button is clicked, shows when that tool is the player's, and greys out on an object that doesn't take the tool.</td>
+</tr>
+<tr>
+<td><a href="api-uibuttonrelay.html">UIButtonRelay</a></td>
+<td>Tells a list widget which of its buttons was clicked (palette swatches, prompt options...).</td>
+</tr>
+<tr>
+<td><a href="api-uiclickcatcher.html">UIClickCatcher</a></td>
+<td>Stops clicks here.</td>
+</tr>
+<tr>
+<td><a href="api-uilayoutswitcher.html">UILayoutSwitcher</a></td>
+<td>Shows the landscape or the portrait UI depending on the screen shape.</td>
+</tr>
+<tr>
+<td><a href="api-uimotion.html">UIMotion</a></td>
+<td>Shared helpers for the UI kit's small animations (screen pops, toast slides, timer pulse, score count-up, podium, celebration).</td>
+</tr>
+<tr>
+<td><a href="api-uipool.html">UIPool</a></td>
+<td>Reuses copies of a template object for list widgets (player rows, chat lines, swatches).</td>
+</tr>
+<tr>
+<td><a href="api-uisafearea.html">UISafeArea</a></td>
+<td>Keeps a full-screen panel inside the screen's safe area, clear of phone notches, rounded corners and the home bar.</td>
+</tr>
+<tr>
+<td><a href="api-uistringentry.html">UIStringEntry</a></td>
+<td>One text of a UI Strings asset: its name within its section, and the text players see.</td>
+</tr>
+<tr>
+<td><a href="api-uistringkey.html">UIStringKey</a></td>
+<td>Takes a fixed label's text (a button, a title) from the UI Strings asset by key.</td>
+</tr>
+<tr>
+<td><a href="api-uistrings.html">UIStrings</a></td>
+<td>The texts players see, from one owner, in one language: the drawing tools, multiplayer, the game framework, or one game.</td>
+</tr>
+<tr>
+<td><a href="api-uistringsection.html">UIStringSection</a></td>
+<td>A group of texts, such as "player" or one screen's labels.</td>
+</tr>
+<tr>
+<td><a href="api-uitexts.html">UITexts</a></td>
+<td>Every text the UI kit's widgets write themselves (suffixes, formats, menu and status messages), with its English default.</td>
+</tr>
+<tr>
+<td><a href="api-uitextutility.html">UITextUtility</a></td>
+<td>Text helpers shared by the UI kit.</td>
+</tr>
+<tr>
+<td><a href="api-uitheme.html">UITheme</a></td>
+<td>Every visual value the UI kit uses: colors, fonts, sprites, icons and sounds.</td>
+</tr>
+<tr>
+<td><a href="api-uithemelibrary.html">UIThemeLibrary</a></td>
+<td>The game's theme (Default Theme) and the themes players can pick from in Settings.</td>
+</tr>
+<tr>
+<td><a href="api-zoomcontrolsui.html">ZoomControlsUI</a></td>
+<td>The view buttons for the drawing canvas: zoom out, the zoom level, zoom in, Fit (the whole canvas) and, on pixel-art canvases, the pixel grid on/off.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

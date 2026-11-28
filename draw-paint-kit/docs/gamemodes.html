@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games and game modes - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="Game modes turn the drawing kit into games: players, a lobby, rounds, timers, chat, guessing and scores. Like networking, they&#x27;re netcode-agnostic: a game...">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html" aria-current="page">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Multiplayer</p>
+<article>
+<h1 id="game-modes">Game Modes</h1><section class="videos"><h2>Watch</h2><div><a class="video" href="../tutorials/#party-game"><img src="../tutorials/thumbs/06.jpg" alt="" loading="lazy" width="1280" height="720"><span>Is there a ready-made party game?</span></a></div></section><nav class="on-page"><h2>On this page</h2><ul><li><a href="#try-it">Try it</a></li><li><a href="#start-your-own-game-from-one">Start your own game from one</a></li><li><a href="#the-pieces">The pieces</a></li><li><a href="#guess-the-drawing">Guess the Drawing</a></li><li><a href="#word-lists">Word lists</a></li><li><a href="#word-filter">Word filter</a></li><li><a href="#palettes">Palettes</a></li><li><a href="#writing-your-own-game-mode">Writing your own game mode</a></li><li><a href="#building-ui">Building UI</a></li><li><a href="#private-canvases-one-per-player">Private canvases (one per player)</a></li><li><a href="#object-paint-contest">Object Paint Contest</a></li><li><a href="#after-the-game">After the game</a></li><li><a href="#picture-stack">Picture Stack</a></li><li><a href="#getting-private-paintings-ready-before-showing-them">Getting private paintings ready before showing them</a></li><li><a href="#a-shared-canvas-in-the-lobby">A shared canvas in the lobby</a></li></ul></nav>
+<p>Game modes turn the drawing kit into games: players, a lobby, rounds, timers, chat, guessing and scores. Like networking, they're <strong>netcode-agnostic</strong>: a game mode runs on any netcode the kit supports.</p>
+<h2 id="try-it">Try it</h2>
+<ol>
+<li>Set up networking (Networking.md; with Mirror: <strong>Set Up Multiplayer</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>).</li>
+<li>Open <strong>Guess the Drawing</strong> (<code>Examples/Games/GuessTheDrawing</code>, or <strong>Open</strong> beside it under Examples in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>). Its <strong>Game Session</strong> holds the game mode and its settings asset (<code>Examples/Games/GuessTheDrawing/Settings/Guess the Drawing Settings</code>).</li>
+<li>Play → Host. Join with a second (and third) instance.</li>
+<li>In the lobby: set names, change room settings as host, press <strong>Start Game</strong>, choose a word, draw, and guess in the chat.</li>
+</ol>
+<h2 id="start-your-own-game-from-one">Start your own game from one</h2>
+<p>Kit updates replace everything inside <code>Assets/EZPZ Games/DrawingKit</code>, so build on copies, and copy only what you change:</p>
+<ol>
+<li><strong>Copy the scene.</strong> Select it (for example <code>Examples/Games/GuessTheDrawing/GuessTheDrawing</code>), press <strong>Ctrl+D</strong> (Cmd+D on a Mac), and drag the copy into your own folder. It uses the kit's settings, words and layout until you change one. (Duplicating the whole folder doesn't help: Unity's copies of a scene point at the original files.)</li>
+<li><strong>Change a piece.</strong> Select the kit's file (the rules in the game's <code>Settings</code> folder, a word list in <code>Words</code>) and press <strong>Make My Copy</strong> at the top of the Inspector. It copies the file to <code>Assets/My Drawing Kit Copies</code> and switches your open scene to the copy.<ul>
+<li>Only the open scene switches: if you copy the rules and then a word list, drag your list into your rules' <strong>Word Lists</strong>.</li>
+<li>Object Paint Contest and Picture Stack keep each player's brushes and canvas on their slot prefab (<code>Prefabs</code>): duplicate it too, and set your copy as <strong>Slot Prefab</strong> on the scene's <strong>Player Canvas Pool</strong>.</li>
+</ul>
+</li>
+<li><strong>The layout</strong> (the game's <code>UI</code> folder) is replaced by kit updates: duplicate it into your folder and use your copy.</li>
+<li>For rules no setting covers, see <a href="#writing-your-own-game-mode">Writing your own game mode</a>.</li>
+</ol>
+<h2 id="the-pieces">The pieces</h2>
+<p>The game framework (<code>Runtime/Games</code>, namespace <code>EZPZ.DrawingKit.Games</code>) and its shared screens (<code>UI/Prefabs/Games</code>: main menu, lobby, results, chat, players) are part of the kit, so your game keeps working if you delete <code>Examples</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Game Session</strong> (component)</td>
+<td>One per scene. Runs the game mode when this machine hosts or joins, lets it control the scene's canvases, remembers the player's name.</td>
+</tr>
+<tr>
+<td><strong>Game mode</strong> (component, e.g. Guess The Drawing Mode)</td>
+<td>The rules: reacts to players joining, the game starting, timers ending, chat...</td>
+</tr>
+<tr>
+<td><strong>Game mode settings</strong> (asset)</td>
+<td>Limits and defaults: player counts, timers, scoring, word lists, palettes, filter.</td>
+</tr>
+<tr>
+<td><strong>Ready</strong></td>
+<td>Players press <strong>I'm ready</strong>; the host's Start Game is their ready. <strong>Ready Rule</strong> says whether all must be ready before the host can start: Not Needed, or Everyone But Owner (the default).</td>
+</tr>
+<tr>
+<td><strong>Room settings</strong></td>
+<td>What the host can change in the lobby (rounds, draw time, palette...), checked by the server.</td>
+</tr>
+<tr>
+<td><strong>Game state</strong></td>
+<td>Values everyone sees: <code>phase</code>, <code>round</code>, <code>drawer</code>, <code>hint</code>...</td>
+</tr>
+<tr>
+<td><strong>Private values</strong></td>
+<td>Values only one player sees, e.g. the drawer's word.</td>
+</tr>
+<tr>
+<td><strong>Prompts</strong></td>
+<td>Button choices sent to one player, e.g. "Choose a word".</td>
+</tr>
+</tbody>
+</table>
+<h2 id="guess-the-drawing">Guess the Drawing</h2>
+<p>Players take turns drawing; everyone else guesses in chat.</p>
+<h3 id="how-it-plays">How it plays</h3>
+<p>From <code>lobby</code>, each turn goes <code>choose</code> (the drawer picks a word), <code>draw</code> (the others guess as letters are revealed), then <code>reveal</code>. After the last round come <code>results</code>, then <code>lobby</code>.</p>
+<ul>
+<li><strong>Room settings:</strong> rounds, draw time, word choices, hints on/off, word list, custom words (and "only custom words"), palette.</li>
+<li><strong>Guessing</strong> ignores case, accents, punctuation and spaces ("Ice-cream!" = "icecream"). Near misses get a private "close!"; correct guesses are never shown.</li>
+<li><strong>No spoilers:</strong> players who guessed chat only with each other and the drawer; the drawer and spectators can't type the word.</li>
+<li><strong>Scoring:</strong> guess points drop from Max to Min as time runs out, plus a first-guess bonus; the drawer scores for every correct guess.</li>
+</ul>
+<h3 id="leaving-idling-and-joining-late">Leaving, idling and joining late</h3>
+<ul>
+<li><strong>Leaving:</strong> a drawer who leaves has their turn skipped (straight to the next turn if they hadn't picked a word). With too few players left, everyone goes back to the lobby.</li>
+<li><strong>Idle drawers:</strong> no finished stroke <strong>Idle Skip After</strong> seconds (default 20) into drawing skips the turn; after <strong>Idle Turns Before Spectating</strong> skips in a row (default 2), they watch until the game ends. 0 turns either off.</li>
+<li><strong>Late joiners</strong> guess right away and draw at the end of the round (<strong>Late Joiners Draw This Round</strong>; off = next round). <strong>Late Join</strong> on Spectate makes them watch until the game ends; Refuse (any game mode) turns them away with "This game has already started" until then.</li>
+<li><strong>Spectators</strong> (late joiners, idle players, anyone over <strong>Max Players</strong>) play again back in the lobby, if there's room.</li>
+<li><strong>Kick:</strong> the room owner clicks Kick twice on a player's row in the Player List; their menu says why, and they may rejoin. <strong>Allow Kick</strong> (base game mode settings) turns it off.</li>
+<li><strong>Owner leaving:</strong> with a host, the session ends and players see "The host left the game." (none of the three netcodes hands hosting over). On a dedicated server, the next player becomes the room owner.</li>
+</ul>
+<h3 id="brushes-how-to-play-and-your-ui">Brushes, how to play and your UI</h3>
+<ul>
+<li><strong>Brushes</strong> are picks from the project's Brush Library: <strong>Starting Brush</strong> and <strong>Brushes</strong> (Every Brush, or Only These) on the scene's <strong>Painter</strong>. The game's <strong>Canvas Paint Rules</strong> can limit them further (Brushes.md).</li>
+<li><strong>How to play:</strong> four pages (Draw, Guess, Score, Win) in <strong>How To Play</strong> on the settings asset (a new asset starts with the game's own); an empty list hides the button. <strong>Show How To Play First Time</strong> controls the first-time popup.</li>
+<li><strong>From your UI:</strong> the state has <code>round</code>, <code>rounds</code>, <code>drawer</code> (a player id), <code>hint</code> (the word with _ per hidden letter), <code>wordLength</code> and, at the reveal, <code>word</code>. The drawer and players who guessed have <code>word</code> in their private values. Player states: 1 = guessed, 2 = drawing.</li>
+</ul>
+<h2 id="word-lists">Word lists</h2>
+<p>Words only come from the Word Lists a game's settings name. With none, there are none (the host can still type custom ones).</p>
+<h3 id="built-in">Built in</h3>
+<p>In <code>Examples/Games/GuessTheDrawing/Words</code>, read from <code>Easy Words.txt</code> and <code>Hard Words.txt</code>, in categories: <strong>Easy</strong> (about 300 everyday things), <strong>Hard</strong> (about 220 less common things, compound words and ideas) and <strong>Mixed</strong> (both). Guess the Drawing lists them under <strong>Word Lists</strong>, so the lobby offers <strong>Words: Easy / Hard / Mixed</strong> and <strong>Category: All / Animals / Food / ...</strong>. Object Paint Contest's <strong>Contest Themes</strong> and Picture Stack's <strong>Stack Prompts</strong> work the same way.</p>
+<h3 id="your-own-packs">Your own packs</h3>
+<ol>
+<li>Select one of the kit's lists and press <strong>Make My Copy</strong>, or use <strong>Create → EZPZ Draw &amp; Paint Kit → Word List</strong>.</li>
+<li>Drop text files into <strong>Sources</strong>, or type words into <strong>Words</strong>.</li>
+<li>Add one Word List per pack ("Easy", "Halloween", "Español"...) to the settings asset's <strong>Word Lists</strong>. The lobby lists your packs, and its Category choice your <code>[Category]</code> headings.</li>
+</ol>
+<p>The text format:</p>
+<pre><code># comment
+[Animals]
+cat
+dog
+[Food]
+pizza
+</code></pre>
+<p>Words before the first <code>[Category]</code> line have no category: they're used only when the host picks <strong>All</strong>. The Word List inspector shows words per category, duplicates, words over 32 characters, words without a category, and words the chat filter would hide (nobody could guess them): pick your game's filter under <strong>Checking Against</strong>.</p>
+<h3 id="custom-words">Custom words</h3>
+<p>The host types them in the lobby (comma separated, up to 32 characters each), into the pack and category picked. All three templates work this way (custom themes, custom prompts).</p>
+<ul>
+<li><strong>Use Only Custom Words</strong> plays with just those. With too few, the pack is used too and the chat says so; the same goes for a category with too few words.</li>
+<li>Words the Word Filter would hide (while Filter Chat is on), or too long, are left out, and the chat says how many.</li>
+</ul>
+<h2 id="word-filter">Word filter</h2>
+<p>Player names and chat pass through the <strong>Word Filter</strong> in the game's settings; with none, nothing is filtered. The templates use <strong>Chat Filter</strong> (<code>Settings/Games</code>), a starter list covering only common English profanity. For real moderation:</p>
+<ol>
+<li>Create a <strong>Word Filter</strong> asset (<strong>Create → EZPZ Draw &amp; Paint Kit → Examples → Word Filter</strong>).</li>
+<li>Add fuller lists for your languages to its <strong>Sources</strong>, and false positives to <strong>Allowed Words</strong>.</li>
+<li>Assign it in the game mode settings.</li>
+</ol>
+<h2 id="palettes">Palettes</h2>
+<p>Players start with the palette on the scene's <strong>Painter</strong> (the kit's Party). <strong>Available Palettes</strong> in the game mode settings lists others the host may pick in the lobby, beside <strong>Default</strong> (each player's own); every canvas of the game then uses it, for everyone.</p>
+<h3 id="imported-palettes">Imported palettes</h3>
+<p>Players can also <strong>import</strong> a palette in the lobby (UI kit: <strong>Import Palette</strong>): hex codes, GIMP <code>.gpl</code>, JASC <code>.pal</code>, or one from Lospec by name.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Palette Import</td>
+<td>Who may import: Off, Room Owner, Everyone.</td>
+<td>Room Owner</td>
+</tr>
+<tr>
+<td>Max Imported Colors</td>
+<td>Largest palette allowed (up to 256).</td>
+<td>64</td>
+</tr>
+</tbody>
+</table>
+<p>The server checks both, plus a short cooldown, and every canvas uses the import until the host picks a listed palette. The room value <code>importedPalette</code> holds its name (empty otherwise). From code: <code>client.RequestImportPalette(name, colors)</code>.</p>
+<h2 id="writing-your-own-game-mode">Writing your own game mode</h2>
+<ol>
+<li>Create a settings class that extends <code>GameModeSettings</code> (add <code>using EZPZ.DrawingKit.Games;</code>). Override <code>BuildRoomSettings</code> to add lobby options.</li>
+<li>Create a mode class that extends <code>GameModeBase</code>, with a serialized field for your settings and the <code>Settings</code> property returning it.</li>
+<li>Override the hooks you need (server side): <code>OnGameStarted</code>, <code>OnTimerElapsed</code>, <code>OnChat</code>, <code>OnPromptAnswered</code>, <code>OnPlayerJoined</code>, <code>OnPlayerLeft</code>, <code>OnPlayerDrew</code> (a stroke finished, for idle checks), <code>OnServerTick</code>...</li>
+<li>Use the server API to run the game:</li>
+</ol>
+<pre><code class="language-csharp">public override void OnGameStarted()
+{
+    Server.State.SetInt(&quot;round&quot;, 1);
+    Server.SetPhase(&quot;draw&quot;, 60f);          // phase name + timer seconds
+    SetDrawer(Server.Players[0].Id);        // only this player can draw
+}
+
+public override void OnTimerElapsed()
+{
+    if (Server.Phase == &quot;draw&quot;)
+    {
+        Server.Chat.SendSystemMessage(&quot;Time's up!&quot;);
+        Server.EndGame();                   // back to the lobby
+    }
+}
+</code></pre>
+<h3 id="useful-server-calls">Useful server calls</h3>
+<ul>
+<li><strong>Phases and timers:</strong> <code>SetPhase</code>, <code>StartTimer</code>, <code>EndGame</code>.</li>
+<li><strong>State and players:</strong> <code>State</code>, <code>GetPrivate(playerId)</code>, <code>AddScore</code>, <code>SetPlayerState</code>, <code>SetSpectator</code>, <code>Kick(playerId, message)</code>.</li>
+<li><strong>Canvas helpers:</strong> <code>SetDrawer</code>, <code>AllowEveryoneToDraw</code>, <code>ClearCanvases</code>.</li>
+<li><strong>Chat:</strong> <code>Server.Chat</code> (<code>SendSystemMessage(To)</code>, <code>SendChatTo</code>).</li>
+<li><strong>Choices:</strong> <code>Server.Prompts</code> (<code>Show</code>, <code>Close</code>; the answer arrives in <code>OnPromptAnswered</code>).</li>
+<li><strong>Your own messages:</strong> write values with <code>ByteWriter</code>, send with <code>Server.SendCustom</code>, <code>BroadcastCustom</code> or <code>Client.SendCustom</code>, and read them in <code>OnClientMessage</code> / <code>OnServerMessage</code> with <code>ByteReader</code>, in the same order.</li>
+</ul>
+<h3 id="messages-you-can-reword-or-translate">Messages you can reword or translate</h3>
+<p>Define a message once and send it with values, so UI Strings can reword or translate it:</p>
+<pre><code class="language-csharp">public static readonly KitTextDefinition Bonus = new KitTextDefinition(&quot;mygame.bonus&quot;, &quot;{0} found a bonus!&quot;);
+Server.Chat.SendSystemMessage(Bonus.With(player.Name));
+</code></pre>
+<p>Then add <code>mygame.bonus</code> to a UI Strings asset (section <code>mygame</code>, name <code>bonus</code>; UI.md, "Text and translation"). <code>CanStartGame</code> reasons and prompt titles take the same <code>KitText</code>.</p>
+<h2 id="building-ui">Building UI</h2>
+<p>The UI kit (<a href="ui.html"><code>Documentation/UI.md</code></a>) has ready-made screens for all of this, in the <strong>Drawing Kit Game UI</strong> prefabs. Your game mode's room settings, prompts, chat kinds and player states show up there without code; set the player state markers and word display keys in the inspector.</p>
+<p>For your own UI, read from <code>GameSession.Client</code> and its events (<code>OnPlayersChanged</code>, <code>OnPhaseChanged</code>, <code>OnStateChanged</code>, <code>OnPrivateChanged</code>, <code>OnRoomChanged</code>, <code>OnTimerChanged</code>, <code>OnChatMessage</code>, <code>OnPromptShown</code>...), and ask with <code>SetName</code>, <code>SetReady</code>, <code>SetRoomSetting</code>, <code>StartGame</code>, <code>SendChat</code>, <code>AnswerPrompt</code>. Deriving from <code>GameUIElement</code> follows the scene's Game Session for you. The <strong>Game Debug Panel</strong> on the Game Session (turned off, not for shipping) shows everything a UI would, and its source is a complete example without the UI kit.</p>
+<h2 id="private-canvases-one-per-player">Private canvases (one per player)</h2>
+<p>For games where everyone paints their own canvas and nobody sees the others until a reveal. Strokes stay on the server until then, so a modified client can't peek.</p>
+<ol>
+<li>Make a <strong>slot prefab</strong>: use <strong>Make Selected Object Multiplayer</strong> on a model (or a UI canvas) and save it as a prefab. Delete the Connect Bar and Remote Cursors it adds to the scene: your game has its own lobby.</li>
+<li>Add a <strong>Player Canvas Pool</strong> to the scene, with the prefab. It makes one canvas per player the game allows (<strong>Max Players</strong>), plus a shared lobby canvas when the game has <strong>Drawing In Lobby</strong> on.</li>
+<li>On the <strong>Game Session</strong>, set <strong>Canvases From</strong> to <strong>A Player Canvas Pool</strong> and assign the pool, so the game controls exactly those canvases (a game with one shared drawing picks <strong>These Canvases</strong> and lists it).</li>
+<li>On the game's UI root (the object with the UI Layout Switcher), add these, so the player's brush, the toolbar and the canvas on screen follow the canvas shown:<ul>
+<li>a <strong>Canvas Placer</strong>: assign the Layout Switcher; for 3D objects, turn on <strong>Frame 3D Objects</strong> and assign the orbit camera;</li>
+<li>a <strong>Game Canvas Director</strong> with its Session, Placer and boxes (names from the layouts' <strong>Canvas Boxes</strong>, such as <em>Game Screen</em> or <em>Lobby</em>, from a dropdown).</li>
+</ul>
+</li>
+<li>Drive it from your game mode, on the server:</li>
+</ol>
+<pre><code class="language-csharp">public override void OnGameStarted()
+{
+    pool.BeginRound(Server);              // clears every canvas, each player gets their own
+    Server.SetPhase(&quot;paint&quot;, 90f);
+}
+
+// When the paint timer runs out:
+pool.StopPainting();                      // nobody can paint any more
+
+// For each painting you show:
+if (pool.Group.HasPaint(slot))
+{
+    pool.Reveal(Server, slot);            // sends it to everyone, every machine shows it
+}
+
+// Afterward:
+pool.ShowOwn(Server);                     // back to their own canvas, private again
+</code></pre>
+<ul>
+<li><code>pool.Group.GetOwner(slot)</code> says whose painting a slot is, even after they leave, so a leaver's painting can still be shown.</li>
+<li>Players who join mid-round watch until the next <code>BeginRound</code>.</li>
+<li>Only the canvas on screen uses texture memory; the others sleep (<code>canvas.SetAsleep</code>) and redraw from their strokes when woken.</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> Reveal one painting at a time, just before showing it: sending them all at once would stall players.</p>
+</blockquote>
+<h2 id="object-paint-contest">Object Paint Contest</h2>
+<p>Everyone paints the same object to a theme, in private. Then each painting takes the stage, players rate it 1 to 5 stars, and the best average wins. It's built on private canvases (above) and the <code>VoteTracker</code>.</p>
+<p>Open <code>Examples/Games/ObjectPaintContest/ObjectPaintContest</code>. Like every game folder, it holds the scene, <code>Settings</code> (rules, brushes, canvas, sync, the objects), <code>Prefabs</code> (each player's canvas slot), <code>Words</code>, <code>UI</code> and <code>Scripts</code> (<a href="#start-your-own-game-from-one">Start your own game from one</a>).</p>
+<h3 id="objects-themes-and-host-settings">Objects, themes and host settings</h3>
+<ul>
+<li><strong>Objects:</strong> <strong>Object Paint Settings → Objects</strong> lists what can be painted (name + model); the host picks one or leaves it on Random. Models need non-overlapping UVs and Read/Write on: press <strong>Check This Mesh</strong> on a Mesh Canvas Surface.</li>
+<li><strong>Themes:</strong> the Word Lists in <strong>Theme Lists</strong> (the template's <strong>Contest Themes</strong>), or the host's custom ones, which replace the rest.</li>
+<li><strong>Host settings:</strong> object, paint time, anonymous on or off, theme category, custom themes (added, or <strong>Use Only Custom Themes</strong>).</li>
+</ul>
+<h3 id="how-a-game-goes">How a game goes</h3>
+<ol>
+<li><code>intro</code>: the intro card never blocks painting; it hides on the first stroke or when the player turns the object.</li>
+<li><code>paint</code>: ends early once everyone presses done.</li>
+<li><code>prepare</code>: every machine gets the paintings ready in the background.</li>
+<li><code>showcase</code>: one painting at a time, up for at least Min Show Time, until everyone has rated it or Show Time ends.</li>
+<li><code>results</code>.</li>
+</ol>
+<ul>
+<li><strong>Fairness:</strong> you can't rate your own; paintings come up shuffled; blank ones are skipped; a leaver's is shown but not ranked. Late joiners watch until the next game and don't rate (<strong>Late Joiners Can Rate</strong> changes that).</li>
+<li><strong>Chat</strong> is closed during the intro and painting, so nobody can describe their painting (the server enforces it); <strong>Chat While Painting</strong> opens it.</li>
+</ul>
+<h3 id="screens-and-stage">Screens and stage</h3>
+<ul>
+<li><strong>Screens:</strong> <code>Drawing Kit Object Paint UI</code> and its portrait version float over the full-screen 3D view. <strong>Contest Director</strong> (in each layout) runs chat and names the artist. On the UI root, the <strong>Game Canvas Director</strong> puts the object in the lobby, game or <em>Show Area</em> box, and <strong>Contest Stage</strong> runs the turntable, reports the paintings ready and takes their pictures. <strong>Star Rating</strong>, <strong>Contest Done Button</strong> and <strong>Contest Results</strong> are ordinary widgets.</li>
+<li><strong>Pictures</strong> of each painting on stage, from the same angle, fill the podium and the list of works; they aren't saved as the player's own.</li>
+<li><strong>Sounds and confetti</strong> come from Game Sounds and Contest Director (sounds in the theme): a jingle at the start and results, a reveal per painting, and "You won!" with confetti for the winner alone, each player hearing only their own game's.</li>
+<li><strong>Lighting:</strong> <strong>Simple Stage Lighting</strong> adds a fill light (softer shadows, which HDRP needs most) and sets the backdrop on any pipeline, HDRP's camera setting included. Change its <strong>Fill Amount</strong> and <strong>Backdrop</strong>, or delete it for your own lights.</li>
+<li><strong>Viewing works:</strong> choosing one in the results opens the <strong>Painting View Screen</strong> in 3D, with the template's <strong>Painting Viewer</strong> (<a href="saving.html">Saving.md</a>).</li>
+<li><strong>Your stage:</strong> the template's is deliberately plain; add your own scenery, lights and backdrop. Pictures use the same camera settings; paintings sit at the Player Canvas Pool's position.</li>
+</ul>
+<h3 id="from-your-ui">From your UI</h3>
+<ul>
+<li><strong>Send:</strong> <code>ObjectPaintMode.SendDone(client)</code> and <code>ObjectPaintMode.SendRating(client, stars)</code>.</li>
+<li><strong>State:</strong> <code>objectName</code>, <code>theme</code>, <code>showIndex</code>, <code>showCount</code>, <code>showArtist</code>; private values <code>myRating</code> and <code>isMine</code>.</li>
+<li><strong>Results:</strong> <code>winner</code>, <code>rankCount</code> and <code>ObjectPaintMode.RankKey(i, "Name")</code> (also <code>Stars</code> in hundredths, <code>Votes</code>, <code>Place</code>, <code>Slot</code>).</li>
+</ul>
+<h2 id="after-the-game">After the game</h2>
+<p>Results stay up until the room owner presses <strong>Back to Lobby</strong>; if the owner is gone, <strong>Results Hold Seconds</strong> (default 5 minutes, 0 = never) takes the room back, with a countdown in the last 30 seconds.</p>
+<ul>
+<li>Someone viewing a work when the results end keeps it open, to finish and save it.</li>
+<li><strong>Leave</strong> on the results screen goes to the main menu, so nobody waits on an absent host. Only the host gets "Sure?", since their leaving ends the room (<strong>Confirm Only For Host</strong> on Game Action Button).</li>
+<li>If the host leaves or the connection drops, the <strong>Last Game Screen</strong> keeps the podium and works up until the player closes it.</li>
+<li>The works are gone after the results unless saved: see "What players keep" in <a href="saving.html">Saving.md</a>.</li>
+</ul>
+<h2 id="picture-stack">Picture Stack</h2>
+<p>Everyone gets the same prompt and draws one slice of a picture, blind and at once (2 players draw halves, 3 thirds). Stacked top to bottom, nothing lines up: that's the joke. No teams, votes or scores: everyone made every picture.</p>
+<p>Each round goes <code>stackPrompt</code>, <code>stackDraw</code>, <code>stackReveal</code>; after the last comes <code>results</code>.</p>
+<ul>
+<li><strong>Host settings:</strong> rounds, draw time, custom prompts (added, or <strong>Use Only Custom Prompts</strong>). 2 to 8 players: past that the reveal is hard to read.</li>
+<li><strong>Slices</strong> are flat canvases from a Player Canvas Pool, all one shape (2:1 by default, in the slot prefab's Canvas Settings), so a picture grows taller with more players. Pinch or the mouse wheel zooms.</li>
+<li><strong>Reveal:</strong> <strong>Picture Stack Reveal</strong> wipes the slices in, painting them again on its own private canvases. Pictures over <strong>Slices In View</strong> (3) reveal zoomed in, following the wipe, then zoom out. <strong>Player Canvas Pool &gt; ShowRevealed</strong> keeps several canvases awake for your own UI.</li>
+<li><strong>Knowing your slice:</strong> words at the top ("You're drawing the TOP", or "part 3 of 5"), and a small picture of the stack with your slice lit (colors on Picture Stack Director).</li>
+<li><strong>Keeping pictures:</strong> players replay, picture and save any picture from the results.</li>
+<li><strong>Scores</strong> stay hidden while all are zero (<strong>Hide All Zero Scores</strong> on Player List), and the podium hides itself.</li>
+<li><strong>A player who leaves</strong> keeps their slice in that round's picture. Late joiners watch until the next game.</li>
+<li><strong>From your UI:</strong> <code>PictureStackMode.SendDone(client)</code>. The state has <code>prompt</code>, <code>sliceTotal</code>, <code>stack0Slot</code> and <code>stack0Name</code>; private values have <code>slice</code> and <code>sliceCount</code>.</li>
+</ul>
+<h2 id="getting-private-paintings-ready-before-showing-them">Getting private paintings ready before showing them</h2>
+<p>A hidden canvas keeps strokes but no textures, so showing it means redrawing. To avoid a stall, call <code>PlayerCanvasPool.PreparePaintings(server, slots)</code> on the server when painting ends: every machine redraws those paintings in the background (<strong>Prepare Milliseconds Per Frame</strong>), and they stay ready until the game ends.</p>
+<ul>
+<li><code>PaintingsPrepared</code>, <code>PrepareDone</code> and <code>PrepareTotal</code> report progress on each machine.</li>
+<li>Object Paint Contest waits in a Prepare phase until every machine is ready, up to <strong>Prepare Time Limit</strong>, then starts anyway.</li>
+<li>For a single canvas, use <code>DrawCanvas.WakeInBackground</code> and <code>ContinueWaking</code>.</li>
+</ul>
+<h2 id="a-shared-canvas-in-the-lobby">A shared canvas in the lobby</h2>
+<p>With <strong>Drawing In Lobby</strong> on, the Player Canvas Pool adds a canvas everyone shares while waiting (Object Paint Contest and Picture Stack do). Call <code>ShowLobby(server)</code> on the server's tick until it returns true; <code>BeginRound</code> clears and closes it, so nothing on it reaches the private canvases.</p>
+<p>In Object Paint Contest, everyone paints the room's chosen object, and changing it clears the canvas. On Random, the lobby picks one each time it opens, and the game makes its own pick when it starts.</p>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayerCanvasPool - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Games/PlayerCanvasPool.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html" aria-current="page">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-games.html">Games</a></p>
+<article>
+<h1 id="playercanvaspool">PlayerCanvasPool</h1>
+<p><em>class</em> in <code>Runtime/Games/PlayerCanvasPool.cs</code></p>
+<p>Gives each player a private canvas: for example everyone painting their own copy of an object. Creates a fixed number of canvases from a prefab, the same on every machine, shows the right one, and keeps the others from using texture memory. The game mode's server side drives it (BeginRound, StopPainting, Reveal); every machine then follows. See Documentation/GameModes.md.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>const string ModelKey</code></td>
+<td>Game state: which of <code>SetModels</code> everyone paints (-1 or missing = the prefab as it is).</td>
+</tr>
+<tr>
+<td><code>const string PrepareKey</code></td>
+<td>Game state: the paintings to get ready, as slot:strokes pairs separated by commas (empty = none).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;DrawCanvas&gt; OnShownCanvasChanged</code></td>
+<td>Which canvas this machine now shows changed (null when none). The game's Canvas Director follows this (and frames it).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;DrawCanvas&gt; OnShownModelChanged</code></td>
+<td>The shown object got its model after it was shown (its size and shape changed). Whatever frames it fits it again.</td>
+</tr>
+<tr>
+<td><code>DrawCanvas ShownCanvas</code></td>
+<td>The canvas shown now (the game picks whose), or null.</td>
+</tr>
+<tr>
+<td><code>CanvasSurface ShownSurface</code></td>
+<td>The shown canvas's surface, or null.</td>
+</tr>
+<tr>
+<td><code>int SlotCount</code></td>
+<td>How many players' canvases the pool has (the lobby's shared one not counted).</td>
+</tr>
+<tr>
+<td><code>int PrepareTotal</code></td>
+<td>How many paintings this machine is getting ready.</td>
+</tr>
+<tr>
+<td><code>int PrepareDone</code></td>
+<td>How many of those are finished.</td>
+</tr>
+<tr>
+<td><code>bool PaintingsPrepared</code></td>
+<td>True once every painting asked for has arrived and been redrawn on this machine.</td>
+</tr>
+<tr>
+<td><code>PrivateCanvasGroup Group</code></td>
+<td>The server-side rules, once <code>BeginRound</code> has run. Null on clients.</td>
+</tr>
+<tr>
+<td><code>void GetNetworkedCanvases(List&lt;NetworkedCanvas&gt; results)</code></td>
+<td>Every canvas the pool made (the players' and the lobby's), for the game that controls them.</td>
+</tr>
+<tr>
+<td><code>DrawCanvas GetCanvas(int slot)</code></td>
+<td>One canvas, or null. For showing it in your own UI: see <code>ShowRevealed</code>.</td>
+</tr>
+<tr>
+<td><code>void ShowRevealed(int[] slotList)</code></td>
+<td>Keeps these canvases' textures alive, so they can be shown together in your own UI, such as several slices of one picture. Null or empty lets them sleep again. Only what's on stage is ever shown by the pool itself.</td>
+</tr>
+<tr>
+<td><code>bool HasPaint(int slot)</code></td>
+<td>Server: true if this canvas has anything painted on it.</td>
+</tr>
+<tr>
+<td><code>int GetSlot(int playerId)</code></td>
+<td>Server: the canvas this player owns, or -1.</td>
+</tr>
+<tr>
+<td><code>int GetOwner(int slot)</code></td>
+<td>Server: who owns this canvas, or -1. Stays set if they leave.</td>
+</tr>
+<tr>
+<td><code>void SetModels(PaintableObject[] entries)</code></td>
+<td>The objects that can be painted. Every machine sets the same list; the server picks one with the Model Key state. Every canvas shows that object, and the canvases stay the same, so nothing is created or destroyed for it.</td>
+</tr>
+<tr>
+<td><code>void BeginRound(GameServer server)</code></td>
+<td>Server: starts a round. Clears every canvas, gives each active player their own and shows it to them. Call it from the game mode, for example in OnGameStarted.</td>
+</tr>
+<tr>
+<td><code>void StopPainting()</code></td>
+<td>Server: nobody can paint any more.</td>
+</tr>
+<tr>
+<td><code>void Reveal(GameServer server, int slot)</code></td>
+<td>Server: sends one painting to everyone and makes every machine show it.</td>
+</tr>
+<tr>
+<td><code>void RevealQuietly(int slot)</code></td>
+<td>Server: sends one painting to everyone without changing what's on stage. Players can then show it with <code>ShowRevealed</code>.</td>
+</tr>
+<tr>
+<td><code>void PreparePaintings(GameServer server, IList&lt;int&gt; slotList)</code></td>
+<td>Server: sends these paintings to everyone without showing them, and each machine redraws them in the background.</td>
+</tr>
+<tr>
+<td><code>void ShowOwn(GameServer server)</code></td>
+<td>Server: everyone goes back to their own canvas, and paintings are private again.</td>
+</tr>
+<tr>
+<td><code>bool ShowLobby(GameServer server)</code></td>
+<td>Server: shows the shared lobby canvas on every machine, open for everyone to paint.</td>
+</tr>
+<tr>
+<td><code>void ClearLobby()</code></td>
+<td>Server: wipes the shared lobby canvas.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

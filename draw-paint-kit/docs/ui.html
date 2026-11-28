@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ready-made UI - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="Ready-made uGUI screens for drawing games, in landscape and portrait: the drawing tools, cursors, and a game&#x27;s lobby, players, chat, timer, prompts and...">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html" aria-current="page">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Look and platforms</p>
+<article>
+<h1 id="ui-kit">UI Kit</h1><section class="videos"><h2>Watch</h2><div><a class="video" href="../tutorials/#drawing-app"><img src="../tutorials/thumbs/07.jpg" alt="" loading="lazy" width="1280" height="720"><span>How do I make a drawing app?</span></a><a class="video" href="../tutorials/#drawing-board"><img src="../tutorials/thumbs/08.jpg" alt="" loading="lazy" width="1280" height="720"><span>Can players draw on a board in my 3D world?</span></a><a class="video" href="../tutorials/#shortcuts"><img src="../tutorials/thumbs/09.jpg" alt="" loading="lazy" width="1280" height="720"><span>Which keyboard shortcuts are there?</span></a><a class="video" href="../tutorials/#own-look"><img src="../tutorials/thumbs/12.jpg" alt="" loading="lazy" width="1280" height="720"><span>How do I give it my game&#x27;s look?</span></a></div></section><nav class="on-page"><h2>On this page</h2><ul><li><a href="#try-it">Try it</a></li><li><a href="#landscape-portrait-and-narrow-screens">Landscape, portrait and narrow screens</a></li><li><a href="#whats-in-the-box">What's in the box</a></li><li><a href="#how-it-fits-together">How it fits together</a></li><li><a href="#pop-up-menus">Pop-up menus</a></li><li><a href="#compact-toolbar">Compact Toolbar</a></li><li><a href="#cursors">Cursors</a></li><li><a href="#color-picker">Color picker</a></li><li><a href="#main-menu-and-leaving">Main menu and leaving</a></li><li><a href="#turn-summary-podium-and-gallery">Turn summary, podium and gallery</a></li><li><a href="#doodling-in-the-lobby">Doodling in the lobby</a></li><li><a href="#palette-import">Palette import</a></li><li><a href="#how-to-play">How to play</a></li><li><a href="#typing-on-phones">Typing on phones</a></li><li><a href="#themes-music-and-reskinning">Themes, music and reskinning</a></li><li><a href="#motion">Motion</a></li><li><a href="#configuring-the-widgets">Configuring the widgets</a></li><li><a href="#your-own-layout-from-the-widget-prefabs">Your own layout from the widget prefabs</a></li><li><a href="#your-own-buttons-and-sliders">Your own buttons and sliders</a></li><li><a href="#your-own-widgets">Your own widgets</a></li><li><a href="#controls-changing-keys">Controls (changing keys)</a></li><li><a href="#text-and-translation">Text and translation</a></li><li><a href="#credits">Credits</a></li><li><a href="#getting-the-kits-prefabs-back">Getting the kit's prefabs back</a></li><li><a href="#not-in-this-version-yet">Not in this version yet</a></li></ul></nav>
+<p>Ready-made uGUI screens for drawing games, in landscape and portrait: the drawing tools, cursors, and a game's lobby,
+players, chat, timer, prompts and results.</p>
+<p>Every piece is a prefab you can change. Every color, font, shape, icon and sound comes from one <strong>UI Theme</strong> asset.
+Needs <strong>TextMeshPro</strong> (part of Unity 6's UI package; import its Essential Resources when Unity asks).</p>
+<h2 id="try-it">Try it</h2>
+<ol>
+<li>Open <strong>Guess the Drawing</strong> from the <strong>Setup</strong> tab of <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>.</li>
+<li>Press Play, then <strong>Host a Game</strong>.</li>
+<li>In a second editor (ParrelSync), press <strong>Join</strong> (address <code>localhost</code> or empty) and play a round.</li>
+</ol>
+<h3 id="drawing-with-no-game">Drawing with no game</h3>
+<p><strong>GameObject &gt; EZPZ Draw &amp; Paint Kit &gt; Drawing Canvas (UI)</strong> adds a full-screen <strong>Drawing App</strong> layout (as your own
+objects, canvas inside), the scene's <strong>Painter</strong> and a <strong>Drawing Kit Toolbar</strong>. Delete the toolbar to use your own UI;
+the drawing stays.</p>
+<h3 id="a-board-in-your-3d-scene">A board in your 3D scene</h3>
+<p><strong>GameObject &gt; EZPZ Draw &amp; Paint Kit &gt; Drawing Board (World Space)</strong> adds a board where the Scene view looks, facing it,
+plus the scene's Painter and a Drawing Toolbar if there are none. Players draw on it wherever your camera sees it.</p>
+<ul>
+<li>To draw on it together, select it and choose <strong>GameObject &gt; EZPZ Draw &amp; Paint Kit &gt; Make Selected Object Multiplayer</strong>.</li>
+<li>It's an object in the world: the layouts never move it, and the Select tool doesn't work on it (<a href="selection.html">Selection.md</a>).</li>
+</ul>
+<h3 id="where-the-menus-put-things">Where the menus put things</h3>
+<p>The menus put what they add under one top-level <strong>Drawing Kit</strong> object (the Painter, shortcuts, toolbars, Drawing App,
+Event System and Network Bootstrap); move them anywhere. Your painted objects, cameras and network managers stay where
+they are (netcodes need their manager at the top level).</p>
+<h2 id="landscape-portrait-and-narrow-screens">Landscape, portrait and narrow screens</h2>
+<p>The game templates hold one object with a <strong>UI Layout Switcher</strong> and a <em>Landscape Layout</em> and <em>Portrait Layout</em> inside.
+In Play it shows whichever fits the screen shape (try a portrait resolution in the Game view) and hides the other, which
+stays connected. The Portrait Layout is off while editing.</p>
+<p>The tool area's <strong>Scale To Fit Parent</strong> (<strong>Fill Parent Width</strong> on, <strong>Min Width</strong> 1148: room for every tool button,
+Clone's Source included) shrinks it evenly on a narrower screen (a 4:3 tablet, the lobby's middle column) instead of
+pushing tools out of the panel. Put it on your own fixed-size rows of buttons too.</p>
+<h2 id="whats-in-the-box">What's in the box</h2>
+<p>Prefabs are in <code>UI/Prefabs</code> (toolbars, Drawing App, Connect Bar, cursors), <code>UI/Prefabs/Widgets</code> (the pieces),
+<code>UI/Prefabs/Games</code> (the games' shared screens) and each example game's <code>UI</code> folder (its layouts and own widgets, such as
+<code>Examples/Games/GuessTheDrawing/UI</code>).</p>
+<h3 id="layouts-and-bars">Layouts and bars</h3>
+<table>
+<thead>
+<tr>
+<th>Prefab</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drawing Kit Game UI</td>
+<td>The game layout, 1920x1080 landscape; scales to any screen.</td>
+</tr>
+<tr>
+<td>Drawing Kit Game UI (Portrait)</td>
+<td>For phones held upright, 1080x1920: canvas and tools on top, players and chat below.</td>
+</tr>
+<tr>
+<td>Drawing Kit Toolbar</td>
+<td>The Painter's tools along the bottom, with symmetry guides and zoom buttons, see-through over your scene. Make Paintable adds it; delete it to paint without it.</td>
+</tr>
+<tr>
+<td>Drawing Kit Compact Toolbar</td>
+<td>A small strip on a screen edge for painting inside a game. See <a href="#compact-toolbar">Compact Toolbar</a>.</td>
+</tr>
+<tr>
+<td>Drawing Kit Drawing App</td>
+<td>A full-screen drawing app: paper background, a canvas area with paper grain and a frame.</td>
+</tr>
+<tr>
+<td>Drawing Kit Connect Bar</td>
+<td>Host, Join (address or room code), the room code and Leave, top left, for a multiplayer canvas outside a game; shown only when the scene has a network. Make Multiplayer adds it; delete it if your game has its own.</td>
+</tr>
+<tr>
+<td>Drawing Kit Remote Cursors</td>
+<td>The other players' pointers and names on every painted object. Make Multiplayer adds it.</td>
+</tr>
+<tr>
+<td>Drawing Kit Brush Cursor</td>
+<td>The Painter's brush cursor (a child of the Painter). See <a href="#cursors">Cursors</a>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="drawing-tools">Drawing tools</h3>
+<table>
+<thead>
+<tr>
+<th>Widget</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toolbar</td>
+<td>Brush, eraser, fill, gradient, eyedropper, size, undo, redo, clear, save and Paintings. See <a href="#the-toolbar">The Toolbar</a>.</td>
+</tr>
+<tr>
+<td>Palette</td>
+<td>The canvas's palette, following palette changes (such as the host's lobby pick). Every color shows: one line of swatches, or two of smaller ones (<strong>Swatch Size</strong>, <strong>Small Swatch Size</strong>; the Lines grid on its container), scrolling sideways only past that.</td>
+</tr>
+<tr>
+<td>Color Picker</td>
+<td>The current color; opens a color square, hue strip, hex code and recent colors. See <a href="#color-picker">Color picker</a>.</td>
+</tr>
+<tr>
+<td>Shape Picker</td>
+<td>Off (freehand), Line, Rectangle, Ellipse. Hidden when Canvas Paint Rules turn shapes off.</td>
+</tr>
+<tr>
+<td>Symmetry Picker</td>
+<td>Off, left-right, top-bottom, four ways, radial 4/6/8, with faint axis lines only you see (Symmetry Guides). Hidden when symmetry isn't allowed.</td>
+</tr>
+<tr>
+<td>Select Picker</td>
+<td>Box or Free Shape takes the Select tool; Off goes back to the brush. Hidden on 3D objects, where Enable Selection is off, and online without the Selection Permission (<a href="selection.html">Selection.md</a>).</td>
+</tr>
+<tr>
+<td>Selection</td>
+<td>The selection's handles and actions bar; only this player sees it until it's finished (<a href="selection.html">Selection.md</a>).</td>
+</tr>
+<tr>
+<td>Layers</td>
+<td>The painting's layers and the current layer's settings. Hidden where Enable Layers is off; changes grey out without the Layer Permission (<a href="layers.html">Layers.md</a>).</td>
+</tr>
+<tr>
+<td>Sticker Picker</td>
+<td>Stickers by set; picking one takes the Sticker tool. Hidden where Canvas Paint Rules turn Enable Stickers off or the Sticker Library is empty (<a href="stickers.html">Stickers.md</a>).</td>
+</tr>
+<tr>
+<td>Adjust Painting</td>
+<td>Brightness, Contrast, Hue, Saturation, Black &amp; White, Reset and Apply for the whole painting, previewed only on this screen. Apply is one step for everyone (its maker's Undo takes it back). Hidden when Canvas Paint Rules turn Adjust off; greyed out without the Adjust Permission. Code: <code>painter.AdjustPainting(adjustment)</code>, <code>canvas.PreviewAdjustment</code>.</td>
+</tr>
+<tr>
+<td>Pixel Grid</td>
+<td>Lines between a pixel-art canvas's pixels once they're big enough on screen (<strong>Show From Pixel Size</strong>, <strong>Full From Pixel Size</strong>, <strong>Line Color</strong>), only for this player. Toggled with the Zoom Controls or the <code>'</code> key (the Painter's <strong>Show Pixel Grid</strong>).</td>
+</tr>
+<tr>
+<td>Zoom Controls</td>
+<td>− / zoom % / + / Fit in the canvas corner, and the pixel grid toggle on pixel-art canvases. Hidden when the surface's Allow Zoom is off.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-toolbar">The Toolbar</h3>
+<ul>
+<li>Its buttons are the parts in <a href="#your-own-buttons-and-sliders">Your own buttons and sliders</a>, plus a size preview.</li>
+<li>The size slider runs from the Painter's Smallest to its Largest Size: centimeters on an object in the world, pixels on
+  a flat canvas.</li>
+<li>Clear is one press; Undo brings the painting back.</li>
+<li>Save keeps what's being painted in the player's Paintings and shows a green tick (a red cross if it couldn't). <strong>Each
+  Save</strong>: Saves Over Its Painting (the default) or Saves A New Copy. <strong>Show Save Button</strong> hides it.</li>
+<li><strong>Paintings</strong> (top corner; in More on the Compact Toolbar) opens what the player saved. Delete it to leave it out.</li>
+</ul>
+<h3 id="multiplayer">Multiplayer</h3>
+<table>
+<thead>
+<tr>
+<th>Widget</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remote Paint Tools / Remote Paint Tool</td>
+<td>In a game, the other players' tools in the world with their names, from a Paint Tool Sharer. Not a prefab: add it to an object in your scene, with one Tool Look per Paint Tool's Tool Number (the kit's six are in Paint Tools/). See <a href="networking.html">Networking.md</a>.</td>
+</tr>
+<tr>
+<td>Invite Friends</td>
+<td>Opens the room service's invite dialog, such as the Steam overlay; hidden when there's none.</td>
+</tr>
+<tr>
+<td>Room Code</td>
+<td>The online room's code with a Copy button, in the lobby; hidden for games joined by IP address.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="game-screens">Game screens</h3>
+<table>
+<thead>
+<tr>
+<th>Widget</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main Menu Screen</td>
+<td>Title, name, Host, Join, Settings, Quit, "Connecting..." and clear errors. See <a href="#main-menu-and-leaving">Main menu and leaving</a>.</td>
+</tr>
+<tr>
+<td>Settings Popup</td>
+<td>Volume, music, theme, reduce motion, fullscreen and Controls, saved on the device. Opens from the main menu and the lobby.</td>
+</tr>
+<tr>
+<td>Lobby Screen</td>
+<td>Name, players, room settings, <a href="#palette-import">Import Palette</a>, Start for the host, Ready for the others.</td>
+</tr>
+<tr>
+<td>Room Settings</td>
+<td>Built from the game mode. Non-hosts see the values without + and -, under a title saying the host chooses.</td>
+</tr>
+<tr>
+<td>Ready Button</td>
+<td>Toggles the local player's ready flag, with a color and label per state. Hidden for the host.</td>
+</tr>
+<tr>
+<td>Game Action Button</td>
+<td>Start, end, ready or leave. <strong>Require Confirm</strong> asks "Sure?" first (End Game does).</td>
+</tr>
+<tr>
+<td>Player List</td>
+<td>Players, scores, ranks, host and ready badges, state markers, and Kick for the room owner.</td>
+</tr>
+<tr>
+<td>Chat</td>
+<td>Messages and guesses; each kind (player, system, success, hint, private) has its own look.</td>
+</tr>
+<tr>
+<td>Timer</td>
+<td>Seconds left with an emptying ring; turns red and ticks near the end.</td>
+</tr>
+<tr>
+<td>Word Display</td>
+<td>The word for the drawer, the hint (<code>_ _ t</code>) for guessers, the answer at the reveal.</td>
+</tr>
+<tr>
+<td>Prompt Popup</td>
+<td>A question from the game mode to one player, a button per answer (Guess the Drawing's word choice).</td>
+</tr>
+<tr>
+<td>Toast</td>
+<td>Short messages in turn: <code>toast.Show(text, ToastKind.Info)</code>. <strong>Chat Toasts</strong> beside it shows chosen chat announcements ("Alice guessed the word!").</td>
+</tr>
+<tr>
+<td>Dismiss On Paint</td>
+<td>Hides an announcement card (such as the intro) once the player paints or turns the object; clicks pass through. Back on the next phase change if its Show When allows.</td>
+</tr>
+<tr>
+<td>Results Screen</td>
+<td>Winner, top-3 podium (hidden when nobody scored: <strong>Hide When No Scores</strong>), the game's drawings (click to view), Back to Lobby for the host, Leave.</td>
+</tr>
+<tr>
+<td>Results Footer</td>
+<td>"Waiting for the host", then a countdown before the room returns by itself.</td>
+</tr>
+<tr>
+<td>Last Game Screen</td>
+<td>Keeps the results up if the host leaves or the connection drops during them.</td>
+</tr>
+<tr>
+<td>Star Rating / Contest Results</td>
+<td>Object Paint Contest: rate the painting on stage (1 to 5 stars); the podium with pictures of the winning paintings.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="saved-paintings-and-helpers">Saved paintings and helpers</h3>
+<table>
+<thead>
+<tr>
+<th>Widget</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paintings Screen / Button</td>
+<td>What the player saved, in <strong>Pictures</strong> and <strong>Painting Files</strong> tabs. Works offline.</td>
+</tr>
+<tr>
+<td>Painting View Screen / Painting Viewer / Painting View Gestures</td>
+<td>View a work or saved item: turn it in 3D, take pictures, save, download, delete (<a href="saving.html">Saving.md</a>).</td>
+</tr>
+<tr>
+<td>Input Field Select All</td>
+<td>Triple-click selects all of a field's text, focused or not. On generated fields already; add it to your own.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-it-fits-together">How it fits together</h2>
+<p><strong>Drawing Kit UI</strong> on a layout's root holds the theme and UI sounds. Widgets take the painted object and brush from the
+scene's <strong>Painter</strong> and never touch the netcode: they listen to kit events and send requests, and the server decides.
+Game widgets (<strong>Game UI Element</strong>) bind to the scene's Game Session's client when this player hosts or joins, so they
+work in any UI.</p>
+<h3 id="where-a-drawing-sits">Where a drawing sits</h3>
+<p>A layout's root lists the named boxes a drawing can go in (<strong>Canvas Boxes</strong>: <em>Game Screen</em>, <em>Lobby</em>, Object Paint's
+<em>Show Area</em>), the same names in landscape and portrait. For your own layout, add Canvas Boxes to its root and list its
+boxes.</p>
+<ul>
+<li>The scene's <strong>Canvas Placer</strong> is the only thing that puts canvases in boxes: a flat drawing is moved in and fitted, a
+  3D object framed by the orbit camera. The game asks by name: <code>placer.Place(canvas, "Lobby", this)</code>,
+  <code>placer.Remove(canvas, this)</code>.</li>
+<li>In the example games, the <strong>Game Canvas Director</strong> (UI root) picks the box: the lobby's, a phase's own (a stage) or
+  the game's. The Drawing App keeps its drawing in its Canvas Area box and needs neither. Boards in the world are never
+  moved.</li>
+<li><code>[CanvasBoxName]</code> on your own string field gives a dropdown of the scene's boxes.</li>
+<li><code>Painter.Instance.MoveTo(canvas)</code> makes the tools act on another canvas (for example the local player's own).</li>
+</ul>
+<h3 id="show-when">Show When</h3>
+<p><strong>Show When</strong> shows an object only while its conditions match: <strong>Canvas Role</strong> (anyone, can draw, can't draw) plus any
+condition component on the object. Games add <strong>Show When In Game</strong> (joined, lobby or game, phases, host or spectator);
+yours implements <code>IShowCondition</code> (<code>bool Matches()</code>). It hides through a Canvas Group, so hidden objects keep running.</p>
+<h3 id="no-code-buttons-and-texts">No-code buttons and texts</h3>
+<ul>
+<li><strong>Game Action Button</strong> asks the server to start or end the game, toggle ready, or send your game mode a custom message.</li>
+<li><strong>State Text</strong> fills a text from game values: <code>Round {round} of {rounds}</code>, <code>{winner} wins!</code>,
+  <code>{player:drawer} is drawing</code>, <code>{room:drawTime}</code>, <code>{private:word}</code>, <code>{phase}</code>, <code>{me}</code>, <code>{players}</code>.</li>
+</ul>
+<h2 id="pop-up-menus">Pop-up menus</h2>
+<p>Shapes, Select, Symmetry, Brushes, the color picker, Adjust Painting, Stickers and Layers open one at a time, above the
+toolbar, kept on screen (a panel past an edge slides back in: <strong>Screen Margin</strong> on its Popup Keeper).</p>
+<p>A press outside closes them: on the painting it paints nothing; on a button the button works at once. They also close
+while the mouse is locked (a first-person game looking around) and on <code>Painter.CloseMenus()</code>.</p>
+<h2 id="compact-toolbar">Compact Toolbar</h2>
+<p>A small strip of tools on a screen edge, for painting inside a game: by default Brush, Color, Size, Eraser, Undo and More.
+<strong>GameObject &gt; EZPZ Draw &amp; Paint Kit &gt; Add Drawing Toolbar</strong> asks <strong>Full</strong> or <strong>Compact</strong>. To switch one you have, use its
+Drawing Kit UI's ⋮ menu: <strong>Switch To Compact Toolbar (Draw &amp; Paint Kit)</strong> or <strong>Switch To Full Toolbar (Draw &amp; Paint
+Kit)</strong> (one Undo switches back). It runs the full toolbar's widgets, so everything works the same.</p>
+<h3 id="settings">Settings</h3>
+<p>On the <strong>Compact Toolbar</strong> component:</p>
+<ul>
+<li><strong>Landscape Edge</strong> (Left by default) and <strong>Portrait Edge</strong> (Bottom by default): Left, Right, Bottom or Top. It moves
+  when a phone turns or a window changes shape, upright on Left or Right. Portrait is what the scene's UI Layout Switcher
+  says (its Portrait Below Aspect), or taller than wide without one. Code: <code>LandscapeEdge</code>, <code>PortraitEdge</code>, <code>Edge</code> (the
+  one it's on now).</li>
+<li><strong>Along Edge</strong> (0 = start, 0.5 = middle, 1 = end) and <strong>Edge Margin</strong>, for both edges.</li>
+<li><strong>Pinned Tools</strong>: the strip's tools, in order; the rest are in <strong>More</strong>, a grid <strong>More Columns</strong> across. Code:
+  <code>PinnedTools</code> (rearranges at once in Play).</li>
+<li><strong>Show When</strong>: <strong>Always</strong>, or <strong>Only When Painting Is Possible</strong> (the default): while the player points at or paints
+  something they may paint, while one of its menus is open or the pointer is over it, and for <strong>Linger</strong> seconds after.
+  With the Painter's Aim at Screen Center, that's while the crosshair is on a paintable object.</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> On touch screens there's no pointing without a touch, so a game for phones usually wants <strong>Always</strong>.</p>
+</blockquote>
+<h3 id="tools-and-menus">Tools and menus</h3>
+<ul>
+<li><strong>Brush</strong> is also the way back from the eraser or fill, so it hides only when the player has one brush and the object
+  takes no other tool (a spray can that only sprays).</li>
+<li>A tool the brush's object doesn't take is dimmed; one no painted object in the scene takes is hidden. More hides when
+  empty and closes when a tool in it is picked.</li>
+<li>Menus open away from the edge, a menu inside another (Shapes in More, the color picker in Color) beside it. The
+  Compact Toolbar sets each pop-up's <strong>Opens Toward</strong> (on its Popup Keeper: As Built, Above, Below, Right, Left) from
+  its edge.</li>
+</ul>
+<h2 id="cursors">Cursors</h2>
+<h3 id="brush-cursor">Brush Cursor</h3>
+<p>The Painter's <strong>Brush Cursor</strong> (one per scene) shows where and how big you'll paint, only while you may draw (<strong>Only
+When Can Draw</strong>), and hides the system pointer over the canvas (<strong>Hide System Cursor</strong>). Its shape is the next stamp:
+the tip at its size and turn (a roller's bar, a round brush's circle).</p>
+<ul>
+<li>A long tip turns with the stroke, as the paint does.</li>
+<li>Brushes that turn or scatter stamps at random (Crayon, Charcoal, Confetti, Stipple) show everywhere the next stamp can
+  land.</li>
+<li>A spray (a brush with Sprays, such as the Airbrush) shows a soft light on the patch it paints, on every object it
+  reaches.</li>
+<li>White for the eraser, a marker for fill and the eyedropper, a crosshair for Select (move arrows over the selection).</li>
+</ul>
+<h3 id="cursor-look">Cursor Look</h3>
+<p>Every cursor takes the theme's <strong>Cursor Look</strong>: <strong>Light Color</strong>, <strong>Use Paint Color</strong> (how much the paint tints it),
+<strong>Brightness</strong>, <strong>Rim Color</strong> (alpha = rim strength, 0 for none), <strong>Rim Width</strong> (screen pixels) and <strong>Edge Softness</strong>.
+Each built-in theme has its own (<code>UI/Themes/Cursor Looks</code>); a theme you make starts with the default's. The Brush Cursor
+follows the player's picked theme.</p>
+<h3 id="remote-cursors">Remote Cursors</h3>
+<p><strong>Remote Cursors</strong> shows the other players' pointers and names. <strong>Drawing Kit Network Settings</strong> (Syncing) sets <strong>Share
+Cursors</strong>, <strong>Cursors Only From Drawers</strong> (on by default, so guessers don't wave at the drawer) and <strong>Cursor Send Rate</strong>.
+Cursors follow the canvas's Visibility, so a hidden drawing never shows one. Widget options: names, only while drawing,
+smoothing, player colors.</p>
+<h3 id="where-cursors-show">Where cursors show</h3>
+<p>Both cursors work on UI drawings and on objects in the world, the Drawing Board included. On a 3D object the other
+players' cursors are drawn flat on screen, hidden while on its far side. Touch screens have no hover: the pointer counts
+only while pressed (<strong>Cursor On Phones</strong> on the Painter, under Advanced, changes it).</p>
+<h2 id="color-picker">Color picker</h2>
+<p>Click the current color (left of the palette) to open it. Picks act like palette clicks and switch from the eraser back
+to the brush. Where the gradient is allowed, a small circle on its corner shows the second color (where gradients end):
+click it to swap the two. When the canvas allows only palette colors, <strong>When Color Locked</strong> hides the button (<strong>Hide
+Button</strong>) or snaps every pick to the nearest palette color (<strong>Snap To Palette</strong>).</p>
+<h2 id="main-menu-and-leaving">Main menu and leaving</h2>
+<ul>
+<li><strong>Main Menu</strong> works with any netcode through the network hub: <code>Host()</code>, <code>Join(address)</code>, <code>Leave()</code>, and hides Mirror's
+  debug HUD. The address is an IP address or host name (empty = <code>localhost</code>), or the room code on netcodes that use them.</li>
+<li>The title is the Main Menu's <strong>Title</strong>, or else the game mode's <strong>Game Title</strong> (empty = the mode's name).</li>
+<li><strong>Leave</strong> (lobby and top bar) goes back to the menu. Players sent back see why (the host left, removed them or
+  crashed); every message is in the Main Menu's <strong>Text</strong> fields or comes from the hub.</li>
+<li>Quit hides itself in browsers and on phones.</li>
+</ul>
+<h2 id="turn-summary-podium-and-gallery">Turn summary, podium and gallery</h2>
+<ul>
+<li><strong>Turn Summary</strong> shows the word, the drawer, and everyone's points and rank changes between turns, from the scores at
+  the <strong>Turn Start Phases</strong> to the <strong>Summary Phases</strong>. Rank changes hide when everyone started tied (the first turn).</li>
+<li><strong>Podium</strong> ranks by score; ties share a rank.</li>
+<li><strong>Drawing Gallery</strong> captures the canvas shortly after a <strong>Capture Phase</strong> starts (so the last strokes arrive), keeps up
+  to <strong>Max Drawings</strong> and empties when a new game starts. Choosing one opens the <strong>Painting View Screen</strong> (<a href="saving.html">Saving.md</a>).</li>
+<li>The defaults match Guess the Drawing (phases <code>choose</code> / <code>reveal</code>, keys <code>word</code> / <code>drawer</code>); other modes set theirs in
+  the inspector.</li>
+</ul>
+<h2 id="doodling-in-the-lobby">Doodling in the lobby</h2>
+<p>While players wait, the canvas and tools move to the lobby's doodle area (middle column in landscape, under the players
+in portrait), and back when the game starts. It needs <strong>Drawing In Lobby</strong> on the game mode settings; otherwise the area
+says "The game starts soon...". The <strong>Game Canvas Director</strong>'s <strong>Lobby Box</strong> and <strong>Game Box</strong> say where the canvas goes.</p>
+<h2 id="palette-import">Palette import</h2>
+<p>In the lobby, <strong>Import Palette</strong> opens the importer:</p>
+<ol>
+<li>Paste hex codes (<code>#FF8800 #2299FF ...</code>, separated by lines, spaces or commas), a GIMP <code>.gpl</code> or a JASC <code>.pal</code>
+   palette. Or type a Lospec palette name (<code>pico-8</code>, <code>endesga-32</code>, or a lospec.com
+   link) and press <strong>Get from Lospec</strong>.</li>
+<li>Name it (optional; Lospec names, <code>.gpl</code> names and recent palettes fill it in).</li>
+<li><strong>Use Palette</strong> switches everyone's canvas to it.</li>
+</ol>
+<p><strong>Copy Current</strong> copies the palette in use as hex codes. Imports are remembered on the device (<strong>Recent</strong>). Who may
+import, and how many colors, are game mode settings (<a href="gamemodes.html"><code>GameModes.md</code></a>, <em>Palettes</em>); the button shows only for players who may.</p>
+<blockquote>
+<p><strong>Note:</strong> In WebGL builds the browser may block Lospec downloads and clipboard pasting; players can type or paste the
+hex codes into the box instead (see <a href="troubleshooting.html">Troubleshooting.md</a>).</p>
+</blockquote>
+<h2 id="how-to-play">How to play</h2>
+<p>The <strong>How To Play</strong> popup pages through the game mode's <strong>How To Play</strong> steps (empty = the mode's own; Guess the
+Drawing has four). It opens from <strong>How to Play</strong> on the main menu, the <strong>?</strong> in the lobby, and by itself the first time a
+player reaches the lobby (<strong>Show How To Play First Time</strong>; remembered per game in PlayerPrefs
+<code>EZPZ.DrawingKit.HowToPlaySeen.&lt;Game Title&gt;</code>).</p>
+<h2 id="typing-on-phones">Typing on phones</h2>
+<p><strong>Typing Preview</strong> (on both layouts) shows the focused text box's text and caret in a bar at the top while you type on a
+touch device (the on-screen keyboard covers the bottom). <strong>Show On Desktop</strong> shows it with a physical keyboard too.</p>
+<h2 id="themes-music-and-reskinning">Themes, music and reskinning</h2>
+<h3 id="the-games-theme">The game's theme</h3>
+<p>Pick it in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>, Settings, <strong>Theme</strong>. Every kit UI takes it: toolbars and their
+windows, both cursors, the Connect Bar, the games' screens and your own UI with a Drawing Kit UI. It's kept in
+<code>Assets/My Drawing Kit/Resources/My Themes</code> (made on the first change), so updating the kit keeps it. A Drawing Kit UI
+with <strong>Theme From: Its Own</strong> keeps its own (<code>drawingKitUI.SetTheme(theme)</code>; back with <code>UseGameTheme()</code>).</p>
+<h3 id="players-pick-a-theme">Players pick a theme</h3>
+<p>Players pick from the list in My Themes (the kit's nine by default) in Settings; their pick is saved on the device and
+wins over the game's theme. The games have it. In your own scene:</p>
+<ol>
+<li>Drag <strong>Settings Popup</strong> (<code>UI/Prefabs/Widgets</code>) into the toolbar's Canvas.</li>
+<li>Add a button (<a href="#your-own-buttons-and-sliders">UI Button</a>); in its <strong>On Click</strong>, pick the Settings Popup and
+   <strong>SettingsPopupUI &gt; Open</strong>.</li>
+</ol>
+<p>Code: <code>UIThemeLibrary.Select(theme)</code>, or your own list with <code>UIThemeLibrary.SetActive(library)</code>. With fewer than two
+themes the Settings row hides.</p>
+<h3 id="built-in-themes">Built-in themes</h3>
+<p><strong>Sketchbook</strong> is the default (the theme library's <strong>Default Theme</strong>, <code>UI/Resources/DrawingKitThemes</code>). All are in
+<code>UI/Themes</code> and use Phosphor icons, Kenney sounds and ambientCG paper. Sketchbook, <strong>Kraft</strong> and <strong>Dark</strong> use Fredoka
+(headings) and Nunito (body); the others bring their own fonts and shapes (sets in <code>UI/Sprites</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Theme</th>
+<th>Look</th>
+<th>Fonts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chalkboard</strong></td>
+<td>Slate, chalk, handwriting</td>
+<td>Cabin Sketch, Patrick Hand</td>
+</tr>
+<tr>
+<td><strong>Arcade</strong></td>
+<td>Dark grid, pixel corners and letters</td>
+<td>Press Start 2P, Pixelify Sans</td>
+</tr>
+<tr>
+<td><strong>Comic</strong></td>
+<td>Halftone yellow, black borders, drop shadows</td>
+<td>Bangers, Comic Neue</td>
+</tr>
+<tr>
+<td><strong>Blueprint</strong></td>
+<td>White lines on deep blue, a fine grid</td>
+<td>Architects Daughter, Share Tech</td>
+</tr>
+<tr>
+<td><strong>Neon</strong></td>
+<td>Pink tubes on a dark brick wall</td>
+<td>Audiowide, Chakra Petch</td>
+</tr>
+<tr>
+<td><strong>Watercolor</strong></td>
+<td>Soft washes on cold-press paper</td>
+<td>Caveat Brush, Mali</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note:</strong> A kit update replaces the built-in themes. Make My Copy before editing one.</p>
+</blockquote>
+<h3 id="your-own-theme">Your own theme</h3>
+<p>Select the game's theme (the Manager's Theme field shows it), press <strong>Make My Copy</strong> and edit the copy; it replaces the
+original as the game's theme and in the players' list. Or make a new one (<strong>Create &gt; EZPZ Draw &amp; Paint Kit &gt; UI Theme</strong>)
+and pick it in the Manager.</p>
+<ul>
+<li><strong>Contrast:</strong> keep text readable on its backgrounds: Text on Panel / Panel Alt / Background, On Primary on Primary /
+  Danger / Success / Warning (toasts and buttons).</li>
+<li><strong>Shapes:</strong> 9-slice Panel, Button and Input sprites (border in the Sprite Editor); Circle and Ring are drawn as-is.
+  <strong>Pixels Per Unit Multiplier</strong> sizes the corners.</li>
+<li><strong>Icons:</strong> an empty icon slot shows the button's text label. See <a href="#adding-icons">Adding icons</a>.</li>
+<li><strong>Paper:</strong> <strong>Background Texture</strong> tiles behind the screens (times <strong>Background Tint</strong>). <strong>Canvas Paper</strong> multiplies
+  its texture over the canvas: white takes the paper's color and grain, black stays (strength = <strong>Canvas Paper Tint</strong>
+  alpha). Look only: drawing, fill and eyedropper are unchanged, and each player can use another theme. Empty = plain
+  colors.</li>
+</ul>
+<h3 id="your-own-ui-in-the-games-look">Your own UI in the game's look</h3>
+<ol>
+<li>Add <strong>Drawing Kit UI</strong> to your Canvas (Add Component &gt; EZPZ Draw &amp; Paint Kit &gt; UI).</li>
+<li>Add <strong>Themed Image</strong>, <strong>Themed Text</strong>, <strong>Themed Icon</strong> or <strong>Themed Selectable</strong> to its parts; each names a theme slot
+   (Panel, Primary, Text...).</li>
+<li>Add <strong>Themed Padding</strong> to a layout group on a framed Themed Image (or a stretched text area inside one), and turn on
+   <strong>Light Edge</strong> for bars and rows of controls.</li>
+</ol>
+<h3 id="edges-and-padding">Edges and padding</h3>
+<ul>
+<li><strong>Colored Edges:</strong> shapes are white sprites tinted by the theme, so lines can only be darker than the inside. With
+  Colored Edges on, a theme draws the black parts in its <strong>Edge Material</strong>'s <strong>Edge Color</strong>, so edges can be lighter
+  (Blueprint's white lines, <code>UI/Themes/Blueprint Edges.mat</code>; Neon's glow, <code>Neon Edges.mat</code>). Change the color on the
+  material. Your own: shapes with white insides and black lines, a material with <code>UI/Shaders/UI Edge.shader</code>, Colored
+  Edges on. An image with a material of your own keeps it.</li>
+<li><strong>Edge Padding:</strong> for shapes with drawn edges (Neon's tubes, Comic's borders), how far in from the outline the edge
+  is drawn, in pixels (0 for none). <strong>Themed Padding</strong> adds it inside framed panels and text fields, so content keeps
+  the same room from the edge in every theme, after a theme switch too. Fixed-height rows get it left and right only; a
+  button label's margins never take more than 40% of the button.</li>
+<li><strong>Light edges:</strong> <strong>Control Edge Scale</strong> thins buttons' and fields' edges (0.5 = half). <strong>Light Edge</strong> on a Themed
+  Image does the same for a bar, row or card of controls or short text (top bars, zoom controls, the tool area, results
+  cards). Edge Padding follows.</li>
+</ul>
+<h3 id="text-that-has-to-fit">Text that has to fit</h3>
+<p><strong>Fit On One Line</strong> (Themed Text; on for button labels) shrinks text instead of wrapping, down to <strong>Min Fit Scale</strong> of
+the theme size. <strong>Shrink To Fit</strong> shrinks wrapping text (setting names). Names and painting titles still too long end in
+"...".</p>
+<h3 id="sounds-and-music">Sounds and music</h3>
+<p>Sounds are theme slots (Kenney sounds in the built-in themes; empty = silent); <strong>Mute</strong> is on Drawing Kit UI. <strong>Game
+Sounds</strong> plays one when a phase starts: draw plays Turn Start, reveal plays Reveal, results plays Game Over.</p>
+<p>A <strong>Music Player</strong> on each game layout plays a <strong>Music Set</strong> (<code>Settings/Games/Drawing Kit Music</code>): cues for the Menu (not
+connected), Lobby, Game and chosen phases (Results by default), each with any number of crossfaded tracks. Only one
+Music Player plays at a time.</p>
+<ul>
+<li>Replace the kit's CC0 tracks from OpenGameArt (credited in <code>Third-Party Notices.txt</code>) any time; Rebuild only fills
+  the set while every cue is empty.</li>
+<li>Set music files to <strong>Load Type = Streaming</strong>. Players set <strong>Music</strong> volume in Settings.</li>
+<li>Code: <code>MusicPlayer.Current.SetMusicSet(set)</code>, <code>PlayOverride(cue)</code> / <code>ClearOverride()</code>.</li>
+</ul>
+<h3 id="changing-a-layout">Changing a layout</h3>
+<p>Copy the prefab to your own folder first (a kit update replaces the kit's prefabs), then open it and move things. What
+your scenes change on a kit prefab's parts (pinned tools, a widget's setting) survives an update while the part keeps its
+name and place. To move tools without copying a layout, see
+<a href="#your-own-layout-from-the-widget-prefabs">Your own layout from the widget prefabs</a>.</p>
+<h3 id="adding-icons">Adding icons</h3>
+<ol>
+<li>Get icons you may ship (for example a CC0 pack): transparent PNGs, white or black (the theme tints them with its text
+   colors).</li>
+<li>In their import settings: <strong>Texture Type = Sprite (2D and UI)</strong>, <strong>Mesh Type = Full Rect</strong>, <strong>Generate Mip Maps =
+   off</strong> (under Advanced), Apply.</li>
+<li>Drag each sprite into its slot on the UI Theme (Brush, Eraser, Fill, Undo...).</li>
+<li>Optional: a Sprite Atlas (<strong>Create &gt; 2D &gt; Sprite Atlas</strong>) batches draw calls.</li>
+</ol>
+<h2 id="motion">Motion</h2>
+<p>Small built-in animations. Players turn them off with <strong>Reduce motion</strong> in Settings; code with
+<code>UIMotion.Allowed = false</code>.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>How</th>
+<th>Set with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Screens (main menu, lobby, results)</td>
+<td>Fade and pop in</td>
+<td><strong>Pop Scale</strong> on their Show When (0 = no pop)</td>
+</tr>
+<tr>
+<td>Toasts</td>
+<td>Slide down as they fade in</td>
+<td><strong>Slide Distance</strong> on Toast</td>
+</tr>
+<tr>
+<td>Timer label</td>
+<td>Pulses each tick in the warning seconds</td>
+<td><strong>Pulse Scale</strong> on Timer</td>
+</tr>
+<tr>
+<td>Scores</td>
+<td>Count up and pop when they rise</td>
+<td><strong>Animate Score</strong> on the Player List's row</td>
+</tr>
+<tr>
+<td>Podium places</td>
+<td>Pop in third, second, first</td>
+<td><strong>Pop Delay</strong> on each place, <strong>Pop In Phase</strong> on Podium</td>
+</tr>
+<tr>
+<td>Celebration (Canvas Area)</td>
+<td>Confetti on a right guess</td>
+<td>Pieces, speed, gravity, colors; <code>Burst()</code> for your own moments</td>
+</tr>
+</tbody>
+</table>
+<h2 id="configuring-the-widgets">Configuring the widgets</h2>
+<ul>
+<li><strong>Player List</strong>: sort order (join order / score in game / always score) and spectators. <strong>State Markers</strong>: a label,
+  icon and color per player state number your mode sets (Guess the Drawing: 1 = guessed, 2 = drawing). <strong>Show Kick</strong>
+  gives the room owner Kick on other rows (the game mode's <strong>Allow Kick</strong> must be on too); the row's Kick Text, Kick
+  Confirm Text and Kick Confirm Seconds set the two-click confirm.</li>
+<li><strong>Word Display</strong>: which state keys it reads (hint, word, length, drawer), titles, hidden phases.</li>
+<li><strong>Chat</strong>: max lines, keep focus after sending, each kind's look, name color and separator.</li>
+<li><strong>Room Settings</strong>: built from the game mode's <code>BuildRoomSettings</code>; numbers with a large range step by 5 or 10.
+  <strong>Hidden Keys</strong> hides keys you show elsewhere.</li>
+</ul>
+<h2 id="your-own-layout-from-the-widget-prefabs">Your own layout from the widget prefabs</h2>
+<p>Build a layout from the widget prefabs instead of copying a generated one. They stay prefabs, so kit updates keep
+reaching them while your placement and settings stay.</p>
+<ol>
+<li><strong>GameObject &gt; UI &gt; Canvas.</strong> On its Canvas Scaler, set <strong>Scale With Screen Size</strong> (1920x1080 suits the widgets).</li>
+<li><strong>Add Component &gt; EZPZ Draw &amp; Paint Kit &gt; UI &gt; Drawing Kit UI</strong> on the Canvas (a theme under <strong>Theme</strong>, or the
+   default).</li>
+<li>Drag widgets from <code>UI/Prefabs/Widgets</code> onto it and place each with its Rect Transform: <strong>Palette</strong>, <strong>Brush
+   Picker</strong>, <strong>Color Picker</strong>, <strong>Zoom Controls</strong>, <strong>Toast</strong>, <strong>Layers</strong>, the <strong>Toolbar</strong> (the tool buttons). Each picker
+   is a button plus the window it opens.</li>
+<li>Don't unpack them; change settings on your instance.</li>
+<li>Delete the Drawing Toolbar <strong>Make Paintable</strong> added if you don't want it; painting works without it.</li>
+</ol>
+<p>For a phone, put the widgets under a full-screen object with <strong>Safe Area</strong>, and <strong>Scale To Fit Parent</strong> on rows of
+buttons that must fit a narrow screen.</p>
+<h2 id="your-own-buttons-and-sliders">Your own buttons and sliders</h2>
+<h3 id="a-button-in-the-kits-look">A button in the kit's look</h3>
+<p>Select where it goes (a row of the Drawing Kit Toolbar, or your own Canvas) and use
+<strong>GameObject &gt; EZPZ Draw &amp; Paint Kit &gt; UI Button</strong>. It follows the theme, the player's pick included. For your own icon,
+add a child <strong>Image</strong> with your sprite and a <strong>Themed Image</strong> with <strong>Color: Text</strong> and <strong>Sprite: None</strong>; the theme tints
+it.</p>
+<h3 id="making-it-drive-the-kit">Making it drive the kit</h3>
+<p>That button, or a plain Unity button or slider (<strong>GameObject &gt; UI &gt; Button</strong>, <strong>Slider</strong>, in Unity's look), drives the kit
+with one component from <strong>Add Component &gt; EZPZ Draw &amp; Paint Kit &gt; UI</strong>. Each finds the scene's Painter: nothing to drag
+in, no code, and no Drawing Kit UI above them.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Action Button</strong></td>
+<td>Undo, Redo, Clear or Swap Colors; greys out while it can't act. On a Repeat Button, holding Undo or Redo keeps stepping when the Painter's Repeat Undo While Held is on.</td>
+</tr>
+<tr>
+<td><strong>Tool Button</strong></td>
+<td>A tool from its list (Eraser, Fill, Eyedropper...); greys out where the brush's object doesn't take it.</td>
+</tr>
+<tr>
+<td><strong>Brush Button</strong></td>
+<td>A brush from the Brush Library's list. A brush's name is its id: renamed, it's still found (<a href="brushes.html">Brushes.md</a>).</td>
+</tr>
+<tr>
+<td><strong>Color Button</strong></td>
+<td>A place in the palette the player sees (0 is the first); shows that color.</td>
+</tr>
+<tr>
+<td><strong>Size Slider</strong></td>
+<td>The brush size over the Painter's range there (centimeters in the world, pixels on a flat canvas); follows keys and the wheel.</td>
+</tr>
+<tr>
+<td><strong>Opacity Slider</strong></td>
+<td>How see-through new strokes are.</td>
+</tr>
+</tbody>
+</table>
+<p>Tool, Brush and Color Buttons have a <strong>Selected Indicator</strong>: an object of yours (a frame) shown while theirs is the
+player's.</p>
+<h3 id="wiring-the-painter-by-hand">Wiring the Painter by hand</h3>
+<p>The Painter's methods return nothing, so a button's On Click lists them: press <strong>+</strong>, drag in the object with the
+<strong>Painter</strong> (Drawing Kit Painter, under the scene's Drawing Kit) and pick <strong>Painter &gt; Undo</strong>. Code:
+<code>Painter.Instance.Undo()</code>, <code>SetTool(DrawTool.Eraser)</code>, <code>SetBrush("Oil")</code>; to ask first,
+<code>Painter.Instance.CurrentCanvas.CanUndo</code> and <code>IsBrushAllowed("Oil")</code>.</p>
+<h2 id="your-own-widgets">Your own widgets</h2>
+<p>For a widget about the drawing (the canvas, the theme), derive from <code>DrawingKitUIElement</code> and override <code>OnCanvasBound</code> /
+<code>OnCanvasUnbound</code>. For a game widget (players, phases, chat), derive from <code>GameUIElement</code>, which adds the game client:</p>
+<pre><code class="language-csharp">using EZPZ.DrawingKit.Games;
+using TMPro;
+using UnityEngine;
+
+public class DrawerBanner : GameUIElement
+{
+    [SerializeField] private TMP_Text label;
+
+    protected override void OnClientBound(GameClient client)
+    {
+        client.OnStateChanged += HandleStateChanged;
+    }
+
+    protected override void OnClientUnbound(GameClient client)
+    {
+        client.OnStateChanged -= HandleStateChanged;
+    }
+
+    private void HandleStateChanged(string key)
+    {
+        PlayerInfo drawer = Client.GetPlayer(Client.State.GetInt(&quot;drawer&quot;, -1));
+        label.text = drawer != null ? drawer.Name + &quot; is drawing&quot; : string.Empty;
+    }
+}
+</code></pre>
+<p>Put it anywhere below a UI root with Drawing Kit UI. The widgets' pure logic (<code>WordDisplayModel</code>, <code>PlayerListModel</code>,
+<code>StateTextFormatter</code>, <code>ChatFormatter</code>) is public too.</p>
+<h2 id="controls-changing-keys">Controls (changing keys)</h2>
+<p><strong>Settings</strong> has a <strong>Controls</strong> tab (desktop only, when the scene has a Canvas Shortcuts component): every shortcut with
+its key, <strong>Change</strong> and <strong>Reset</strong>, and <strong>Reset all</strong>. Press <strong>Change</strong>, then the new key (Ctrl, Shift or Alt allowed);
+Esc cancels.</p>
+<ul>
+<li>Plain 1-9 stay the quick color keys and can't be picked.</li>
+<li>A key another shortcut uses <strong>swaps</strong>: that shortcut gets the old key (the note says so). The pan key takes plain
+  keys only; given a combo, it's left without a key.</li>
+<li>Changes are saved on the device (PlayerPrefs <code>EZPZ.DrawingKit.Shortcuts</code>) and win over the component's keys. <strong>Allow
+  Player Keys</strong> off on Canvas Shortcuts keeps your keys fixed (the list only shows them).</li>
+<li><strong>Hidden Commands</strong> hides shortcuts your game doesn't use. Names and messages are <code>shortcut.*</code> in UI Strings.</li>
+<li>With the Input System, a changed key is read directly; the inspector bindings (or your Input Actions asset) are the
+  defaults. A default that isn't a plain key or one-modifier combo shows its binding text: changing it works, but swaps
+  can't see it.</li>
+<li>Code: <code>CanvasShortcutsBase.Active</code> has <code>AssignKey</code>, <code>ResetKey</code>, <code>ResetAllKeys</code>, <code>GetKeyLabel</code> and <code>BeginKeyChange</code>;
+  call <code>ReloadKeys()</code> after changing bindings from code.</li>
+</ul>
+<h2 id="text-and-translation">Text and translation</h2>
+<p>Every text players see is in a <strong>UI Strings</strong> asset, one per owner, found in any <code>Resources/DrawingKitStrings</code> folder.
+Delete the game templates and their texts go too.</p>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Holds</th>
+<th>Folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drawing Kit Strings</td>
+<td>the drawing tools: toolbar, pickers, shortcuts, saving pictures</td>
+<td><code>UI/Resources/DrawingKitStrings</code></td>
+</tr>
+<tr>
+<td>Multiplayer Strings</td>
+<td>connecting, hosting, online rooms, the Host / Join bar</td>
+<td><code>UI/Resources/DrawingKitStrings</code></td>
+</tr>
+<tr>
+<td>Game Strings</td>
+<td>shared by the games: main menu, lobby, players, chat, results</td>
+<td><code>UI/Resources/DrawingKitStrings</code></td>
+</tr>
+<tr>
+<td>Guess the Drawing / Object Paint Contest / Picture Stack Strings</td>
+<td>each game's own texts</td>
+<td><code>Examples/Games/&lt;game&gt;/Resources/DrawingKitStrings</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="keys">Keys</h3>
+<ul>
+<li>A text's key is <code>section.name</code> (for example <code>player.you</code>), used by code and String Keys. The inspector folds the
+  sections (<code>player</code>, <code>connection</code>, one per screen...) and has a search box.</li>
+<li><strong>Fixed labels</strong> (buttons, titles) have a <strong>String Key</strong>: the prefab's name is the section, the label the name
+  (section <code>Main Menu Screen</code>, name <code>Host Button</code>).</li>
+<li><strong>Widget texts</strong> (suffixes like "(you)", formats, status messages) are defined in code by their owner: <code>UITexts</code>
+  (tools), <code>ConnectionTexts</code> (multiplayer), <code>GameTexts</code> (game framework) and each game's own list.</li>
+<li><strong>Game messages</strong> ("Alice guessed the word!") are sent as a key plus values; each player's game words them in their
+  own language, so players can play together in different languages. A key nobody has shows the server's English.</li>
+<li><strong>Room setting labels</strong> are <code>room.&lt;setting key&gt;</code> (for example <code>room.rounds</code>): shared ones in Game Strings, a game's
+  own in its asset.</li>
+</ul>
+<h3 id="rewording-and-placeholders">Rewording and placeholders</h3>
+<p>Edit the text in its asset; edits apply the next time you enter Play mode (or call <code>UIStrings.Refresh()</code>).
+<code>{0}</code>, <code>{1}</code>... are filled with values; keep the same ones as the kit's English, in any order (<code>{1} von {0}</code> is fine).
+The inspector marks a line that loses or adds one, and the Language inspector counts them per asset; in the game such a
+text shows the English, with one Console warning. A stray <code>{</code> shows as written.</p>
+<blockquote>
+<p><strong>Note:</strong> A kit update replaces these assets, and your wording with them: keep a note of what you changed.</p>
+</blockquote>
+<h3 id="another-language">Another language</h3>
+<ol>
+<li>Make a <strong>Language</strong> asset (<strong>Create &gt; EZPZ Draw &amp; Paint Kit &gt; Language</strong>): its name as players see it, and its device
+   language.</li>
+<li>Duplicate the UI Strings assets to translate, set their <strong>Language</strong> and translate.</li>
+<li>Keep them in a <code>Resources/DrawingKitStrings</code> folder (one elsewhere says so, with a <strong>Move It There</strong> button).</li>
+</ol>
+<p>Players whose device uses that language start in it. Switch with <code>UIStrings.SetLanguage(language)</code> (null = English);
+<code>UIStrings.GetLanguages</code> lists every language with texts, for a menu. Missing or empty texts show the English. A
+Language's inspector lists its UI Strings assets and their text counts.</p>
+<h3 id="your-own-texts">Your own texts</h3>
+<p>In a UI Strings asset's inspector, <strong>Add A Text</strong> with a section and a name, then use <code>section.name</code> as the key of a
+String Key or a <code>KitTextDefinition</code>. Your own asset works too (<strong>Create &gt; EZPZ Draw &amp; Paint Kit &gt; UI Strings</strong>, in a
+<code>Resources/DrawingKitStrings</code> folder).</p>
+<p>Not in UI Strings: how-to-play pages and word lists are game content (write them in your language on the game mode
+settings and word lists), and palette file parsing errors are in English.</p>
+<h2 id="credits">Credits</h2>
+<p>Every third-party font, icon, sticker, sound, texture, model and music track is listed with its source and license in
+<code>Third-Party Notices.txt</code> at the kit's root, with the full license texts. Keep the license files when you ship.</p>
+<h2 id="getting-the-kits-prefabs-back">Getting the kit's prefabs back</h2>
+<p>If a kit UI prefab was deleted or changed by mistake, reimport the kit (<strong>Window &gt; Package Manager</strong>, My Assets,
+<strong>Import</strong>). Your scenes keep their links, and your own copies are untouched.</p>
+<h2 id="not-in-this-version-yet">Not in this version yet</h2>
+<ul>
+<li>Palette import from image files, and a file picker (the importer reads pasted text and Lospec).</li>
+<li>Color-blind palettes of the kit's own. Make one: a Color Palette asset of colors that stay apart (<a href="brushes.html">Brushes.md</a>).</li>
+<li>A text size setting. Each theme sets its sizes: a copy with bigger ones works.</li>
+</ul>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CanvasShortcutsBase - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Input/CanvasShortcutsBase.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html" aria-current="page">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-painting-core.html">Painting core</a></p>
+<article>
+<h1 id="canvasshortcutsbase">CanvasShortcutsBase</h1>
+<p><em>class</em> in <code>Runtime/Input/CanvasShortcutsBase.cs</code></p>
+<p>Shared logic for keyboard shortcuts. <code>CanvasShortcuts</code> (Input System) and <code>LegacyCanvasShortcuts</code> (Input Manager) only differ in how keys are read. Players can change the keys (Settings → Controls); their changes are saved on the device and win over the component's keys. Call <code>Execute</code> or <code>SelectQuickColor</code> from your own scripts or UI too.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>const string PrefsKey</code></td>
+<td>The PlayerPrefs key the player's changed keys are saved under on the device.</td>
+</tr>
+<tr>
+<td><code>event Action OnShortcutsChanged</code></td>
+<td>Raised when keys change (a player's change, a reset, or another shortcuts component).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;ShortcutAssignResult&gt; OnKeyChangeFinished</code></td>
+<td>Raised when a key change finishes, is refused, or is cancelled.</td>
+</tr>
+<tr>
+<td><code>CanvasShortcutsBase Active</code></td>
+<td>The shortcuts component enabled most recently (the one the Controls list edits).</td>
+</tr>
+<tr>
+<td><code>bool AllowPlayerKeys</code></td>
+<td>Let players change keys (Settings → Controls) and use the keys they saved on this device.</td>
+</tr>
+<tr>
+<td><code>bool IsCapturing</code></td>
+<td>Waiting for the player to press the new key of <code>CapturingCommand</code>.</td>
+</tr>
+<tr>
+<td><code>CanvasCommand CapturingCommand</code></td>
+<td>The command whose new key it's waiting for (while <code>IsCapturing</code>).</td>
+</tr>
+<tr>
+<td><code>bool HasChanges</code></td>
+<td>True when the player changed any key.</td>
+</tr>
+<tr>
+<td><code>void Execute(CanvasCommand command)</code></td>
+<td>Runs a command through the scene's Painter: brush keys change the player's brush; undo, redo, clear and zoom act on the object the brush is on. Does nothing while the Painter is off or missing.</td>
+</tr>
+<tr>
+<td><code>void SelectQuickColor(int paletteIndex)</code></td>
+<td>Picks a color from the palette of the object the brush is on, by position, for the player's brush.</td>
+</tr>
+<tr>
+<td><code>bool TryGetKey(CanvasCommand command, out KeyCombo combo)</code></td>
+<td>The key in effect for a command (the player's, else the component's).</td>
+</tr>
+<tr>
+<td><code>string GetKeyLabel(CanvasCommand command)</code></td>
+<td>The key as players see it ("Ctrl+Z"); empty when the command has no key.</td>
+</tr>
+<tr>
+<td><code>bool IsChanged(CanvasCommand command)</code></td>
+<td>The player changed this command's key.</td>
+</tr>
+<tr>
+<td><code>void BeginKeyChange(CanvasCommand command)</code></td>
+<td>Waits for the next key press and gives it to this command (Esc cancels).</td>
+</tr>
+<tr>
+<td><code>void CancelKeyChange()</code></td>
+<td>Stops waiting for a new key and keeps the old one. Raises OnKeyChangeFinished, marked Cancelled.</td>
+</tr>
+<tr>
+<td><code>ShortcutAssignResult AssignKey(CanvasCommand command, KeyCombo combo)</code></td>
+<td>Gives a command a key from code, swapping with a shortcut already on it. Saved on the device.</td>
+</tr>
+<tr>
+<td><code>void ResetKey(CanvasCommand command)</code></td>
+<td>Back to the component's key for this command.</td>
+</tr>
+<tr>
+<td><code>void ResetAllKeys()</code></td>
+<td>Back to the component's keys for every command. Saved on the device.</td>
+</tr>
+<tr>
+<td><code>void ReloadKeys()</code></td>
+<td>Rereads the component's keys and the player's saved changes (call after changing bindings from code).</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

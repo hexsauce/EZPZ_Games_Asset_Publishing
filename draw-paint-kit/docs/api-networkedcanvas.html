@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetworkedCanvas - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Multiplayer/NetworkedCanvas.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html" aria-current="page">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-multiplayer.html">Multiplayer</a></p>
+<article>
+<h1 id="networkedcanvas">NetworkedCanvas</h1>
+<p><em>class</em> in <code>Runtime/Multiplayer/NetworkedCanvas.cs</code></p>
+<p>Marks a <code>DrawCanvas</code> as multiplayer. Netcode-agnostic: it has no networking components of its own. Whichever netcode hub is running finds it by its Canvas Id and syncs it, so the same scene works with any supported netcode. With no network running, the canvas simply works offline. On an object your netcode spawns (a car per player, say), it goes online once the object is spawned, under its network id, and the object's owner owns the canvas. One your own code makes needs the same Canvas Id on every machine.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>event Action&lt;CanvasServer&gt; OnServerStarted</code></td>
+<td>Fired on the server when this canvas starts serving. Hook up game logic here.</td>
+</tr>
+<tr>
+<td><code>event Action OnServerStopped</code></td>
+<td>Raised on the server after this canvas stopped serving.</td>
+</tr>
+<tr>
+<td><code>event Action OnServerReady</code></td>
+<td>The server started on this machine (saving: a saved shared painting can be loaded now).</td>
+</tr>
+<tr>
+<td><code>event Action OnServerClosing</code></td>
+<td>The server is about to stop on this machine (saving: the last chance to save the shared painting).</td>
+</tr>
+<tr>
+<td><code>event Action OnSharedPaintingChanged</code></td>
+<td>The shared painting changed on the server (a stroke, undo, redo, clear or load).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;CanvasClient&gt; OnClientStarted</code></td>
+<td>Fired on each client when this canvas starts syncing. Hook up UI here.</td>
+</tr>
+<tr>
+<td><code>event Action OnClientStopped</code></td>
+<td>Raised on each client after this canvas stopped syncing.</td>
+</tr>
+<tr>
+<td><code>DrawCanvas Canvas</code></td>
+<td>The canvas this component shares.</td>
+</tr>
+<tr>
+<td><code>IdSource IdFrom</code></td>
+<td>Where its id comes from, the same on every machine: worked out for you (the network id of an object your netcode spawns, or its place in the scene), or this id.</td>
+</tr>
+<tr>
+<td><code>CanvasPermissions Permissions</code></td>
+<td>Who may paint, clear, undo and see. The starting values; while hosting, a change here applies at once (on a player's machine it does nothing: only the host decides). Game modes also change them on the server (SetSoleDrawer...).</td>
+</tr>
+<tr>
+<td><code>bool KeepWhatsPainted</code></td>
+<td>When this machine starts hosting, what's already painted here becomes the shared painting. Off: hosting starts blank.</td>
+</tr>
+<tr>
+<td><code>bool ScriptDecidesToo</code></td>
+<td>True when a Canvas Permission Policy of your own decides per player too.</td>
+</tr>
+<tr>
+<td><code>string CanvasId</code></td>
+<td>The id shared by every machine. Change it with <code>SetCanvasId</code>.</td>
+</tr>
+<tr>
+<td><code>int NetId</code></td>
+<td>The 32-bit id sent over the network.</td>
+</tr>
+<tr>
+<td><code>CanvasServer Server</code></td>
+<td>Server-side logic for this canvas, or null when not hosting.</td>
+</tr>
+<tr>
+<td><code>CanvasClient Client</code></td>
+<td>Client-side sync for this canvas, or null when not connected.</td>
+</tr>
+<tr>
+<td><code>bool IsOnline</code></td>
+<td>True while this canvas syncs on this machine, as the server, a client or both.</td>
+</tr>
+<tr>
+<td><code>bool IsServer</code></td>
+<td>True while this machine runs the server for this canvas (a host, or a dedicated server).</td>
+</tr>
+<tr>
+<td><code>string SceneId</code></td>
+<td>The id the editor stamped from this object's place in its scene file. Empty for a canvas made while playing.</td>
+</tr>
+<tr>
+<td><code>void SetCanvasId(string value)</code></td>
+<td>Changes the id every machine knows this canvas by. Online, it starts again under the new id, like a canvas that just appeared.</td>
+</tr>
+<tr>
+<td><code>void StartServer(ICanvasServerTransport transport)</code></td>
+<td>Called by a netcode hub when this machine is the server (or host).</td>
+</tr>
+<tr>
+<td><code>void StopServer()</code></td>
+<td>Called by a netcode hub when this machine stops being the server; raises OnServerClosing, then OnServerStopped.</td>
+</tr>
+<tr>
+<td><code>void GetSharedStrokes(List&lt;Stroke&gt; results)</code></td>
+<td>The server's strokes, oldest first. Empty unless this machine runs the server.</td>
+</tr>
+<tr>
+<td><code>void LoadShared(IList&lt;Stroke&gt; strokes, bool hostMayUndo)</code></td>
+<td>On the server: the shared painting becomes these strokes for everyone, pinned (see CanvasServer.LoadStrokes).</td>
+</tr>
+<tr>
+<td><code>void StartClient(ICanvasClientTransport transport)</code></td>
+<td>Called by a netcode hub when this machine is connected as a client (or host).</td>
+</tr>
+<tr>
+<td><code>void StopClient()</code></td>
+<td>Called by a netcode hub when this machine stops being a client; the canvas works offline again and OnClientStopped is raised.</td>
+</tr>
+<tr>
+<td><code>void SetPermissionPolicy(CanvasPermissionPolicy policy)</code></td>
+<td>Swaps the custom rules at runtime (applies on the server). Pass null to use only the rules.</td>
+</tr>
+<tr>
+<td><code>bool SetSceneId(string id)</code></td>
+<td>For the editor: sets the scene id (from Unity's own id for this object). True if it changed.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

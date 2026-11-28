@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrushPreset - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Core/BrushPreset.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html" aria-current="page">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-painting-core.html">Painting core</a></p>
+<article>
+<h1 id="brushpreset">BrushPreset</h1>
+<p><em>class</em> in <code>Runtime/Core/BrushPreset.cs</code></p>
+<p>One drawing tool's feel: pencil, marker, spray, charcoal... A brush is a stamp (round or a tip texture) placed along the stroke, with flow, opacity, scatter, paper grain and pen pressure on top. Every setting is data, so new media are new brushes in the Brush Library. Strokes refer to brushes by their place in the library: every player must have the same library (same build), like palettes and background textures. Saves store a brush by these property names, so renaming one breaks old saves: keep a name, or read the old one in DrawingSave.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>const float PlainHardness</code></td>
+<td>A round stroke's hardness when it has no brush (the classic round brush, the plain eraser).</td>
+</tr>
+<tr>
+<td><code>string Name</code></td>
+<td>The brush's id, shown on its button. Settings, saved paintings and other players find the brush by it.</td>
+</tr>
+<tr>
+<td><code>string[] FormerNames</code></td>
+<td>Names the brush had before: whatever still uses one finds this brush (the Brush Library's IndexOf).</td>
+</tr>
+<tr>
+<td><code>Sprite Icon</code></td>
+<td>Optional icon for the brush button.</td>
+</tr>
+<tr>
+<td><code>BrushGroup Group</code></td>
+<td>The Brush Picker's tab it shows in.</td>
+</tr>
+<tr>
+<td><code>bool HiddenFromPickers</code></td>
+<td>True if brush pickers leave this brush out; tools, hits and painted objects still use it by name.</td>
+</tr>
+<tr>
+<td><code>BrushTip Tip</code></td>
+<td>The stamp shape: one the kit generates, or Custom for your own.</td>
+</tr>
+<tr>
+<td><code>Texture2D TipTexture</code></td>
+<td>Your own stamp shape (white on transparent, or a grayscale mask).</td>
+</tr>
+<tr>
+<td><code>float Hardness</code></td>
+<td>Edge softness of the Round tip: 1 = hard, 0 = very soft.</td>
+</tr>
+<tr>
+<td><code>float Spacing</code></td>
+<td>Gap between stamps as a fraction of the brush size; 0 = the canvas's Stamp Spacing.</td>
+</tr>
+<tr>
+<td><code>BrushRotation Rotation</code></td>
+<td>How the stamp turns: never, randomly, along the stroke, or always to the same Angle.</td>
+</tr>
+<tr>
+<td><code>float Angle</code></td>
+<td>The stamp's angle in degrees, with Rotation: Fixed.</td>
+</tr>
+<tr>
+<td><code>BrushBlend Blend</code></td>
+<td>How the paint mixes with what's there: Normal covers it, Glow adds light, Multiply darkens it like a highlighter.</td>
+</tr>
+<tr>
+<td><code>float Pickup</code></td>
+<td>How much of each stamp's color comes from the paint under the brush, dragged along (0-1; 1 = smudge).</td>
+</tr>
+<tr>
+<td><code>PickupMode PickupMode</code></td>
+<td>With Paint Pickup: Smudge drags the paint from where the brush just was; Wet Mix carries paint that takes on a little of every color it passes over (oil).</td>
+</tr>
+<tr>
+<td><code>BrushEffect Effect</code></td>
+<td>What the brush does to the paint under it (None: it paints its color).</td>
+</tr>
+<tr>
+<td><code>float EffectStrength</code></td>
+<td>How much one stroke of an effect brush changes what's under it, 0-1 (Blur: how far it reaches).</td>
+</tr>
+<tr>
+<td><code>bool ReadsCanvas</code></td>
+<td>True if each stamp reads the canvas under the brush first (paint pickup and the effects): stamped in order, flat canvases only.</td>
+</tr>
+<tr>
+<td><code>float WetEdges</code></td>
+<td>How strongly paint gathers at the stroke's rim (watercolor), 0-1. Only on strokes painted on their own layer.</td>
+</tr>
+<tr>
+<td><code>float ColorJitter</code></td>
+<td>How far each stamp's color strays from the stroke's (0-1). Only on brushes that stamp straight on (Build Up, full Opacity).</td>
+</tr>
+<tr>
+<td><code>float Opacity</code></td>
+<td>How opaque the finished stroke is.</td>
+</tr>
+<tr>
+<td><code>float Flow</code></td>
+<td>How much each stamp deposits (low flow with Build Up paints like an airbrush).</td>
+</tr>
+<tr>
+<td><code>bool BuildUp</code></td>
+<td>Paint builds up where stamps overlap (airbrush, spray); off, a stroke is even and never darker where it crosses itself (marker).</td>
+</tr>
+<tr>
+<td><code>int StampsPerStep</code></td>
+<td>Stamps placed at each step (spray uses many).</td>
+</tr>
+<tr>
+<td><code>float PositionJitter</code></td>
+<td>How far stamps jump from the line, as a fraction of the brush size (after pen pressure).</td>
+</tr>
+<tr>
+<td><code>float SizeJitter</code></td>
+<td>Random stamp size: 0 = always full size, 1 = anywhere from tiny to full.</td>
+</tr>
+<tr>
+<td><code>float StampScale</code></td>
+<td>Stamp size as a fraction of the brush size (spray dots are small).</td>
+</tr>
+<tr>
+<td><code>float BuildUpRate</code></td>
+<td>Stamps per second that keep landing while the brush is held, like a spray can, until solid; 0 = only while moving (needs Build Up).</td>
+</tr>
+<tr>
+<td><code>int BuildUpStamps</code></td>
+<td>Stamps placed each time Build Up Rate fires.</td>
+</tr>
+<tr>
+<td><code>BrushGrain Grain</code></td>
+<td>The paper grain: none, one the kit generates, or Custom for your own.</td>
+</tr>
+<tr>
+<td><code>Texture2D GrainTexture</code></td>
+<td>Your own paper grain (grayscale, tiles).</td>
+</tr>
+<tr>
+<td><code>float GrainStrength</code></td>
+<td>How much the paper's grain shows: 0 = none, 1 = paint only lands on the raised bits.</td>
+</tr>
+<tr>
+<td><code>float GrainScale</code></td>
+<td>Size of one grain tile in canvas pixels.</td>
+</tr>
+<tr>
+<td><code>BrushPattern Pattern</code></td>
+<td>Paint lands in a pattern (stripes, dots, hearts...), the kit's or Custom; fills with this brush use it too.</td>
+</tr>
+<tr>
+<td><code>Texture2D PatternTexture</code></td>
+<td>Your own tiling pattern, read from the red channel: white where paint lands, black where it doesn't.</td>
+</tr>
+<tr>
+<td><code>float PatternScale</code></td>
+<td>Size of one pattern tile in canvas pixels.</td>
+</tr>
+<tr>
+<td><code>bool HasPattern</code></td>
+<td>True if paint lands in a pattern (a Custom pattern needs its Pattern Texture).</td>
+</tr>
+<tr>
+<td><code>float PressureToSize</code></td>
+<td>How much pressure changes the width: 0 = not at all, 1 = from nothing to full size.</td>
+</tr>
+<tr>
+<td><code>float PressureToFlow</code></td>
+<td>How much pressure changes how much paint lands: 0 = not at all, 1 = from nothing to full flow.</td>
+</tr>
+<tr>
+<td><code>float Smoothing</code></td>
+<td>Steadies the line before it's sent, so everyone sees the same line; 0 = raw input.</td>
+</tr>
+<tr>
+<td><code>float CoreSize</code></td>
+<td>A stamp on the line itself each step, under the scattered ones, this big as a part of the brush size (a spray's body); 0 = none.</td>
+</tr>
+<tr>
+<td><code>bool StampsVary</code></td>
+<td>True when its stamps differ from step to step (its tip turned at random, scattered, a core under them): its cursor shows everywhere they can land (<code>ReachPictures</code>), as no cursor can know the next one's turn or place.</td>
+</tr>
+<tr>
+<td><code>float ReachShare</code></td>
+<td>How wide one step's paint can reach, as a share of the brush's size: its stamps' scale and scatter, or its core. A tip picture turned at random reaches out to its square's corners, about 1.4 times as far.</td>
+</tr>
+<tr>
+<td><code>float ScatterToCenter</code></td>
+<td>Where scattered stamps gather: 0 = evenly over the brush, 1 = mostly in the middle.</td>
+</tr>
+<tr>
+<td><code>bool Sprays</code></td>
+<td>A spray can: with the Painter's Pressure From Distance and a nozzle, its paint leaves the nozzle as a cone (see the Painter).</td>
+</tr>
+<tr>
+<td><code>float Specks</code></td>
+<td>For a spray: how many of its scattered stamps (the fine specks round its body) land, 0-1.</td>
+</tr>
+<tr>
+<td><code>bool ShapesTheEraser</code></td>
+<td>When this brush erases, the eraser takes its shape (tip, softness, spray, sizes) instead of the plain round one.</td>
+</tr>
+<tr>
+<td><code>bool RunsOut</code></td>
+<td>True if the brush runs out of paint along a stroke (see <code>DrynessAt</code>).</td>
+</tr>
+<tr>
+<td><code>float LastsFor</code></td>
+<td>How far a stroke goes before the brush is dry, in brush widths (with <code>RunsOut</code>).</td>
+</tr>
+<tr>
+<td><code>float SolidFor</code></td>
+<td>The share of <code>LastsFor</code> the brush paints solid before its paint starts to break up (0-0.95).</td>
+</tr>
+<tr>
+<td><code>bool SpreadThinsPaint</code></td>
+<td>True when a brush shrunk by pressure paints more solidly and a bigger one fainter (a spray can).</td>
+</tr>
+<tr>
+<td><code>bool UsesPressure</code></td>
+<td>True if strokes need pen pressure stored per point.</td>
+</tr>
+<tr>
+<td><code>bool UsesLayer</code></td>
+<td>True if strokes are painted on their own layer first (see-through, even or textured strokes).</td>
+</tr>
+<tr>
+<td><code>bool WaitsForDirection</code></td>
+<td>True if its print waits for the stroke's line: a long tip turned with the stroke (a roller, a flat brush or nib, your own tip with Follow Stroke), whose first print would otherwise lie the wrong way across the start. A stroke started with a Start Line (the Painter's, as its cursor shows it) prints at once; one without prints once it moves. Round tips (bristles, chalk) print at once.</td>
+</tr>
+<tr>
+<td><code>bool KeepsPainting</code></td>
+<td>True if paint keeps landing while the brush is held still (Build Up with a Build Up Rate, like a spray can).</td>
+</tr>
+<tr>
+<td><code>int ScatteredOf(int count)</code></td>
+<td>How many scattered stamps land of this many (Stamps Per Step or Build Up Stamps): all, or a spray's share of them (Specks).</td>
+</tr>
+<tr>
+<td><code>Texture2D TipPicture()</code></td>
+<td>The picture its stamps take their shape from: its own Custom tip, the kit's for its Tip, or null for a round tip.</td>
+</tr>
+<tr>
+<td><code>float AngleAlong(float direction)</code></td>
+<td>How its stamps are turned (radians) where the stroke goes this way (radians, in canvas pixels): with the stroke, at its fixed Angle, or not at all. A Random turn is each stamp's own (the renderer's).</td>
+</tr>
+<tr>
+<td><code>BrushPreset UsedBy(DrawTool tool, BrushPreset preset)</code></td>
+<td>The brush a stroke with this tool paints with: the brush for the brush tool and shapes, and for the eraser only a brush that shapes it (null: the plain round eraser, or a tool without a brush).</td>
+</tr>
+<tr>
+<td><code>float DrynessAt(float widthsTravelled)</code></td>
+<td>How dry the brush is this far into a stroke (in brush widths): 0 = full of paint, 1 = dry, nothing left to paint. Always 0 for a brush that doesn't run out.</td>
+</tr>
+<tr>
+<td><code>float FlowAt(float pressure)</code></td>
+<td>How much paint each stamp lays at this pressure (0-1): Flow, with Pressure To Flow, and with Spread Thins Paint, the same paint over the stamp's area after Pressure To Size (half the size, four times the paint, up to solid).</td>
+</tr>
+<tr>
+<td><code>float ReachAt(float pressure)</code></td>
+<td>How wide this brush's paint lands at this pressure, as a fraction of the brush size: its stamps (Stamp Scale) and how far they scatter each way (Position Jitter), or its Core Size if wider, all shrunk by Pressure To Size. A brush cursor or a spray's mist sized by this covers what the brush paints.</td>
+</tr>
+<tr>
+<td><code>BrushPreset Clone()</code></td>
+<td>A copy of every setting (to change one without changing the library's brush).</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

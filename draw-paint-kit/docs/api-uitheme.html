@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UITheme - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/UI/Theme/UITheme.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html" aria-current="page">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-ready-made-ui.html">Ready-made UI</a></p>
+<article>
+<h1 id="uitheme">UITheme</h1>
+<p><em>class</em> in <code>Runtime/UI/Theme/UITheme.cs</code></p>
+<p>Every visual value the UI kit uses: colors, fonts, sprites, icons and sounds. UI components only name a slot (for example "Panel" or "Primary"), so a whole game can be reskinned by editing or swapping this asset. Assign it on the Drawing Kit UI root; components without one use the default theme from Resources.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>const string EdgeShaderName</code></td>
+<td>The kit's shader for theme shapes with colored edges (UI/Shaders/UI Edge.shader).</td>
+</tr>
+<tr>
+<td><code>UITheme Default</code></td>
+<td>The theme library's Default Theme (the kit's library is in Resources), or built-in values if there's none.</td>
+</tr>
+<tr>
+<td><code>string DisplayName</code></td>
+<td>The name players see in the Theme choice.</td>
+</tr>
+<tr>
+<td><code>bool ShowLabelsWithIcons</code></td>
+<td>Keeps text labels on buttons that have an icon (the default prefabs draw both in one spot, so give buttons room first).</td>
+</tr>
+<tr>
+<td><code>float ControlEdgeScale</code></td>
+<td>How thick buttons' and fields' drawn edges are next to panels' (1 = the same).</td>
+</tr>
+<tr>
+<td><code>RectOffset EdgePadding</code></td>
+<td>How far in this theme's drawn shape edges reach on each side, in pixels; Themed Padding keeps content clear of them.</td>
+</tr>
+<tr>
+<td><code>float PixelsPerUnitMultiplier</code></td>
+<td>Scales the corner size of sliced sprites (higher is smaller corners).</td>
+</tr>
+<tr>
+<td><code>Material ShapeMaterial</code></td>
+<td>The material theme shapes draw with: the Edge Material with Colored Edges on, else null (Unity's default).</td>
+</tr>
+<tr>
+<td><code>Color HighlightedTint</code></td>
+<td>Color multiplier while hovering a button.</td>
+</tr>
+<tr>
+<td><code>Color PressedTint</code></td>
+<td>Color multiplier while pressing a button.</td>
+</tr>
+<tr>
+<td><code>Color DisabledTint</code></td>
+<td>Color multiplier for buttons that can't be used right now.</td>
+</tr>
+<tr>
+<td><code>float TintFadeDuration</code></td>
+<td>Seconds a control takes to fade between its normal, hover, pressed and disabled tints.</td>
+</tr>
+<tr>
+<td><code>float SoundVolume</code></td>
+<td>How loud the theme's sounds play, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>CursorLook CursorLook</code></td>
+<td>How the brush cursor looks while this theme shows (the kit's own look for a theme made in code).</td>
+</tr>
+<tr>
+<td><code>bool IsControl(ThemeSprite slot)</code></td>
+<td>True for the shapes drawn as controls (buttons, fields), whose edges are Control Edge Scale as thick.</td>
+</tr>
+<tr>
+<td><code>float PixelsPerUnitMultiplierFor(bool lightEdge)</code></td>
+<td>The sliced sprite scale: a light edge (controls, bars, cells) draws thinner (see Control Edge Scale).</td>
+</tr>
+<tr>
+<td><code>RectOffset EdgePaddingFor(bool lightEdge)</code></td>
+<td>How far in a shape's drawn edge reaches on each side, in pixels: a light edge's is thinner.</td>
+</tr>
+<tr>
+<td><code>Color GetColor(ThemeColor slot)</code></td>
+<td>The theme's color for this slot.</td>
+</tr>
+<tr>
+<td><code>string GetColorHex(ThemeColor slot)</code></td>
+<td>The color as "RRGGBB", for TextMeshPro rich text tags.</td>
+</tr>
+<tr>
+<td><code>Sprite GetSprite(ThemeSprite slot)</code></td>
+<td>The theme's shape for this slot (panels, buttons), or null for none.</td>
+</tr>
+<tr>
+<td><code>Sprite GetIcon(ThemeIcon slot)</code></td>
+<td>The theme's icon for this slot, or null for none (the label shows instead).</td>
+</tr>
+<tr>
+<td><code>Texture2D GetTexture(ThemeTexture slot)</code></td>
+<td>The texture for a slot, or null for a plain color.</td>
+</tr>
+<tr>
+<td><code>Color GetTextureTint(ThemeTexture slot)</code></td>
+<td>The color a texture slot is multiplied by (alpha = strength).</td>
+</tr>
+<tr>
+<td><code>float GetTextureTileSize(ThemeTexture slot)</code></td>
+<td>Size of one tile in UI units.</td>
+</tr>
+<tr>
+<td><code>float GetFontSize(ThemeFontSize slot)</code></td>
+<td>The theme's font size for this slot.</td>
+</tr>
+<tr>
+<td><code>TMP_FontAsset GetFont(bool heading)</code></td>
+<td>The font to use, or null for the TextMeshPro default.</td>
+</tr>
+<tr>
+<td><code>AudioClip GetSound(ThemeSound slot)</code></td>
+<td>The theme's sound for this slot, or null for silence.</td>
+</tr>
+<tr>
+<td><code>void SetShapeSprites(Sprite roundedRect, Sprite roundedOutline, Sprite filledCircle, Sprite circleRing)</code></td>
+<td>Used by the UI prefab builder to fill in the generated shape sprites.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

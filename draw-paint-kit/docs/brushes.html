@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brushes - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="Every drawing tool&#x27;s feel is a brush; new media are new brushes, no code. The kit ships 37 brushes. Splat and Jet are hidden from pickers, so pickers show 35.">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html" aria-current="page">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Painting</p>
+<article>
+<h1 id="brushes">Brushes</h1><section class="videos"><h2>Watch</h2><div><a class="video" href="../tutorials/#own-brush"><img src="../tutorials/thumbs/10.jpg" alt="" loading="lazy" width="1280" height="720"><span>How do I make my own brush?</span></a><a class="video" href="../tutorials/#choose-tools"><img src="../tutorials/thumbs/11.jpg" alt="" loading="lazy" width="1280" height="720"><span>Can I choose which tools players get?</span></a></div></section><nav class="on-page"><h2>On this page</h2><ul><li><a href="#picking-a-brush">Picking a brush</a></li><li><a href="#who-owns-what">Who owns what</a></li><li><a href="#how-a-brush-works">How a brush works</a></li><li><a href="#opacity-slider-and-eyedropper">Opacity slider and eyedropper</a></li><li><a href="#making-your-own-medium">Making your own medium</a></li><li><a href="#a-brushs-name-is-its-id">A brush's name is its id</a></li><li><a href="#shapes">Shapes</a></li><li><a href="#gradient">Gradient</a></li><li><a href="#symmetry">Symmetry</a></li><li><a href="#zoom-and-pan">Zoom and pan</a></li><li><a href="#multiplayer">Multiplayer</a></li><li><a href="#cost">Cost</a></li><li><a href="#pixel-art">Pixel art</a></li><li><a href="#clone">Clone</a></li><li><a href="#not-in-this-version">Not in this version</a></li></ul></nav>
+<p>Every drawing tool's feel is a <strong>brush</strong>; new media are new brushes, no code. The kit ships 37 brushes. <strong>Splat</strong> and <strong>Jet</strong> are hidden from pickers, so pickers show 35.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Brushes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drawing</td>
+<td><strong>Brush</strong> (the classic round), <strong>Pencil</strong>, <strong>Marker</strong>, <strong>Highlighter</strong>, <strong>Ink</strong>, <strong>Calligraphy</strong>, <strong>Glow</strong></td>
+</tr>
+<tr>
+<td>Dry Media</td>
+<td><strong>Charcoal</strong>, <strong>Crayon</strong>, <strong>Pastel</strong></td>
+</tr>
+<tr>
+<td>Paint</td>
+<td><strong>Watercolor</strong>, <strong>Oil</strong>, <strong>Dry Brush</strong>, <strong>Bristle</strong>, <strong>Flat Brush</strong>, <strong>Roller</strong>, <strong>Sponge</strong>, <strong>Smudge</strong></td>
+</tr>
+<tr>
+<td>Spray</td>
+<td><strong>Spray</strong>, <strong>Airbrush</strong>, <strong>Splatter</strong>, <strong>Stipple</strong>, <strong>Confetti</strong></td>
+</tr>
+<tr>
+<td>Patterns</td>
+<td><strong>Stripes</strong>, <strong>Dots</strong>, <strong>Checks</strong>, <strong>Hearts</strong>, <strong>Stars</strong>, <strong>Bricks</strong></td>
+</tr>
+<tr>
+<td>Effects</td>
+<td><strong>Blur</strong>, <strong>Clone</strong>, <strong>Lighten</strong>, <strong>Darken</strong>, <strong>Desaturate</strong>, <strong>Saturate</strong></td>
+</tr>
+<tr>
+<td>For tools and hits</td>
+<td><strong>Splat</strong>, <strong>Jet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Airbrush</strong> is also the spray can's brush, a real can on 3D objects with the Painter's <strong>Pressure From Distance</strong> (<a href="#pen-pressure">Pen Pressure</a>). <strong>Splat</strong> is what a Hit Painter's splats paint with (<a href="hits.html">Hits.md</a>), and <strong>Jet</strong>, a pressure washer's water, shapes the eraser (<a href="#as-an-eraser">As An Eraser</a>).</p>
+<h2 id="picking-a-brush">Picking a brush</h2>
+<p>Players pick one with the <strong>Brush Picker</strong> next to the palette: a tab per group (a brush's <strong>Group</strong> setting), then a grid previewing what each brush paints, drawn with the brush itself (set a brush's <strong>Icon</strong> to show your own picture instead).</p>
+<p>Picking a brush also switches to the brush tool, except from the fill tool: then the next fill uses that brush's <a href="#pattern">Pattern</a>.</p>
+<p>A brush with <strong>Hidden From Pickers</strong> never shows there: it's a shape only a tool or a hit paints with (on their own, Jet and Splat paint a plain round line). Painted objects still take them, and Paint Tools and Hit Painters use them by name.</p>
+<h2 id="who-owns-what">Who owns what</h2>
+<p>Brushes live in Brush Libraries, the player's brush on the <strong>Painter</strong>, each object's rules in its <strong>Canvas Paint Rules</strong>; nothing is copied between objects.</p>
+<h3 id="the-brushes">The brushes</h3>
+<p>The kit's Brush Library (<code>Settings/Resources/DrawingKitBrushes</code>) and yours, <strong>My Brushes</strong> (<code>Assets/My Drawing Kit/Resources/My Brushes</code>), make one list shared by all painted objects and players. A kit update replaces the kit's file, never yours (<a href="#making-your-own-medium">Making your own medium</a>).</p>
+<h3 id="the-painter-the-players-brush">The Painter: the player's brush</h3>
+<p>The <strong>Painter</strong> holds the tool, color, size, brush and symmetry the player is using now. The toolbar, your UI and your code all change this one brush.</p>
+<ul>
+<li><strong>Starting Brush</strong>, <strong>Starting Tool</strong>, <strong>Starting Color</strong>, <strong>Starting Size:</strong> what the player starts with.</li>
+<li><strong>Brushes:</strong> Every Brush, or Only These with a list: the brushes the player may pick (log messages call it Brushes Allowed). In code: <code>painter.Brushes.OnlyThese(new[] { "Pencil", "Spray" })</code> or <code>painter.Brushes.EveryBrush()</code>.</li>
+<li><strong>Palette:</strong> the colors the player picks from (the kit's Party by default).</li>
+</ul>
+<h3 id="brush-sizes">Brush sizes</h3>
+<p>Sizes are the Painter's alone; no object changes them, and a Paint Tool in hand brings its own.</p>
+<ul>
+<li><strong>Smallest</strong> and <strong>Largest Size In World:</strong> centimeters, the same on every object.</li>
+<li><strong>Smallest</strong> and <strong>Largest Size On Screen:</strong> pixels, on flat canvases.</li>
+<li><strong>Size Step:</strong> how much one press of [ or ] (or a Paint Tool's Bigger and Smaller) changes the size. It's a share (1.15: 15% a step), so a step feels the same on a 1 cm brush and a 20 cm one.</li>
+</ul>
+<h3 id="a-painted-objects-rules">A painted object's rules</h3>
+<ul>
+<li><strong>Tools:</strong> which tools work, and whether symmetry is allowed.</li>
+<li><strong>Colors:</strong> The Player's, or Its Own (a palette offered while it's painted, which can be Locked to Palette).</li>
+<li><strong>Brushes:</strong> Every Brush, or Only These (for example only the Spray on a wall).</li>
+</ul>
+<p>Each stroke is painted as the object allows (the color snapped to a locked palette, its first allowed brush in place of one it doesn't take), without changing the player's own choice.</p>
+<p>Each game template has its own Canvas Paint Rules (for example <strong>Guess the Drawing Canvas Paint Rules</strong>), so changing one game's never changes another's.</p>
+<h2 id="how-a-brush-works">How a brush works</h2>
+<p>A stroke is a row of <strong>stamps</strong> along the line. A brush's settings decide what each stamp is and how its paint lands.</p>
+<h3 id="stamp">Stamp</h3>
+<ul>
+<li><strong>Tip:</strong> the stamp's shape, generated by the kit or your own:<ul>
+<li><strong>Round</strong>, with <strong>Hardness</strong> (the only setting for a brush's edge), <strong>Chalk</strong>, <strong>Bristle</strong>.</li>
+<li><strong>Flat:</strong> an oval nib for calligraphy and chisel markers.</li>
+<li><strong>Splat:</strong> a blot with droplets.</li>
+<li><strong>Roller:</strong> thin along the stroke and long across it; with Rotation Follow The Stroke it lies across the way it rolls.</li>
+<li><strong>Flat Bristle:</strong> a flat brush's bar of bristle streaks, likewise across the stroke.</li>
+<li><strong>Custom:</strong> your own <strong>Tip Texture</strong> (white with alpha, or a grayscale mask).</li>
+</ul>
+</li>
+<li><strong>Spacing:</strong> the space between stamps.</li>
+<li><strong>Rotation:</strong> none, random, follow the stroke, or <strong>Fixed</strong> at an <strong>Angle</strong> (a calligraphy nib at 45 degrees).</li>
+</ul>
+<p>A tip that follows the stroke eases round turns, so a shaky hand doesn't swing it. A long tip (Roller, Flat or Custom) prints at once when pressed. The cursor shows the tip's turn and, with a random turn or <strong>Position Jitter</strong>, everywhere the next stamp can land.</p>
+<h3 id="paint">Paint</h3>
+<ul>
+<li><strong>Opacity:</strong> of the finished stroke.</li>
+<li><strong>Flow:</strong> the paint per stamp.</li>
+<li><strong>Build Up:</strong> on, paint piles up where stamps overlap (airbrush, spray). Off, a stroke is even and never darker where it crosses itself (marker); a second stroke on top still darkens.</li>
+<li><strong>Blend:</strong> <strong>Normal</strong> covers what's there, <strong>Glow</strong> adds light (neon on a dark canvas), <strong>Multiply</strong> darkens it like a real highlighter, so black lines stay black.</li>
+<li><strong>Color Jitter:</strong> each stamp gets its own color near the stroke's (1 = any bright color: confetti, colorful even on black). Needs Build Up and full Opacity.</li>
+<li><strong>Wet Edges:</strong> a watercolor wash: darker at the rim, broken up by the paper grain, lighter in the middle, deeper where washes overlap. Works on strokes painted on their own layer (Build Up off, or Opacity below 1), like the kit's <strong>Watercolor</strong>.</li>
+</ul>
+<p>However long you hold the button, a press paints one coat (in replays and saves too), even past the canvas's Max Points Per Stroke or carried onto another object and back.</p>
+<h3 id="running-out">Running Out</h3>
+<p><strong>Runs Out</strong> makes the brush run dry along a stroke, like a real brush or roller, for simulator games (house painting, graffiti). No kit brush has it on.</p>
+<ul>
+<li><strong>Lasts For:</strong> how far the paint goes, in brush widths (a 6 cm brush at 20 goes 1.2 m).</li>
+<li><strong>Solid For:</strong> the share of Lasts For that paints solid; then the paint breaks up and thins until the brush paints nothing.</li>
+</ul>
+<p>A tip that follows the stroke runs out in streaks; with a grain it goes patchy. Every new stroke starts full, and so does a stroke where it crosses onto another object.</p>
+<h3 id="pickup">Pickup</h3>
+<ul>
+<li><strong>Pickup:</strong> how much of the brush's color comes from the paint already on the canvas (0 = none).</li>
+<li><strong>Pickup Mode:</strong><ul>
+<li><strong>Smudge</strong> drags the paint from where the brush just was, like a finger through wet paint (the kit's <strong>Smudge</strong>: Pickup 1, so it adds no color of its own).</li>
+<li><strong>Wet Mix</strong> carries paint that takes on a little of every color it passes over: blue through yellow turns green and stays greenish for a while (the kit's <strong>Oil</strong>: Pickup 0.12).</li>
+</ul>
+</li>
+</ul>
+<p>Pickup works on flat canvases and 3D painted objects. On a 3D object a smudge stops at a seam (where the model's texture is cut), so paint from another part of the model is never dragged in.</p>
+<h3 id="effect">Effect</h3>
+<p>With an <strong>Effect</strong>, the brush changes the paint under it instead of painting its color:</p>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blur</strong></td>
+<td>Softens it.</td>
+</tr>
+<tr>
+<td><strong>Lighten</strong> / <strong>Darken</strong></td>
+<td>Moves it toward white or black.</td>
+</tr>
+<tr>
+<td><strong>Desaturate</strong></td>
+<td>Takes the color out (toward gray).</td>
+</tr>
+<tr>
+<td><strong>Saturate</strong></td>
+<td>Makes it more vivid.</td>
+</tr>
+<tr>
+<td><strong>Clone</strong></td>
+<td>Paints a copy of another part of the picture (<a href="#clone">Clone</a>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Effect Strength</strong> is how much one stroke changes it (0.3 takes a gray about a third of the way to white; for Blur, how far it reaches). Going over a spot again adds up.</p>
+<p>Effects work on flat canvases and 3D painted objects. On a 3D object Clone copies from the same distance away in the model's texture, so it's best within one piece of the model.</p>
+<h3 id="pattern">Pattern</h3>
+<ul>
+<li><strong>Pattern:</strong> <strong>Stripes</strong>, <strong>Dots</strong>, <strong>Checks</strong>, <strong>Hearts</strong>, <strong>Stars</strong>, <strong>Bricks</strong>, <strong>Zigzag</strong> and <strong>Grid</strong> (generated, the same on every machine), or <strong>Custom</strong>.</li>
+<li><strong>Pattern Texture:</strong> for Custom: white where paint lands, black where it doesn't; grayscale, tiling. Any import settings work (no Read/Write needed; Point filtering keeps hard pixel edges).</li>
+<li><strong>Pattern Scale:</strong> one tile's size in canvas pixels.</li>
+</ul>
+<p>The pattern is fixed to the canvas, not the stroke, so strokes side by side line up like wallpaper. <strong>Fills use it too:</strong> with a pattern brush selected, the fill tool fills in its pattern and leaves what was there showing between. On 3D objects the pattern tiles across the model's texture, so it can turn or break where the model's pieces meet.</p>
+<h3 id="scatter">Scatter</h3>
+<p><strong>Stamps Per Step</strong>, <strong>Position Jitter</strong>, <strong>Size Jitter</strong> and <strong>Stamp Scale</strong> scatter the stamps (spray = many small, jittered dots).</p>
+<ul>
+<li><strong>Scatter To Center:</strong> packs the dots toward the middle, thinning to a soft rim (0 spreads them evenly).</li>
+<li><strong>Build Up Rate:</strong> keeps painting while the brush is held, like a spray can, until solid.</li>
+<li><strong>Build Up Stamps:</strong> how much lands each time.</li>
+</ul>
+<p>The last two show (and work) only with <strong>Build Up</strong> on. On a 3D object, moving off it stops the building up; coming back starts a new part of the stroke.</p>
+<h3 id="paper">Paper</h3>
+<ul>
+<li><strong>Grain:</strong> none, generated <strong>Paper</strong> or <strong>Rough</strong>, or <strong>Custom</strong> with your own <strong>Grain Texture</strong>.</li>
+<li><strong>Grain Strength:</strong> how much the grain shows: the medium lands on the raised bits first, so light strokes leave gaps (charcoal, crayon, pencil).</li>
+<li><strong>Grain Scale:</strong> the tile size in canvas pixels.</li>
+</ul>
+<h3 id="pen-pressure">Pen Pressure</h3>
+<ul>
+<li><strong>Pressure To Size</strong> and <strong>Pressure To Flow:</strong> how much pressure changes the size and the flow (0 = ignore pressure; the Round brush does unless you set these).</li>
+<li><strong>Spread Thins Paint:</strong> when pressure shrinks the brush, the same paint lands on less, so small paints solidly and big faintly (Flow is the paint at full size). The <strong>Airbrush</strong> uses it with the Painter's <strong>Pressure From Distance</strong> (pressure = distance from the nozzle): close up a small spot that goes solid fast, far away a wide haze.</li>
+</ul>
+<p>The kit reads pressure through Unity's Input System, so it works with devices that report it there:</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Pressure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows, Android, iOS</td>
+<td>Reported.</td>
+</tr>
+<tr>
+<td>macOS, Linux, web builds</td>
+<td>A tablet or stylus paints at full pressure (<a href="troubleshooting.html">Troubleshooting</a>).</td>
+</tr>
+<tr>
+<td>iPad browsers</td>
+<td>Apple Pencil draws but reports none: full pressure.</td>
+</tr>
+<tr>
+<td>A mouse</td>
+<td>Full pressure.</td>
+</tr>
+<tr>
+<td>Fingers</td>
+<td>Most phones report none.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note:</strong> Test pen pressure on your target devices before promising it to players.</p>
+</blockquote>
+<h3 id="spray">Spray</h3>
+<ul>
+<li><strong>Sprays:</strong> makes the brush a spray can, with the Painter's <strong>Pressure From Distance</strong> and a <strong>Distance From</strong> (the nozzle). The paint leaves the nozzle as a cone and lands on every surface the cone's middle covers (both walls of a corner); the cursor becomes a light on that patch.</li>
+<li><strong>Specks</strong> (shown with Sprays): how many fine specks land round the spray's soft body: 0 = a clean soft edge (the Airbrush's), 1 = the most.</li>
+</ul>
+<h3 id="as-an-eraser">As An Eraser</h3>
+<p><strong>Shapes The Eraser</strong> makes the eraser take this brush's shape and feel while it's the brush in use. The <strong>Jet</strong> has it: it sprays dirt off in a soft, building stripe, wider and fainter from farther away. With every other brush the eraser is the plain round one, and online the host turns any other brush on an eraser stroke into the plain eraser.</p>
+<p>The eraser takes paint off down to the object's own look, or off its cover (3DPainting.md, "Washing things clean").</p>
+<h3 id="smoothing">Smoothing</h3>
+<p><strong>Smoothing</strong> steadies the line before it's sent.</p>
+<h2 id="opacity-slider-and-eyedropper">Opacity slider and eyedropper</h2>
+<p>The <strong>Opacity</strong> slider in the Brush Picker multiplies the brush's opacity for new strokes (<code>painter.Opacity</code>).</p>
+<p>The <strong>eyedropper</strong> takes the exact pixel under the pointer. The Painter's <strong>Eyedropper Size</strong> (under Advanced) averages a square up to 31 canvas pixels wide instead, evening out grain and soft edges. From code: <code>painter.EyedropperSize = 9</code>, or <code>canvas.PickColorAt(uv, 9, out color)</code>.</p>
+<h2 id="making-your-own-medium">Making your own medium</h2>
+<ol>
+<li>Select the kit's Brush Library (<code>Settings/Resources/DrawingKitBrushes</code>) and press <strong>Make My Brushes</strong> (or <strong>Open My Brushes</strong>). It makes <code>Assets/My Drawing Kit/Resources/My Brushes</code>; a Brush Library called My Brushes in any Resources folder works the same.</li>
+<li>In My Brushes, pick the closest kit brush in <strong>Copy A Kit Brush</strong> and press <strong>Copy In</strong>. Kept under its name, your copy replaces the kit brush everywhere (to tune it); renamed, it's a new brush.</li>
+<li>Change a few values; try it in Play mode.</li>
+<li>For a signature look, set <strong>Tip</strong> and <strong>Grain</strong> to <strong>Custom</strong> with your own <strong>Tip Texture</strong> and <strong>Grain Texture</strong> (Read/Write off; for grain, mipmaps on and Wrap Mode Repeat).</li>
+</ol>
+<blockquote>
+<p><strong>Note:</strong> Give each new brush a name no other brush has, and keep new brushes at the end of My Brushes: strokes refer to brushes by their place in the list (the kit's, then yours).</p>
+</blockquote>
+<p>Saved paintings keep a copy of every brush they used, so tuning a brush never changes an old painting. Only custom Tip and Grain textures come back by name, from the brush with the same name.</p>
+<p>From code:</p>
+<ul>
+<li><code>Painter.Instance.SetBrush("Spray")</code>, <code>painter.SetColor(Color.red)</code>, <code>painter.SetSize(24)</code>, <code>painter.SetTool(DrawTool.Eraser)</code>.</li>
+<li><code>painter.Brush</code>: what the player holds. <code>painter.BrushOn(canvas)</code>: what that object will paint. Events such as <code>painter.OnBrushChanged</code>.</li>
+<li>An object's limit: <code>config.SetAllowedBrushes(new[] { "Spray" })</code> then <code>canvas.ApplyBrushConfig(config)</code>.</li>
+<li>Brushes built at runtime: <code>BrushLibrary.SetActive(library)</code>.</li>
+</ul>
+<h2 id="a-brushs-name-is-its-id">A brush's name is its id</h2>
+<p>A brush is found by its <strong>Name</strong>, everywhere: the Painter's <strong>Starting Brush</strong> and <strong>Brushes</strong>, each object's Canvas Paint Rules, each Paint Tool's brushes, a Hit Painter's and a Paint Burst's brush, a <strong>Brush Button</strong>, saved paintings (for custom textures) and other players' strokes.</p>
+<p>Every Inspector field that holds a brush is a list of the Brush Library's brushes, so nothing is typed. A brush the library no longer has stays in the field and says so.</p>
+<h3 id="renaming-is-safe">Renaming is safe</h3>
+<p>Rename a brush in the Brush Library's Inspector and its old name goes into its <strong>Former Names</strong>, so everything still finds it (the Console says so); pick the new name in those fields when you next change them.</p>
+<ul>
+<li>Naming it back takes the name out of Former Names.</li>
+<li>A name another brush has now means that brush: rename a copy of a kit brush and the kit's comes back under its own name.</li>
+</ul>
+<p>From code, <code>SetBrush("Oil")</code> finds a brush by name or former name; <code>BrushLibrary.Active.IndexOf("Oil")</code> says where it is (-1: none).</p>
+<h2 id="shapes">Shapes</h2>
+<p><strong>Line</strong>, <strong>Rectangle</strong> and <strong>Ellipse</strong>: pick one in the <strong>Shape Picker</strong> on the tool bar, or press L / R / O.</p>
+<ol>
+<li>Drag on the canvas to see the shape.</li>
+<li>Release to place it. Hold <strong>Shift</strong> for a 45° line, a square or a circle.</li>
+</ol>
+<p>Shapes are outlines in the current brush, color, size and opacity; fill one with the Fill tool. Other players see a shape when it's placed, and replays place it whole.</p>
+<p>Turn shapes off with <strong>Enable Shapes</strong> in Canvas Paint Rules → Tools (for a game where precise shapes would make it too easy). Online the host then refuses shapes, whatever the Brush switch says.</p>
+<p>From code: <code>painter.SetTool(DrawTool.Line)</code>, <code>painter.SetShapesConstrained(true)</code> (or <code>canvas.Shapes.SetConstrained</code> on one object).</p>
+<h2 id="gradient">Gradient</h2>
+<ol>
+<li>Pick the <strong>Gradient</strong> tool (on the tool bar, or J).</li>
+<li>Press inside an area, drag, and let go.</li>
+</ol>
+<p>The area fills like the Fill tool (it stops at lines), from the <strong>color</strong> where you pressed to the <strong>second color</strong> where you let go. A tap blends top to bottom, <strong>Shift</strong> snaps the drag to 45° steps, and a pattern brush blends in its pattern. Other players see it when it's placed.</p>
+<p>The <strong>second color</strong> is the small circle on the color button: click it (or press <strong>X</strong>) to swap the two. To set it, pick a color, swap, and pick the other. The Painter's <strong>Starting Second Color</strong> sets it at start (white by default).</p>
+<ul>
+<li>Turn the tool off with <strong>Enable Gradient</strong> in Canvas Paint Rules → Tools; the circle shows only where it's allowed.</li>
+<li>On a locked palette both colors snap to the palette, and the host refuses a second color that isn't one of its colors.</li>
+<li>On 3D objects a gradient colors one piece of the model, along its texture.</li>
+</ul>
+<p>From code: <code>painter.SetTool(DrawTool.Gradient)</code>, <code>painter.SetSecondColor(color)</code>, <code>painter.SwapColors()</code>.</p>
+<h2 id="symmetry">Symmetry</h2>
+<p>Pick a mode in the <strong>Symmetry Picker</strong> (or press M to step through): <strong>Off</strong>, <strong>Left-right</strong>, <strong>Top-bottom</strong>, <strong>Four ways</strong>, <strong>Radial 4 / 6 / 8</strong>. Brush, eraser, fill and shapes are mirrored around the canvas center, and faint guide lines (the <strong>Symmetry Guides</strong> widget) show the axes to you alone.</p>
+<p>Undo removes all of a stroke's copies at once. Turn it off with <strong>Allow Symmetry</strong> in Canvas Paint Rules → Tools; the host then drops symmetry from incoming strokes.</p>
+<p>From code: <code>painter.SetSymmetry(SymmetryMode.Radial6)</code>, <code>painter.Brush.Symmetry</code>, <code>painter.OnSymmetryChanged</code>.</p>
+<h2 id="zoom-and-pan">Zoom and pan</h2>
+<p>Zooming and panning change <strong>only the player's own view</strong>, never the drawing, and aren't sent. Flat canvases zoom up to 8x by default (<strong>Max Zoom</strong> on the UI Canvas Surface, 1 to 16). 3D objects use <strong>Canvas Orbit Camera</strong> instead (<a href="3dpainting.html"><code>3DPainting.md</code></a>).</p>
+<ul>
+<li><strong>Desktop:</strong> the mouse wheel zooms toward the pointer. Drag with the middle button, or hold <strong>Space</strong> (the pan key, changeable in Settings → Controls) and drag, to pan. <strong>=</strong> / <strong>-</strong> / <strong>0</strong> zoom in, out and back to the whole canvas.</li>
+<li><strong>Touch:</strong> pinch to zoom, move both fingers to pan. A second finger within <strong>Cancel Young Stroke Seconds</strong> (on the Painter, 0.35 s) of a stroke starting removes that stroke, so pinching leaves no dot.</li>
+<li><strong>Zoom Controls</strong> widget in the canvas corner: − / zoom % / + / Fit (the whole canvas again).</li>
+</ul>
+<p>The view stays inside the canvas, and remote cursors outside it are hidden.</p>
+<h3 id="settings">Settings</h3>
+<ul>
+<li><strong>Allow Zoom</strong> (with Max Zoom): on the <strong>UI Canvas Surface</strong>.</li>
+<li><strong>View Gestures:</strong> on the input bridge. Off = no wheel, drag-pan or pinch (for a game that uses the wheel).</li>
+<li><strong>View Gesture Channel:</strong> the kit's <code>Settings/Input/ViewGestures</code>, which the menus put on the input bridge, the Painter and an orbit camera. To keep two views apart, make another with Create → EZPZ Draw &amp; Paint Kit → Input.</li>
+</ul>
+<p>From code: <code>surface.ZoomAt(screenPos, factor)</code>, <code>ZoomCenter</code>, <code>Pan</code>, <code>ResetView</code>, <code>surface.View</code>, <code>OnViewChanged</code>.</p>
+<h2 id="multiplayer">Multiplayer</h2>
+<blockquote>
+<p><strong>Note:</strong> Every player must have the same Brush Library (the same build), like palettes and background textures.</p>
+</blockquote>
+<p>Strokes send their brush's <strong>position in the Brush Library</strong>, their opacity and, when the brush uses pressure, one pressure value per point; textures and brush values aren't sent. The host rejects brushes the library doesn't have or the object doesn't allow (they draw as the classic brush).</p>
+<p>These look the same for every player: scatter (a random seed from the stroke, so undo, late joiners and replays draw the same pixels), Color Jitter, Running Out (late joiners and replays too), Pickup, effects and Smoothing.</p>
+<h2 id="cost">Cost</h2>
+<ul>
+<li><strong>The classic round brush</strong> at full opacity paints straight onto the canvas.</li>
+<li><strong>See-through and even strokes</strong> (marker, pencil, charcoal) paint on a temporary layer per unfinished stroke, blended in once per frame: cheap on desktop, more on older phones with many players on large canvases.</li>
+<li><strong>Smudge, Oil and the effect brushes</strong> read the canvas under each stamp, so they cost more per stamp (a wide smudge across the canvas: well under a millisecond on desktop).</li>
+</ul>
+<h2 id="pixel-art">Pixel art</h2>
+<p>Turn on <strong>Pixel Art</strong> in a canvas's Canvas Settings, or use the kit's <strong>PixelArtCanvasSettings</strong> (64 x 64, pixel art) in Settings/Canvas. <strong>PixelArtCanvasPaintRules</strong> beside it is the same as the default rules (every tool and brush, the kit's stickers); brush sizes are the Painter's (<a href="#brush-sizes">Brush sizes</a>).</p>
+<ul>
+<li><strong>Every pixel is painted or not:</strong> no soft edges, whatever the brush.</li>
+<li><strong>Strokes follow the pixel grid:</strong> a one-pixel line has one pixel per step, with no doubled corners; size 2 is a 2 x 2 block; mirror copies land on the mirrored pixels.</li>
+<li><strong>Fill</strong> takes exactly one color and doesn't grow under edges; the <strong>eyedropper</strong> takes the one pixel.</li>
+<li><strong>Point filtering,</strong> and a <strong>pixel grid</strong> once the pixels are big enough on screen.</li>
+</ul>
+<p>Pixel Art travels to every player with the canvas settings, and saves keep it.</p>
+<p>The pixel grid (the Pixel Grid widget) is only for this player, never part of the drawing. Players toggle it with the <strong>grid button</strong> by the zoom buttons (pixel-art canvases only) or the <strong>'</strong> key, and the device remembers it. The Painter's <strong>Show Pixel Grid</strong> sets the start (on by default). From code: <code>painter.SetPixelGrid(bool)</code>, <code>painter.TogglePixelGrid()</code>, <code>painter.OnPixelGridChanged</code>.</p>
+<p>On a 3D object, pixel art gives a hard, blocky texture. Keep its Resolution small and the model simple: thin parts get few pixels, and Check My Model measures them against the Resolution.</p>
+<h2 id="clone">Clone</h2>
+<p><strong>Clone</strong> paints a copy of another part of the picture.</p>
+<ol>
+<li>Pick <strong>Clone</strong>.</li>
+<li>Show it where to copy from: <strong>Alt+click</strong> there, or press <strong>Set Source</strong> on the toolbar (shown while Clone is picked) and tap there. With no source yet, the first press sets it and paints nothing.</li>
+<li>Paint. The first stroke fixes the distance between source and brush, and later strokes keep it, so you can build up a copy over several strokes.</li>
+</ol>
+<p>A ring with a cross shows where Clone copies from; a new source starts over.</p>
+<p>From code: <code>painter.SetCloneSource(canvas, uv)</code>, <code>painter.PickCloneSource()</code>, <code>painter.IsCloning</code>.</p>
+<h2 id="not-in-this-version">Not in this version</h2>
+<p>Patterns that follow a 3D model's surface instead of its texture.</p>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

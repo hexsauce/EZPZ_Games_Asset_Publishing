@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="EZPZ Draw _ Paint Kit">
+    <title>EZPZ Draw _ Paint Kit</title>
+    <link rel="stylesheet" href="TemplateData/style.css">
+    <link rel="icon" type="image/png" href="TemplateData/favicon.png">
+  </head>
+  <body>
+    <!-- The EZPZ Draw & Paint Kit's web page: the game fills the window and stays put under a finger that draws. -->
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading">
+      <div id="loading-title">EZPZ Draw _ Paint Kit</div>
+      <div id="loading-bar"><div id="loading-fill"></div></div>
+    </div>
+    <button id="fullscreen" type="button" title="Full screen" hidden>&#x26F6;</button>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      var loading = document.querySelector("#loading");
+      var fill = document.querySelector("#loading-fill");
+      var fullscreen = document.querySelector("#fullscreen");
+
+      // Nothing on the page scrolls, bounces or zooms under a finger: every touch is the game's.
+      document.addEventListener("touchmove", function (event) { event.preventDefault(); }, { passive: false });
+      document.addEventListener("gesturestart", function (event) { event.preventDefault(); });
+      document.addEventListener("contextmenu", function (event) { if (event.target === canvas) { event.preventDefault(); } });
+
+      // Full screen everywhere but on iPads (and iPhones, which can't): there a swipe down leaves full screen in the middle
+      // of a stroke. Add to Home Screen gives the full view instead (the meta tags above).
+      var iPad = /iPad/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var iPhone = /iPhone|iPod/.test(navigator.userAgent);
+      var standalone = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+      var offerFullscreen = document.fullscreenEnabled && !iPad && !iPhone && !standalone;
+
+      var script = document.createElement("script");
+      script.src = "Build/WebHub.loader.js";
+      script.onload = function () {
+        createUnityInstance(canvas, {
+          arguments: [],
+          dataUrl: "Build/WebHub.data.unityweb",
+          frameworkUrl: "Build/WebHub.framework.js.unityweb",
+          codeUrl: "Build/WebHub.wasm.unityweb",
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: "DefaultCompany",
+          productName: "EZPZ Draw _ Paint Kit",
+          productVersion: "1.0.0 (9f499c84)",
+        }, function (progress) {
+          fill.style.width = (100 * progress) + "%";
+        }).then(function (unityInstance) {
+          loading.hidden = true;
+
+          if (offerFullscreen) {
+            fullscreen.hidden = false;
+            fullscreen.onclick = function () { unityInstance.SetFullscreen(1); };
+          }
+        }).catch(function (message) {
+          document.querySelector("#loading-title").textContent = message;
+        });
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

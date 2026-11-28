@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="The scripting API&#x27;s EZPZ.DrawingKit.Games namespace: 98 types, from the code&#x27;s own comments.">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html" aria-current="page">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API</p>
+<article>
+<h1 id="games">Games</h1>
+<p>The scripting API's <code>EZPZ.DrawingKit.Games</code> namespace: 98 types, from the code's own comments.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="api-celebrationui.html">CelebrationUI</a></td>
+<td>A burst of confetti pieces when you get something right (in Guess the Drawing: when you guess the word, the server's private Success message).</td>
+</tr>
+<tr>
+<td><a href="api-chatformatter.html">ChatFormatter</a></td>
+<td>Turns chat messages into TextMeshPro rich text.</td>
+</tr>
+<tr>
+<td><a href="api-chatkind.html">ChatKind</a></td>
+<td>What a chat message is: a player's line (for everyone or only some), an announcement, or good news or a hint for one player.</td>
+</tr>
+<tr>
+<td><a href="api-chatkindstyle.html">ChatKindStyle</a></td>
+<td>How each kind of chat message looks: a theme color and an optional prefix.</td>
+</tr>
+<tr>
+<td><a href="api-chatmessage.html">ChatMessage</a></td>
+<td>One chat line as this player's machine received it: its kind, who sent it and its text.</td>
+</tr>
+<tr>
+<td><a href="api-chatrelay.html">ChatRelay</a></td>
+<td>The server's chat: checks what players type (length, speed, the word filter), lets the game mode route it, and sends chat lines and announcements.</td>
+</tr>
+<tr>
+<td><a href="api-chatroute.html">ChatRoute</a></td>
+<td>What happens to a chat message after the game mode has looked at it.</td>
+</tr>
+<tr>
+<td><a href="api-chattoastsui.html">ChatToastsUI</a></td>
+<td>Shows a game's chat announcements of the chosen kinds as toasts ("Alice guessed the word!", "You guessed it!").</td>
+</tr>
+<tr>
+<td><a href="api-chatui.html">ChatUI</a></td>
+<td>Chat log and input.</td>
+</tr>
+<tr>
+<td><a href="api-dismissonpaintui.html">DismissOnPaintUI</a></td>
+<td>Hides an announcement card as soon as the player starts painting or turns the object, so it never sits in their way.</td>
+</tr>
+<tr>
+<td><a href="api-drawinggallerystore.html">DrawingGalleryStore</a></td>
+<td>The last game, kept on this machine after it ends so it needs no connection: its podium, plus its works in <code>RecentWorks</code>.</td>
+</tr>
+<tr>
+<td><a href="api-drawinggalleryui.html">DrawingGalleryUI</a></td>
+<td>Captures the canvas at the end of every turn and shows all of this game's drawings (on the results screen), and opens them in the Painting View Screen.</td>
+</tr>
+<tr>
+<td><a href="api-gameactionbuttonui.html">GameActionButtonUI</a></td>
+<td>A button that asks the server to do something: start the game, end it, toggle ready, or send a custom message your game mode handles.</td>
+</tr>
+<tr>
+<td><a href="api-gamebuttonaction.html">GameButtonAction</a></td>
+<td>What a <code>GameActionButtonUI</code> does when clicked.</td>
+</tr>
+<tr>
+<td><a href="api-gamecanvasdirector.html">GameCanvasDirector</a></td>
+<td>Decides which box the game's drawing is in, and when: the canvas this player is shown (from the Game Session's canvases: the pool's shown canvas, or its one shared drawing) goes in the lobby box while players wait, in a phase's own box when it has one, and in the game box otherwise.</td>
+</tr>
+<tr>
+<td><a href="api-gamecanvassource.html">GameCanvasSource</a></td>
+<td>Where the canvases a game controls come from.</td>
+</tr>
+<tr>
+<td><a href="api-gameclient.html">GameClient</a></td>
+<td>Client side of a game session.</td>
+</tr>
+<tr>
+<td><a href="api-gamedebugpanel.html">GameDebugPanel</a></td>
+<td>A plain on-screen panel for playing any game mode before the real UI exists: name, players, room settings, start/end, phase and timer, game state, prompts and chat.</td>
+</tr>
+<tr>
+<td><a href="api-gamemessagetype.html">GameMessageType</a></td>
+<td>Message ids used between GameServer and GameClient.</td>
+</tr>
+<tr>
+<td><a href="api-gamemodebase.html">GameModeBase</a></td>
+<td>Base for game mode logic (Guess the Drawing, Object Paint Contest, Picture Stack); put it next to a <code>GameSession</code>.</td>
+</tr>
+<tr>
+<td><a href="api-gamemodesettings.html">GameModeSettings</a></td>
+<td>Settings shared by every game mode.</td>
+</tr>
+<tr>
+<td><a href="api-gameprompt.html">GamePrompt</a></td>
+<td>A question with buttons, sent to one player (for example "Choose a word").</td>
+</tr>
+<tr>
+<td><a href="api-gameserver.html">GameServer</a></td>
+<td>Server side of a game session.</td>
+</tr>
+<tr>
+<td><a href="api-gamesession.html">GameSession</a></td>
+<td>The game session for a scene: put one on an object together with a game mode component (for example Guess the Drawing).</td>
+</tr>
+<tr>
+<td><a href="api-gamesessionregistry.html">GameSessionRegistry</a></td>
+<td>The active game session.</td>
+</tr>
+<tr>
+<td><a href="api-gamesoundsui.html">GameSoundsUI</a></td>
+<td>Plays theme sounds when the game changes phase (for example a jingle when a turn starts).</td>
+</tr>
+<tr>
+<td><a href="api-gametexts.html">GameTexts</a></td>
+<td>Every message the kit's game server sends, with its English text.</td>
+</tr>
+<tr>
+<td><a href="api-gameuielement.html">GameUIElement</a></td>
+<td>Base class for a game's widgets: everything <code>DrawingKitUIElement</code> does, plus the game client.</td>
+</tr>
+<tr>
+<td><a href="api-guesschecker.html">GuessChecker</a></td>
+<td>Compares a guess with the answer, ignoring case, accents, punctuation and spaces.</td>
+</tr>
+<tr>
+<td><a href="api-guessresult.html">GuessResult</a></td>
+<td>How near a guess came to the answer, as <code>Check</code> judges it.</td>
+</tr>
+<tr>
+<td><a href="api-howtoplaystep.html">HowToPlayStep</a></td>
+<td>One page of a game's how-to-play panel.</td>
+</tr>
+<tr>
+<td><a href="api-howtoplayui.html">HowToPlayUI</a></td>
+<td>A paged how-to-play panel.</td>
+</tr>
+<tr>
+<td><a href="api-igamecanvascontrol.html">IGameCanvasControl</a></td>
+<td>Lets a game mode control the session's canvases without depending on the scene setup.</td>
+</tr>
+<tr>
+<td><a href="api-igameclienttransport.html">IGameClientTransport</a></td>
+<td>How GameClient reaches the server.</td>
+</tr>
+<tr>
+<td><a href="api-igameservertransport.html">IGameServerTransport</a></td>
+<td>How GameServer reaches clients.</td>
+</tr>
+<tr>
+<td><a href="api-iplayercanvascontrol.html">IPlayerCanvasControl</a></td>
+<td>What a game mode needs from a set of private canvases (server side).</td>
+</tr>
+<tr>
+<td><a href="api-lastgameplace.html">LastGamePlace</a></td>
+<td>One place on the last game's podium, kept after the game so it needs no connection.</td>
+</tr>
+<tr>
+<td><a href="api-lastgamescreenui.html">LastGameScreenUI</a></td>
+<td>Keeps the results up when the game ends under this player during them, because the host left or the connection dropped.</td>
+</tr>
+<tr>
+<td><a href="api-latejoinpolicy.html">LateJoinPolicy</a></td>
+<td>What happens to players who join while a game is running.</td>
+</tr>
+<tr>
+<td><a href="api-mainmenuui.html">MainMenuUI</a></td>
+<td>The title screen: your name, Host, Join (by address), Settings and Quit, with a "Connecting..." state and clear messages when joining fails or the host leaves.</td>
+</tr>
+<tr>
+<td><a href="api-musiccue.html">MusicCue</a></td>
+<td>One piece of music and when it plays.</td>
+</tr>
+<tr>
+<td><a href="api-musicmoment.html">MusicMoment</a></td>
+<td>When a music cue plays.</td>
+</tr>
+<tr>
+<td><a href="api-musicplayer.html">MusicPlayer</a></td>
+<td>Plays a Music Set: menu music while not connected, lobby music, game music and phase music (for example the results), crossfading between them.</td>
+</tr>
+<tr>
+<td><a href="api-musicset.html">MusicSet</a></td>
+<td>The music for a game: which tracks play in the menu, the lobby, during the game and in chosen phases.</td>
+</tr>
+<tr>
+<td><a href="api-paletteimportlogic.html">PaletteImportLogic</a></td>
+<td>The pure parts of palette importing: Lospec names, and saving imported palettes as text.</td>
+</tr>
+<tr>
+<td><a href="api-paletteimportpermission.html">PaletteImportPermission</a></td>
+<td>Who may import their own palette (pasted text or a Lospec palette) for everyone to use.</td>
+</tr>
+<tr>
+<td><a href="api-paletteimportui.html">PaletteImportUI</a></td>
+<td>Lets players bring their own palette in the lobby: paste hex codes, a GIMP .gpl or a JASC .pal palette, or download one from Lospec by name.</td>
+</tr>
+<tr>
+<td><a href="api-phasebox.html">PhaseBox</a></td>
+<td>A game phase and the box its drawing goes in then.</td>
+</tr>
+<tr>
+<td><a href="api-phasesound.html">PhaseSound</a></td>
+<td>A theme sound to play when the game enters a phase.</td>
+</tr>
+<tr>
+<td><a href="api-playercanvaspool.html">PlayerCanvasPool</a></td>
+<td>Gives each player a private canvas: for example everyone painting their own copy of an object.</td>
+</tr>
+<tr>
+<td><a href="api-playerinfo.html">PlayerInfo</a></td>
+<td>A player in a game session, as seen by everyone.</td>
+</tr>
+<tr>
+<td><a href="api-playerlistmodel.html">PlayerListModel</a></td>
+<td>Builds the rows of a player list from a game client.</td>
+</tr>
+<tr>
+<td><a href="api-playerlistui.html">PlayerListUI</a></td>
+<td>Everyone in the session with score, owner and ready badges and a marker for the mode's player states (for example "drawing" and "guessed" in Guess the Drawing).</td>
+</tr>
+<tr>
+<td><a href="api-playernameinputui.html">PlayerNameInputUI</a></td>
+<td>Lets the player change their name.</td>
+</tr>
+<tr>
+<td><a href="api-playerrowdata.html">PlayerRowData</a></td>
+<td>One row of a player list.</td>
+</tr>
+<tr>
+<td><a href="api-playerrowui.html">PlayerRowUI</a></td>
+<td>One row of a player list: rank, name, markers and score.</td>
+</tr>
+<tr>
+<td><a href="api-playersortorder.html">PlayerSortOrder</a></td>
+<td>How a player list orders its rows (<code>PlayerListUI</code>'s Sort Order).</td>
+</tr>
+<tr>
+<td><a href="api-playerstatemarker.html">PlayerStateMarker</a></td>
+<td>A marker shown next to players whose mode-defined state matches (for example 2 = drawing).</td>
+</tr>
+<tr>
+<td><a href="api-podiumplaceui.html">PodiumPlaceUI</a></td>
+<td>One podium place: rank, name and score (and the painting, in the games that show it).</td>
+</tr>
+<tr>
+<td><a href="api-podiumui.html">PodiumUI</a></td>
+<td>The top players by score on podium places (first place first in Places).</td>
+</tr>
+<tr>
+<td><a href="api-prompter.html">Prompter</a></td>
+<td>Shows choices to players and takes their answers: only the asked player, only an offered option, only once.</td>
+</tr>
+<tr>
+<td><a href="api-promptpopupui.html">PromptPopupUI</a></td>
+<td>Shows the game's prompts: a title and one button per option (choose a word now, votes later).</td>
+</tr>
+<tr>
+<td><a href="api-propertybag.html">PropertyBag</a></td>
+<td>Named values that sync from the server to clients.</td>
+</tr>
+<tr>
+<td><a href="api-propertytype.html">PropertyType</a></td>
+<td>The kind of value a <code>PropertyBag</code> entry holds (<code>Type</code>), sent with each changed value.</td>
+</tr>
+<tr>
+<td><a href="api-propertyvalue.html">PropertyValue</a></td>
+<td>One synced value: an int, float, bool or string.</td>
+</tr>
+<tr>
+<td><a href="api-readybuttonui.html">ReadyButtonUI</a></td>
+<td>A button that turns the local player's ready flag on and off in the lobby.</td>
+</tr>
+<tr>
+<td><a href="api-readyrule.html">ReadyRule</a></td>
+<td>Who must be ready before the room owner can start a game.</td>
+</tr>
+<tr>
+<td><a href="api-resultsfooterui.html">ResultsFooterUI</a></td>
+<td>The results screen waits for the room owner to go back to the lobby.</td>
+</tr>
+<tr>
+<td><a href="api-roomsettingdefinition.html">RoomSettingDefinition</a></td>
+<td>A room setting the host can change in the lobby (rounds, draw time, palette...).</td>
+</tr>
+<tr>
+<td><a href="api-roomsettingrowui.html">RoomSettingRowUI</a></td>
+<td>One room setting in the lobby.</td>
+</tr>
+<tr>
+<td><a href="api-roomsettingsui.html">RoomSettingsUI</a></td>
+<td>Builds a control for every room setting the game mode declares (rounds, draw time, palette, words...).</td>
+</tr>
+<tr>
+<td><a href="api-roomsettingtype.html">RoomSettingType</a></td>
+<td>What kind of value a room setting holds (<code>Type</code>).</td>
+</tr>
+<tr>
+<td><a href="api-savedpalette.html">SavedPalette</a></td>
+<td>A palette a player imported before, kept on their device.</td>
+</tr>
+<tr>
+<td><a href="api-showwhenconnection.html">ShowWhenConnection</a></td>
+<td>Whether this player has joined, for an object with <code>ShowWhenInGame</code>.</td>
+</tr>
+<tr>
+<td><a href="api-showwhengame.html">ShowWhenGame</a></td>
+<td>Whether an object with <code>ShowWhenInGame</code> shows in the lobby, during a game, or both.</td>
+</tr>
+<tr>
+<td><a href="api-showwheningame.html">ShowWhenInGame</a></td>
+<td>A game's conditions for the <code>ShowWhen</code> on the same object: joined or not, lobby or game, the game's phase, and who the player is (host, spectator).</td>
+</tr>
+<tr>
+<td><a href="api-showwhenphase.html">ShowWhenPhase</a></td>
+<td>In which game phases a game UI part shows.</td>
+</tr>
+<tr>
+<td><a href="api-showwhenplayer.html">ShowWhenPlayer</a></td>
+<td>Which players a game UI part shows for.</td>
+</tr>
+<tr>
+<td><a href="api-statetextformatter.html">StateTextFormatter</a></td>
+<td>Fills tokens in a text with game values, so labels like "Round {round} of {rounds}" need no code: {key} shared state, {room:key} a room setting, {private:key} a value only this player sees, {player:key} the name of the player whose id is in that state key, and {phase}, {me}, {players}.</td>
+</tr>
+<tr>
+<td><a href="api-statetextui.html">StateTextUI</a></td>
+<td>A text filled from game values with no code, for example "Round {round} of {rounds}" or "{winner} wins!".</td>
+</tr>
+<tr>
+<td><a href="api-textnormalizer.html">TextNormalizer</a></td>
+<td>Makes text comparable: lowercase, no accents, no punctuation or spaces.</td>
+</tr>
+<tr>
+<td><a href="api-timerui.html">TimerUI</a></td>
+<td>The game timer: seconds left, an optional fill image, a warning color and ticks near the end.</td>
+</tr>
+<tr>
+<td><a href="api-turnscoretracker.html">TurnScoreTracker</a></td>
+<td>Remembers scores and ranks when a turn starts, then builds the turn summary (points gained, rank changes).</td>
+</tr>
+<tr>
+<td><a href="api-turnsummaryrow.html">TurnSummaryRow</a></td>
+<td>One player's line in a turn summary.</td>
+</tr>
+<tr>
+<td><a href="api-turnsummaryrowui.html">TurnSummaryRowUI</a></td>
+<td>One line of the turn summary: name, points gained, rank and how it changed.</td>
+</tr>
+<tr>
+<td><a href="api-turnsummaryui.html">TurnSummaryUI</a></td>
+<td>Between turns: the word, who drew it, and everyone's points for the turn with rank changes.</td>
+</tr>
+<tr>
+<td><a href="api-typingpreviewui.html">TypingPreviewUI</a></td>
+<td>On phones and tablets the on-screen keyboard covers the bottom of the screen, often hiding the text box you're typing in (browsers don't move the game out of the way).</td>
+</tr>
+<tr>
+<td><a href="api-voteresult.html">VoteResult</a></td>
+<td>One entry's result in a <code>VoteTracker</code> ranking.</td>
+</tr>
+<tr>
+<td><a href="api-votetracker.html">VoteTracker</a></td>
+<td>Star-rating votes: each voter rates each candidate once, and can change their mind.</td>
+</tr>
+<tr>
+<td><a href="api-worddisplayconfig.html">WordDisplayConfig</a></td>
+<td>Which game values the word display reads, and the titles it shows.</td>
+</tr>
+<tr>
+<td><a href="api-worddisplaymodel.html">WordDisplayModel</a></td>
+<td>Works out the word display from game state.</td>
+</tr>
+<tr>
+<td><a href="api-worddisplaystate.html">WordDisplayState</a></td>
+<td>What the word display should show right now.</td>
+</tr>
+<tr>
+<td><a href="api-worddisplayui.html">WordDisplayUI</a></td>
+<td>The word to draw for the drawer, the hint (_ _ t) for guessers, and the answer during the reveal.</td>
+</tr>
+<tr>
+<td><a href="api-wordfilter.html">WordFilter</a></td>
+<td>Replaces unwanted words in player names and chat with asterisks.</td>
+</tr>
+<tr>
+<td><a href="api-wordlist.html">WordList</a></td>
+<td>Words for guessing games, from text files and words typed into the asset.</td>
+</tr>
+<tr>
+<td><a href="api-wordlistcheck.html">WordListCheck</a></td>
+<td>Checks word list text the way a game uses it: counts words per [Category], and finds duplicates, words that are too long and words the chat filter would hide (those can never be guessed).</td>
+</tr>
+<tr>
+<td><a href="api-wordlistreport.html">WordListReport</a></td>
+<td>What a word list check found: totals per category and words worth a second look.</td>
+</tr>
+<tr>
+<td><a href="api-wordpicker.html">WordPicker</a></td>
+<td>Picks random words without repeating any until all have been used.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

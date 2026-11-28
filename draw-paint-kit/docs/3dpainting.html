@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D painting - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="A canvas can be shown and painted on any 3D model. The strokes are the same data as on a flat canvas (positions on the model&#x27;s unwrapped texture), so...">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html" aria-current="page">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Painting</p>
+<article>
+<h1 id="painting-on-3d-objects">Painting on 3D objects</h1><section class="videos"><h2>Watch</h2><div><a class="video" href="../tutorials/#make-paintable"><img src="../tutorials/thumbs/01.jpg" alt="" loading="lazy" width="1280" height="720"><span>How do I paint on my own 3D model?</span></a><a class="video" href="../tutorials/#first-person"><img src="../tutorials/thumbs/14.jpg" alt="" loading="lazy" width="1280" height="720"><span>How do I add painting to a first-person game?</span></a><a class="video" href="../tutorials/#own-controller"><img src="../tutorials/thumbs/15.jpg" alt="" loading="lazy" width="1280" height="720"><span>Can I keep my own first-person controller?</span></a></div></section><nav class="on-page"><h2>On this page</h2><ul><li><a href="#quick-setup">Quick setup</a></li><li><a href="#check-my-model">Check My Model</a></li><li><a href="#how-make-paintable-treats-your-model">How Make Paintable treats your model</a></li><li><a href="#texture-size-sharpness">Texture size: Sharpness</a></li><li><a href="#many-objects">Many objects</a></li><li><a href="#keeping-the-painting">Keeping the painting</a></li><li><a href="#painting-together">Painting together</a></li><li><a href="#in-a-first-person-or-third-person-game">In a first-person or third-person game</a></li><li><a href="#tools-in-hand-paint-tool">Tools in hand (Paint Tool)</a></li><li><a href="#washing-things-clean">Washing things clean</a></li><li><a href="#sprays-hoses-and-wands">Sprays, hoses and wands</a></li><li><a href="#painting-in-the-world">Painting in the world</a></li><li><a href="#big-brushes-on-detailed-models">Big brushes on detailed models</a></li><li><a href="#your-own-cameras-aim-and-parts">Your own cameras, aim and parts</a></li><li><a href="#what-makes-a-good-model">What makes a good model</a></li><li><a href="#how-painting-differs-from-a-flat-canvas">How painting differs from a flat canvas</a></li><li><a href="#surface-brush">Surface brush</a></li><li><a href="#lighting-and-backdrop">Lighting and backdrop</a></li><li><a href="#components">Components</a></li><li><a href="#from-code">From code</a></li></ul></nav>
+<p>A canvas can be shown and painted on any 3D model. The strokes are the same data as on a flat canvas (positions on
+the model's unwrapped texture), so undo, late joiners and networking work the same way.</p>
+<h2 id="quick-setup">Quick setup</h2>
+<ol>
+<li>Put the model in your scene and select the object with its mesh.</li>
+<li>Right-click in the Hierarchy → <strong>EZPZ Draw &amp; Paint Kit → Make Selected Object Paintable</strong>.</li>
+<li>Give it a material whose main texture slot the canvas can use (URP Lit, HDRP Lit, Standard, or any Unlit).</li>
+<li>On the <strong>Mesh Canvas Surface</strong>, press <strong>Check This Mesh</strong> to see whether the model suits painting.</li>
+<li>Press Play and paint whatever your camera sees.</li>
+</ol>
+<blockquote>
+<p><strong>Note:</strong> Do this outside Play mode. To add paintable objects during a game, spawn a prefab that's already set up.</p>
+</blockquote>
+<h3 id="what-make-paintable-adds">What Make Paintable adds</h3>
+<ul>
+<li>On the object: <strong>Read/Write</strong> turned on in its import settings, a <strong>Draw Canvas</strong> (sized to the model's surface at your
+  <strong>Sharpness</strong>, mipmaps on), a <strong>Mesh Collider</strong> and a <strong>Mesh Canvas Surface</strong> (it paints by distance on the model).</li>
+<li>In the scene, if it has none: the <strong>Painter</strong> (which button paints, where it aims, the brush, the brush cursor) and a
+  <strong>Drawing Toolbar</strong>. With your own UI, delete the Drawing Toolbar object: painting keeps working and your keys stay yours.</li>
+</ul>
+<p>Your camera and scene stay as they are. <strong>Make Paintable (Draw &amp; Paint Kit)</strong> in the three dots of a Mesh Renderer or
+Skinned Mesh Renderer does the same. So does adding a <strong>Mesh Canvas Surface</strong> by hand to a single mesh; a model of several
+parts needs the menu, which paints them as one.</p>
+<h3 id="let-players-turn-around-the-object">Let players turn around the object</h3>
+<p>Right-click the <strong>Mesh Canvas Surface</strong> and choose <strong>Add Orbit Camera (Draw &amp; Paint Kit)</strong>. It adds <strong>Canvas Orbit
+Camera</strong> to your main camera, which in Play frames the object and turns around it on drags from empty space.</p>
+<h2 id="check-my-model">Check My Model</h2>
+<p>Open <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager &gt; Check My Model</strong> and drag a model in from the Hierarchy or the Project window.
+You get a verdict, then anything that needs a look, with why and the fix. Checking changes nothing.</p>
+<ul>
+<li><strong>Good to know</strong> holds notes: things the kit handles for you, or details players won't notice.</li>
+<li><strong>Fix buttons</strong> appear where the kit can do it for you, such as turning on Read/Write.</li>
+<li><strong>Try Painting</strong> paints a copy, its scripts off, in a temporary scene; stop Play and your scene comes back, new files
+  and import changes undone.</li>
+<li><strong>Make It Paintable</strong> does the same as Make Selected Object Paintable, for real.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>It says</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parts get joined</td>
+<td>One canvas paints one mesh. A part that moves won't take its paint along: make moving parts paintable one at a time.</td>
+</tr>
+<tr>
+<td>Skinned model</td>
+<td>Paint moves with it. Skinned parts on different skeletons, with blend shapes, or too large to join get a canvas each, and strokes stop between them.</td>
+</tr>
+<tr>
+<td>Dense</td>
+<td>Fine on a desktop until very dense. Phones and browsers feel it first.</td>
+</tr>
+<tr>
+<td>Read/Write is off</td>
+<td>Painting needs it, and the check can't read the mesh without it. Make Paintable turns it on anyway.</td>
+</tr>
+<tr>
+<td>Second UV set, or new UVs</td>
+<td>Its main UVs overlap, reach outside the texture, or are missing. Your textures stay as they are.</td>
+</tr>
+<tr>
+<td>Uses little of the texture</td>
+<td>Paint looks softer.</td>
+</tr>
+<tr>
+<td>Too thin for this canvas</td>
+<td>Thin parts get less than a pixel, so paint looks streaked or dotted. It names the canvas that fixes it, if any (bigger ones use more memory, and brushes measured in pixels look smaller).</td>
+</tr>
+<tr>
+<td>Many UV pieces</td>
+<td>The brush doesn't care, but the fill bucket stops at each piece, so it colors odd patches.</td>
+</tr>
+<tr>
+<td>One-sided surface</td>
+<td>Those parts are invisible from behind, so they can't be painted from there.</td>
+</tr>
+<tr>
+<td>Nowhere to show paint</td>
+<td>The shader has no main texture slot the kit knows. Use a Lit or Unlit material, or add its name to <strong>Texture Properties</strong>.</td>
+</tr>
+<tr>
+<td>Camera inside</td>
+<td>A model's own camera can take over the screen, so paint lands away from the pointer.</td>
+</tr>
+<tr>
+<td>Batching Static</td>
+<td>A build merges static meshes into one that can't be read, so painting would fail there. Make Paintable takes the object out of static batching.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-make-paintable-treats-your-model">How Make Paintable treats your model</h2>
+<h3 id="models-in-parts">Models in parts</h3>
+<p>Mesh parts are joined into one mesh on a new child object, <strong>Paintable Mesh</strong>, because one canvas paints one mesh. The
+originals are hidden, not deleted, and keep their scripts and colliders.</p>
+<ul>
+<li>Skinned parts are joined into one skinned mesh when they share a skeleton and have no blend shapes. Otherwise each gets
+  its own canvas, the Console says so, and strokes stop where they meet.</li>
+<li>Parts that move won't take paint with them: to paint a moving part, select just that part.</li>
+<li>A model with several materials shows paint on all of them.</li>
+<li>Over 500,000 triangles, mesh parts aren't joined: the kit refuses and explains, because unwrapping them would stop the
+  editor too long. Skinned parts that large each keep their own canvas.</li>
+</ul>
+<h3 id="your-models-look-is-kept">Your model's look is kept</h3>
+<p>Painting starts from the model's own textures, and the eraser and Clear bring them back. Normal maps and other maps stay.</p>
+<ul>
+<li>One plain texture is used as it is. Several materials, tiling or generated UVs are drawn once into a new image,
+  <code>Starting Look.png</code>, in the object's folder.</li>
+<li>The material's color is drawn in too; a model of one plain color starts from that color, with no picture made.</li>
+<li>While painted, the material's color shows as white (on the object only; the material isn't changed), so paint shows its
+  true color: red on a dark gray model is red.</li>
+</ul>
+<p>To start on white instead, empty <strong>Background Texture</strong> on the Draw Canvas (the Object Paint Contest's objects do).</p>
+<h3 id="overlapping-uvs">Overlapping UVs</h3>
+<p>Overlapping UVs show paint in more than one place, as on Unity's built-in cube. <strong>Make Selected Object Paintable</strong> checks
+for this and paints on UVs without overlaps instead: the model's second set, Generate Lightmap UVs turned on in its import
+settings, or, for a mesh with no import settings, a copy saved in the object's folder. The Console says which.</p>
+<h3 id="files-the-kit-makes">Files the kit makes</h3>
+<p>Each object gets its own folder: <code>Assets/My Drawing Kit/Painted Objects/&lt;scene&gt;/&lt;object&gt;/</code> (<code>Unsaved Scene</code> until the scene
+is saved, then moved). It may hold a <strong>Joined Mesh</strong> (a model in parts, joined), a <strong>Mesh With New UVs</strong> (a copy unwrapped
+again) and a <strong>Starting Look</strong> (the picture painting starts from).</p>
+<p>Kit updates never touch them. <strong>Remove Painting</strong> offers to remove an object's files when nothing else uses them,
+restorably.</p>
+<h2 id="texture-size-sharpness">Texture size: Sharpness</h2>
+<p>Make Selected Object Paintable sizes each model's canvas to its surface, so paint is as sharp on a big object as on a small
+one: a 6 by 3 m wall gets 1536 by 768, a 1 m crate about 800 by 800. The brush's size is how big paint is; Sharpness is how
+fine it is inside.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sharpness</strong></td>
+<td>Canvas pixels a meter, for the whole project.</td>
+<td>256</td>
+</tr>
+<tr>
+<td><strong>Largest Canvas</strong></td>
+<td>The most a canvas gets, safe on phones and in browsers. A bigger object gets it, less sharp, and the message says how sharp and what to do (make its parts paintable one by one, raise Largest Canvas, or split the model).</td>
+<td>2048</td>
+</tr>
+</tbody>
+</table>
+<p>Both are on the Manager's <strong>Settings</strong> tab, kept in your project's <code>ProjectSettings</code> (kit updates keep them), with a note
+when a value is likely a bad choice.</p>
+<ul>
+<li><strong>Objects made paintable before</strong> keep their size. The <strong>My Scenes</strong> tab shows what the open scene's paint costs in
+  memory, and <strong>Size This Scene's Objects To Sharpness</strong> sizes them again.</li>
+<li><strong>A stretched Unity cube or sphere</strong> (a cube made a 40 m wall) is unwrapped as it's shaped, so the pixels go along its
+  length.</li>
+<li><strong>Close-up paint</strong> (a mural spot, a sidewalk for chalk) can have more: bristles and a roller's nap only show when a stroke
+  is several texture pixels wide. Give that object its own size (Override Canvas Settings &gt; Resolution).</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> Every player's copy of an object must have the same size.</p>
+</blockquote>
+<p>The Paint First Person demo uses 96 to 160 pixels a meter on its walls and ground, 256 on the props (at most a million
+pixels each) and the sidewalk, and 384 on the mural panel: about 21 million pixels, 80 MB before any painting.</p>
+<p>From an editor script, <code>UIMenu.ResizePaintedTexture(canvas, size)</code> gives a painted model a new size and redraws its
+starting picture (as Check My Model's bigger-canvas fix does). <code>PaintableTextureBaker.SizeForDensity(renderer, uvChannel,
+pixelsPerMeter)</code> works out the size for a density.</p>
+<h2 id="many-objects">Many objects</h2>
+<p>Select them all and use the menu item once. Each keeps its own strokes and undo; the scene shares one <strong>Painter</strong> and one
+<strong>Drawing Toolbar</strong>, so every object paints with your current color, brush and size, as its rules allow.</p>
+<ul>
+<li><strong>The toolbar and the keys</strong> work on the object you last pressed on, so reaching for the toolbar changes nothing. Set the
+  Painter's <strong>Brush Moves To</strong> to <strong>The object you point at</strong> to follow the pointer instead (it also shows each object's
+  own palette before you paint).</li>
+<li><strong>The brush cursor</strong> shows on whatever you point at, at the size it will paint there, or a no-sign where a press would
+  paint nothing (<strong>Shows Where It Won't Paint</strong>).</li>
+<li><strong>Undo and Redo</strong> run across all of them in the order you painted (<strong>Shared Undo</strong>), so an undo can happen on an object
+  you can't see. <strong>Repeat Undo While Held</strong> keeps going while Undo is held.</li>
+<li><strong>Clear</strong> only clears the object you last painted; Undo brings it back.</li>
+</ul>
+<p>These settings are under the Painter's <strong>Advanced</strong>. A game with one object per player can use its own setup, as Object
+Paint Contest does.</p>
+<blockquote>
+<p><strong>Note:</strong> Each object has its own texture, about 4 MB at 1024 x 1024 plus its undo history, so lower the resolution in
+its Canvas Settings if you have dozens.</p>
+</blockquote>
+<h2 id="keeping-the-painting">Keeping the painting</h2>
+<p>Select the painted object and choose <strong>GameObject &gt; EZPZ Draw &amp; Paint Kit &gt; Add Auto Save</strong>: the painting is still on it the
+next time the scene starts (Saving.md). If the model's UVs change later (a reimport or an edit), the old painting isn't put
+back, since it would land in the wrong places; the save is kept and the Console says so.</p>
+<h2 id="painting-together">Painting together</h2>
+<p>Select the model and choose <strong>EZPZ Draw &amp; Paint Kit → Make Selected Object Multiplayer</strong>. Everyone then paints the same
+object and sees each other's cursors; a late joiner gets everything painted so far. Host and Join from the bar at the top
+left. Paint alone, then host, and everyone who joins gets your painting.</p>
+<p>The <strong>Paint 3D</strong> demo is one already made (alone and together in one scene); <strong>Draw 2D</strong> is the flat version.</p>
+<h2 id="in-a-first-person-or-third-person-game">In a first-person or third-person game</h2>
+<p>Two prefabs in <strong>Paint Tools/</strong> set it all up; each also has a menu item that places it.</p>
+<table>
+<thead>
+<tr>
+<th>You have</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No player yet</td>
+<td>The <strong>First Person Paint Player</strong> prefab, or <strong>GameObject &gt; EZPZ Draw &amp; Paint Kit &gt; First Person Paint Player</strong></td>
+</tr>
+<tr>
+<td>Your own player</td>
+<td>The <strong>Paint Tools In Hand</strong> prefab on its camera, or <strong>GameObject &gt; EZPZ Draw &amp; Paint Kit &gt; Add Paint Tools To Selected Camera</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-ready-player">A ready player</h3>
+<p>The <strong>First Person Paint Player</strong> (its menu item places it where the Scene view looks) is a <strong>First Person Player</strong> looking
+through its own <strong>Eyes</strong>, which hold its <strong>Paint Tools In Hand</strong>: the kit's six paint tools with a <strong>Paint Tool Switcher</strong>.
+Press Play and paint what you made paintable.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WASD, Shift, Space, mouse</td>
+<td>Walk, run, jump, look</td>
+</tr>
+<tr>
+<td>Tab, or Esc</td>
+<td>Frees the mouse for the toolbar and menus</td>
+</tr>
+<tr>
+<td>1 to 6</td>
+<td>Take a tool out; the same number again puts it away</td>
+</tr>
+<tr>
+<td>Mouse wheel</td>
+<td>Goes through the tools</td>
+</tr>
+<tr>
+<td>[ and ]</td>
+<td>Change the tool's size</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Its Eyes are tagged MainCamera: the menu turns your scene's other Main Cameras off. Dragging the prefab in, turn yours off
+  or delete it.</li>
+<li>A scene has one such player: the menu adds no second and selects the one it has.</li>
+<li>The player stays at the top of the scene (it's your game's); the kit's own pieces go in the <strong>Drawing Kit</strong> object.</li>
+<li>The First Person Player is a plain Character Controller with Input Action fields (Move, Look, Run, Jump, Toggle Mouse,
+  Free Mouse); nothing in the kit needs it. Change a key in its Inspector, or switch an action to <strong>Use Reference</strong> for your
+  own Input Actions asset. Without the Input System it reads the Input Manager's axes and keys.</li>
+</ul>
+<h3 id="your-own-player">Your own player</h3>
+<p>Drag the <strong>Paint Tools In Hand</strong> prefab onto the camera your player looks through, or select the camera and use the menu
+item above. The six tools go in its hand with their Paint Tool Switcher; your controller stays as it is.</p>
+<p>The tools are placed for a 60-degree view; on another (Starter Assets uses 40, a zoom changes it), the switcher's <strong>Framed
+For View</strong> keeps the tool that's out the same on screen. For your own tools under your camera, set it to that camera's
+view.</p>
+<p>The kit never takes over your movement, cursor or input:</p>
+<ul>
+<li><strong>The pointer:</strong> the Painter paints at the screen center while your controller hides or locks the mouse pointer, and
+  stops while it shows (your pause menu, the toolbar, Esc in the editor). Nothing to wire; the Painter's <code>IsPointerFree</code>
+  says which.</li>
+<li><strong>The keys:</strong> the switcher's keys are its own Input Actions (1 to 9, the wheel, [ and ]). When they meet your game's
+  actions, the menu says which (Unity 6's default actions use 1 and 2 for Previous and Next). Change them, point them at
+  your own actions, or drive the switcher from your code.</li>
+</ul>
+<h3 id="driving-the-switcher-from-your-game">Driving the switcher from your game</h3>
+<p>From your weapon switch or inventory: <code>Pick(place)</code>, <code>Step(step)</code>, <code>SetOut(out)</code>, <code>MakePaintBigger()</code> and
+<code>MakePaintSmaller()</code> all show in a UnityEvent's list (Player Input's events, a UI button). <code>OnPicked</code> says which tool came
+out. Each tool's <code>TakeOut()</code> and <code>PutAway()</code> work too.</p>
+<p>To keep something of your own in hand among the tools (a gun, a flashlight), put your own subclass of Paint Tool Switcher on
+the Paint Tools In Hand in place of the kit's, as the Paint First Person demo's Tool Switcher does for its paintball gun.</p>
+<h3 id="painting-with-your-own-button">Painting with your own button</h3>
+<p>Set the Painter's <strong>Paints With</strong> to <strong>Input Action</strong> and point <strong>Paint Action</strong> at your own action (your Attack, your "Use
+Item"), or to <strong>Key</strong>, so the left mouse button stays your game's. <strong>Code Only</strong> paints only from <code>painter.Press()</code> and
+<code>painter.Release()</code>. The kit never turns your actions on or off: when your pause menu switches Player Input to its UI
+controls, painting stops.</p>
+<h3 id="what-the-menus-set-up">What the menus set up</h3>
+<ul>
+<li>A scene without a Painter gets the kit's default one at Play.</li>
+<li>With a Paint Tool Switcher in the scene, the Painter paints at the center of its camera, only while a tool is out. The
+  Painter's <strong>Paints At</strong>, <strong>Paints Only With Tool</strong> and <strong>Looks Through</strong> are for scenes without one.</li>
+<li>The menus set your camera's near plane to 5 cm when it was further (the tools sit 30 to 55 cm from the eyes).</li>
+<li>When the scene has none, they add the scene's <strong>Painter</strong> and the <strong>Compact Toolbar</strong> (color, size and undo; the tool in
+  hand picks the brush). In a scene played together they add <strong>Shared Paint Tools</strong>, so each player sees the tools in the
+  others' hands (delete it if you don't want that); a scene played alone gets it from Make Selected Object Multiplayer.</li>
+</ul>
+<p>A prefab dragged in plays alone, without what the menus add; add the toolbar with <strong>Add Drawing Toolbar</strong>. The full Drawing
+Toolbar works too (right-click its Drawing Kit UI, Switch To Full Toolbar); its tool buttons and Stickers hide while a tool
+in hand decides.</p>
+<h3 id="without-a-paint-tool-switcher">Without a Paint Tool Switcher</h3>
+<p>Set it on the scene's <strong>Painter</strong>:</p>
+<ul>
+<li><strong>Crosshair:</strong> set <strong>Paints At</strong> to <strong>Screen center (crosshair)</strong>. Paint lands where the middle of the screen points, and
+  UI under the crosshair doesn't block it. The view gestures (Space and a drag to pan, the wheel to zoom) are off, so your
+  game's keys never stop the paint.</li>
+<li><strong>Only while holding a spray can:</strong> <code>painter.enabled = holdingCan</code>. Off, nothing paints and no cursor shows. With Paint
+  Tools, the Painter's <strong>Paints Only With Tool</strong> does it for you.</li>
+<li><strong>Reach:</strong> <strong>Aim Reach</strong> is how far paint reaches from the camera (30 m by default; along an object, from it); past it
+  nothing paints and the ring hides. A Paint Tool that's out uses its own Reach.</li>
+</ul>
+<h2 id="tools-in-hand-paint-tool">Tools in hand (Paint Tool)</h2>
+<p>The menu items above put the kit's six tools (in <strong>Paint Tools/</strong>) in hand. The can and the brush are CC0 models, the
+others shapes made by the kit; swap in your own.</p>
+<table>
+<thead>
+<tr>
+<th>Tool (its brush)</th>
+<th>How it paints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spray Can</td>
+<td>A soft haze that builds up</td>
+</tr>
+<tr>
+<td>Paintbrush (Flat Brush)</td>
+<td>A flat band of streaks, turned with the stroke</td>
+</tr>
+<tr>
+<td>Marker (Brush)</td>
+<td>A crisp opaque line</td>
+</tr>
+<tr>
+<td>Chalk (Crayon)</td>
+<td>Grainy</td>
+</tr>
+<tr>
+<td>Roller</td>
+<td>A stippled coat, heavier at its ends</td>
+</tr>
+<tr>
+<td>Pressure Washer (Jet)</td>
+<td>A soft stripe of clean</td>
+</tr>
+</tbody>
+</table>
+<p>To place one yourself, put it under your camera; for your own tool, put a <strong>Paint Tool</strong> (Add Component &gt; EZPZ Draw &amp; Paint Kit) on
+its model. Take it out with a Paint Tool Switcher, or with its <code>TakeOut()</code> and <code>PutAway()</code> from your weapon or item switch.
+A brush can also run out of paint along a stroke, for a simulator game (Brushes.md, Running Out).</p>
+<h3 id="what-a-tool-sets-while-its-out">What a tool sets while it's out</h3>
+<table>
+<thead>
+<tr>
+<th>Paint Tool setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brushes</strong></td>
+<td>The first is the one it starts with, <code>NextBrush()</code> goes to the others, and they're the only ones the player may pick.</td>
+</tr>
+<tr>
+<td><strong>Starting Size</strong>, <strong>Smallest Size</strong>, <strong>Largest Size</strong></td>
+<td>In centimeters. Each tool keeps the brush and size it was left at.</td>
+</tr>
+<tr>
+<td><strong>Sprays</strong></td>
+<td>On: paint leaves the <strong>Tip</strong> as a cone, one size on your screen, nothing past <strong>Reach</strong> from the tip; a Paint Effect on the tip shows the mist. Off: the tool touches, painting only within Reach of the eyes.</td>
+</tr>
+<tr>
+<td><strong>Erases</strong></td>
+<td>The Painter uses the eraser while the tool is out (see <a href="#washing-things-clean">Washing things clean</a>).</td>
+</tr>
+</tbody>
+</table>
+<p>The Painter's own settings come back when the tool is put away. Taking one tool out puts the other away and ends its
+stroke. With a Paint Tool Switcher in the scene, or the Painter's <strong>Paints Only With Tool</strong> on, nothing paints and no cursor
+or toolbar shows while no tool is out, and the toolbars offer no tool to switch to (Eraser, Fill...).</p>
+<h3 id="how-a-tool-looks-in-the-hand">How a tool looks in the hand</h3>
+<ul>
+<li><strong>Paint Tool Mover:</strong> a tool that touches <strong>Reaches Out</strong> to the paint. With <strong>Turns With Stroke</strong> it lies along the
+  stamp's long side (a roller, its X axis being its roller, leans at most 30 degrees from straight in). A spray with a long
+  nozzle <strong>Aims At Paint</strong>, turning toward where the paint lands: hold it pointing about where the player looks.</li>
+<li><strong>Paint Tinter:</strong> parts in the paint's color (a cap, the bristles).</li>
+</ul>
+<p>Online, the others see it by its <strong>Tool Number</strong> (<a href="networking.html"><code>Networking.md</code></a>, "Other players' tools").</p>
+<h2 id="washing-things-clean">Washing things clean</h2>
+<p>An object can start under a cover (grime, snow, dust, a scratch card's silver) that the eraser takes off down to its own
+look.</p>
+<ol>
+<li>On the object's Draw Canvas, open the component's menu (the three dots) and choose <strong>Cover With A Picture</strong>. Select
+   several objects first to cover them all.</li>
+<li>Pick a picture (mud, say), a <strong>Tint</strong>, a <strong>Tile Size</strong> in meters and a <strong>Strength</strong>, and set the <strong>Uneven</strong> settings.</li>
+<li>Press <strong>Cover It</strong>.</li>
+<li>Give the objects Canvas Paint Rules with <strong>Enable Eraser</strong> on.</li>
+<li>Hand the player a tool that <strong>Erases</strong>, such as the kit's <strong>Pressure Washer</strong> (Paint Tools/).</li>
+</ol>
+<p>The Paint First Person demo's wash bay is built this way.</p>
+<p><strong>Uneven</strong> lays the dirt in <strong>Patches</strong> (of a <strong>Patch Size</strong> in meters), in <strong>Streaks</strong> down upright surfaces, packed <strong>In
+Hollows</strong> (thinner on bumps), <strong>Heavier Lower Down</strong>, and in lighter and darker <strong>Shades</strong>. Each object gets its own
+pattern; all at 0 lays it the same everywhere.</p>
+<p>The picture is laid on from three sides, so it crosses seams and keeps one size on any object. It's saved as Cover.png beside the object's starting look, and the Draw Canvas gets <strong>Starts Covered</strong> with it
+as its <strong>Cover Texture</strong>. Turn Starts Covered off to remove it; one undo takes it back. <strong>Clear</strong> brings the cover back, as a
+step in the history (Undo brings the washing back).</p>
+<h3 id="the-pressure-washer">The Pressure Washer</h3>
+<p>It sprays the <strong>Jet</strong> brush, which shapes the eraser (Brushes.md, As An Eraser), with a 4.5 m reach and pressure from
+distance: up close a narrow clean stripe, farther away wider and fainter, needing a second pass. On objects whose rules have
+no eraser, it sprays water and cleans nothing.</p>
+<p>Online, washing is shared like paint, and a late joiner sees the cover with the washing since. To let any player bring the
+cover back (a reset button), set the objects' Networked Canvas <strong>Clear Permission</strong> to Anyone Who Can Draw.</p>
+<h2 id="sprays-hoses-and-wands">Sprays, hoses and wands</h2>
+<p>On the Painter, <strong>Pressure From Distance</strong> makes pressure the distance from <strong>Distance From</strong> (the tip) to where the paint
+lands, between <strong>Near Distance</strong> and <strong>Far Distance</strong>. <strong>Stops At Far Distance</strong> makes Far Distance the reach: nothing paints
+past it, and painting starts once the tip comes in reach with the button still held.</p>
+<p>With the <strong>Airbrush</strong> and Near Distance 0 the spray is a cone: twice as far, twice as wide and fainter, one size on your
+screen. Everything you see under its round takes paint (a crate's slats and the ground between them), nothing hidden behind
+something in front does, and its light shows exactly that round.</p>
+<h3 id="a-real-spray-the-brushs-sprays">A real spray (the brush's Sprays)</h3>
+<p>A brush with <strong>Sprays</strong> (Brushes.md), with Pressure From Distance, paints like a can:</p>
+<ul>
+<li>Its paint leaves Distance From (the nozzle) as a cone, as wide at the end of its reach as the brush size.</li>
+<li>It lands as a soft body (the brush's <strong>Core Size</strong>, solid to where its <strong>Hardness</strong> edge begins), with fine specks round it
+  if its <strong>Specks</strong> is above 0 (the Airbrush's is 0).</li>
+<li>The body lands on every object it covers there (both walls of a corner, the floor and a car beside it); one undo takes the
+  whole press back.</li>
+<li>Nothing paints through something in front or farther than Far Distance.</li>
+<li>Held still, it builds up. Online it sends about 190 bytes a second while spraying.</li>
+</ul>
+<p>Give it a size range in centimeters (the Paint Tool's Smallest and Largest Size), as the demo's spray can does. Its cursor
+is a soft light in the paint's color wherever the paint will land; the theme's Cursor Look sets how strongly it shows
+(<strong>Brightness</strong>, and the <strong>Rim Color</strong>'s alpha).</p>
+<p>Online, a <strong>Paint Tool Sharer</strong> shows the other players your can and its spray, and <strong>Remote Paint Tools</strong> shows theirs
+(<a href="networking.html"><code>Networking.md</code></a>, "Other players' tools").</p>
+<h3 id="mist-jets-and-sound">Mist, jets and sound</h3>
+<p>Add a <strong>Paint Effect</strong> to the tip for a mist and a sound. Its <strong>Look</strong> is a <strong>Mist</strong> (soft dots in a cone: a spray can) or a
+<strong>Water Jet</strong> (fast streaks in a flat fan, breaking into droplets: a pressure washer). A Water Jet leaves straight out of the
+nozzle, so give the tool a Paint Tool Mover that Aims At Paint. Its <strong>Speed</strong> is 30 m a second for the can, 100 for the
+washer. Its drops stop at colliders (none flies through a wall).</p>
+<ul>
+<li><strong>Follows Painter</strong> off: drive it from code (<code>Spray</code>, <code>StopSpraying</code>; <code>TryGetSpray</code> reads what one shows).</li>
+<li><strong>Sound From Here</strong> plays its sound from its spot in the world.</li>
+</ul>
+<p>A <strong>Splash Effect</strong> beside it shows water landing (droplets, a drifting mist, walls dripping for a while, a few drops from
+the nozzle when the spray stops), for the other players' tools too.</p>
+<h2 id="painting-in-the-world">Painting in the world</h2>
+<h3 id="brush-sizes-in-centimeters">Brush sizes in centimeters</h3>
+<p>In the world a brush size is centimeters, the same on every object whatever its texture, between the Painter's
+<strong>Smallest Size In World</strong> and <strong>Largest Size In World</strong> (1 to 20 by default; a Paint Tool in hand brings its own). Flat
+canvases on the screen keep pixels. No object cuts the size.</p>
+<h3 id="crosses-gaps">Crosses Gaps</h3>
+<p>The Painter's <strong>Crosses Gaps</strong> decides whether paint reaches separate pieces and objects under the brush, and whether one
+press goes on from one object onto the next. The brush cursor shows which.</p>
+<table>
+<thead>
+<tr>
+<th>Crosses Gaps</th>
+<th>What paint does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On (the default)</td>
+<td>Reaches the pieces and objects under the brush that don't face away, like real paint: a spray over a fist and the beard behind it, a stroke from the floor up a crate.</td>
+</tr>
+<tr>
+<td>Off (the 3D demo, Object Paint Contest)</td>
+<td>Each stamp stays on the piece it lands on and wraps round it, and a press stays on the piece it began on, so parts can be painted precisely.</td>
+</tr>
+</tbody>
+</table>
+<p>With it on, a brush that touches (a roller, a marker) goes on only to what's beside where it painted. When the aim slips off
+an edge onto something behind (a fist, then the floor), the stroke lifts until the aim comes back or rests on the new thing
+for half a second; a spray paints what's behind. Every player, save and replay paints a stroke with its painter's choice.</p>
+<h3 id="one-press-across-objects">One press across objects</h3>
+<p>A brush or eraser stroke that moves from one painted object onto another (the floor, then a car) goes on painting the second
+in the same press, and one undo takes the whole press back, alone and online (the Painter's Shared Undo). Shapes, stickers and
+selections stay on the object they started on.</p>
+<h3 id="things-in-front-of-each-other">Things in front of each other</h3>
+<p>The nearest painted thing under the pointer is painted: a poster (a painted sprite) or a world-space board on a painted wall
+takes the paint, not the wall. Something in front with a collider, painted or not, stops paint reaching what's behind it.</p>
+<h3 id="your-keys-stay-yours">Your keys stay yours</h3>
+<p>Make Paintable takes no keys. Keyboard shortcuts are their own object, added only by <strong>Add Keyboard Shortcuts</strong> (which logs
+the keys it takes); they work only while the Painter is on, and deleting the object frees them.</p>
+<h2 id="big-brushes-on-detailed-models">Big brushes on detailed models</h2>
+<p>A stamp costs the brush's area times the model's triangles per area, not the texture: a 40 cm spray on a model of 86,000
+triangles in 80 cm took 12 to 15 ms a stamp. A brush held still costs little after its first stamp.</p>
+<p>For objects players paint with big brushes, use a lighter mesh. Unity 6.2 and later make one with Mesh LOD
+(<code>MeshLodUtility.GenerateMeshLods</code>, then a level's triangles as a mesh of their own; the texture layout stays). The Paint
+First Person demo's fire hydrants are made this way, 86,316 triangles down to 15,738.</p>
+<h2 id="your-own-cameras-aim-and-parts">Your own cameras, aim and parts</h2>
+<ul>
+<li><strong>A camera not tagged MainCamera:</strong> the Painter looks through the camera drawing the screen and says once which. To choose,
+  set <strong>Looks Through</strong> to <strong>This Camera</strong> and drag yours into <strong>View Camera</strong>, or call <code>painter.LookThrough(camera)</code> while
+  playing (<code>LookThrough(null)</code> goes back to the Main Camera). A Paint Tool Switcher's camera always wins.</li>
+<li><strong>Split screen:</strong> one Painter per scene, so one player paints at a time on one machine. Several players paint together
+  online (<a href="networking.html"><code>Networking.md</code></a>).</li>
+<li><strong>Aiming from an object</strong> (a wand, a VR controller): <strong>Paints At: Along an object</strong>, with the object in <strong>Aim From</strong>.
+  Paint lands where a ray from its front (its blue arrow) meets a painted object the camera can see. Point <strong>Paint Action</strong>
+  at your controller's trigger. Not yet tried on a headset.</li>
+<li><strong>Only some parts of a model</strong> (a car's body, not its windows): set the slot in <strong>Material Index</strong> on the Mesh Canvas
+  Surface, or all with <strong>All Material Slots</strong> (Make Paintable turns it on). With one slot, the others take no paint and no
+  cursor, and still hide what's behind them.</li>
+<li><strong>Unity Terrain can't be painted:</strong> it has no mesh with a texture of its own. For ground players paint, use a mesh (a
+  plane, a ground model). Make Paintable says so.</li>
+</ul>
+<h2 id="what-makes-a-good-model">What makes a good model</h2>
+<ul>
+<li><strong>UVs without overlaps.</strong> A shared or mirrored unwrap shows paint in more than one place. Without the menu item, turn on
+  <strong>Generate Lightmap UVs</strong> in the import settings and set <strong>UV Channel</strong> to 1 on the surface (more seams, but it works for
+  nearly any model).</li>
+<li><strong>Few UV islands, with seams out of sight.</strong> An island is one connected piece of the unwrap; its border is a seam on the
+  model. Up to about 100 is fine, fewer is better.</li>
+<li><strong>One mesh</strong> per canvas. <strong>Make Selected Object Paintable</strong> joins parts for you; by hand, join them first.</li>
+<li><strong>Even texture use.</strong> A brush looks bigger on parts of the model that use less texture.</li>
+</ul>
+<h3 id="skinned-characters-work">Skinned characters work</h3>
+<p>Paint moves with the model, and it can be painted while it animates. <strong>Skinned Pose Check Seconds</strong> on the surface sets how
+closely the brush follows a moving character; a character costs nothing while players paint elsewhere.</p>
+<ul>
+<li>The brush measures distance on the unposed model, so it can look stretched at bent joints.</li>
+<li>Parts are joined or kept apart as in <a href="#models-in-parts">Models in parts</a>.</li>
+<li>Game templates that swap the object, such as Object Paint Contest, take regular meshes only.</li>
+<li>To have a character move the same for every player (a dancer), give it a <strong>Step Keeper</strong> (<a href="networking.html"><code>Networking.md</code></a>, "One time for
+  everyone"), as the Paint First Person demo's dancer has.</li>
+</ul>
+<h2 id="how-painting-differs-from-a-flat-canvas">How painting differs from a flat canvas</h2>
+<h3 id="the-brush-cursor">The brush cursor</h3>
+<p>The brush cursor is the next stamp itself (its tip, size and turn), lit on the object where the stamp reaches and lying
+over edges and corners as the paint will. It fades out where nothing is in reach; one too small to see is shown flat.</p>
+<p>Its look is the theme's Cursor Look (UI.md, "Cursors"). To hide it, turn off the Painter's <strong>Show Cursor</strong> (under
+<strong>Advanced</strong>). Other players' cursors stay flat.</p>
+<h3 id="tools-on-a-model">Tools on a model</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>On a 3D model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fill</strong></td>
+<td>Colors one UV island at most, never the whole model.</td>
+</tr>
+<tr>
+<td><strong>Gradients</strong></td>
+<td>Color one UV island and blend along the texture, so on a curved piece the blend follows its unwrap.</td>
+</tr>
+<tr>
+<td><strong>Patterns</strong> (Stripes, Dots...)</td>
+<td>Tile across the texture, so each piece shows them at its own angle and size, breaking where pieces meet.</td>
+</tr>
+<tr>
+<td><strong>Smudge, Oil and the effect brushes</strong> (Blur, Clone, Lighten, Darken, Desaturate, Saturate)</td>
+<td>Read the paint under them, the model's own look included: Oil mixes a brick wall's color into its paint. For paint that keeps its own color, use a brush without Pickup (the kit's Bristle).</td>
+</tr>
+<tr>
+<td><strong>Shape tools and symmetry</strong></td>
+<td>Off on a model that bends (they work on the flat texture), dimmed on the toolbar there. A flat object (a board, a floor) keeps them.</td>
+</tr>
+<tr>
+<td><strong>Selection</strong></td>
+<td>For drawings made with Unity UI only (Selection.md).</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note:</strong> Fills depend on the mesh. Every player needs the same model, or their fills will differ.</p>
+</blockquote>
+<h3 id="strokes-and-seams">Strokes and seams</h3>
+<ul>
+<li><strong>Strokes</strong> go on across a seam, and lift when they leave the object or jump far across it, still one stroke for undo.</li>
+<li><strong>Brush stamps</strong> stay on the island the stroke is on, so they don't show up on another part of the model.</li>
+<li><strong>Paint lands in whole texels.</strong> On a big object with a small canvas (a 6 m wall), a small brush's paint can look up to a
+  texel wider than the cursor. Raise the canvas Resolution for finer paint.</li>
+<li><strong>Separate pieces</strong> (a beam on a wall, plates of armor) follow <a href="#crosses-gaps">Crosses Gaps</a>.</li>
+</ul>
+<h2 id="surface-brush">Surface brush</h2>
+<p>Every model paints with the surface brush: stamps paint by distance along the model, not as flat squares on the texture,
+so there are no cuts at seams and the brush is the same size everywhere. Every brush works with it.</p>
+<ul>
+<li><strong>Everything inside the brush's round takes paint</strong>, on a rim, a crease or a limb as on a flat wall; a face turned away
+  from you stays clean (the far side of a thin wall).</li>
+<li><strong>Strokes replay exactly.</strong> Each stamp keeps how it was held (on a character, the pose of the bones under it), so other
+  players, saves, replays and undo paint the same whatever the character does next. A stroke from code without an aim lies
+  as the surface faces.</li>
+<li><strong>At most 32 bones a stamp.</strong> Over a dense face rig under a huge brush, the bones with the least of their part under it
+  take no paint from it.</li>
+<li><strong>UVs still matter:</strong> paint is stored in a texture, so the model still needs UVs without overlaps, and <strong>Fill</strong> still
+  covers one UV island.</li>
+<li><strong>Cost:</strong> heavier on detailed models, with big brushes and on phones (see <a href="#big-brushes-on-detailed-models">Big brushes on detailed models</a>).</li>
+<li><strong>A tool that touches rests on what its width meets:</strong> over a slatted crate or a grate, a roller or brush paints the slats
+  instead of slipping through. A spray's aim stays thin.</li>
+<li><strong>A long tip turns with your aim:</strong> the roller's bar lies across the way you sweep.</li>
+<li><strong>Surface Wrap Angle</strong> (on the Mesh Canvas Surface): how far around a bend paint goes. Lower keeps paint off sharp corners
+  and the far side of thin walls. One stamp paints faces turned up to 89 degrees from the way it lies.</li>
+</ul>
+<h2 id="lighting-and-backdrop">Lighting and backdrop</h2>
+<p>Paint is lit like any surface, so strong shadows hide it (HDRP's are much stronger by default than URP's). For a fill light
+and a plain backdrop on every pipeline, add <strong>Simple Stage Lighting</strong> to any object and assign its <strong>Main Light</strong> (it
+copies it, with each pipeline's own light settings) and <strong>Stage Camera</strong> (which gets the backdrop, as do pictures of
+objects).</p>
+<p>Paint lands and renders correctly on Built-in, URP and HDRP, but they don't look the same. HDRP's exposure and light units
+differ: Fit the Kit gives the kit's own scenes an exposure and sky that show them as URP does. Light your own scene for the
+look you want.</p>
+<p><strong>Picking a color from the scene:</strong> <code>ObjectPicture.TrySampleColor(camera, screenPosition, out color)</code> reads what a camera
+sees, with no UI in the way. It renders once, so use it for a click, not every frame. On a lit object a picked color is lit
+again when painted, so it comes out darker.</p>
+<h2 id="components">Components</h2>
+<ul>
+<li><strong>Mesh Canvas Surface:</strong> shows the canvas on the mesh and turns the pointer into canvas positions. <strong>UV Channel</strong>,
+  <strong>Surface Wrap Angle</strong>, <strong>Material Index</strong>, plus a <strong>Paintable Mesh Check</strong>.</li>
+<li><strong>Canvas Orbit Camera:</strong> drag from empty space to orbit; middle-drag, Space+drag and two fingers too; wheel or pinch to
+  zoom. <strong>Right Drag Pans</strong> on the input bridge adds right-drag. View only, nothing is sent to other players.<ul>
+<li><strong>Frames:</strong> <strong>This Object</strong> (the one you set) or <strong>Set From Code</strong> (a game's Canvas Placer frames the object it shows).</li>
+<li><strong>Frame In:</strong> <strong>This Box</strong> with a <strong>View Area</strong> (a UI rectangle marking the free part of the screen) fits the object
+  there, not behind your tools; <strong>Whole Screen</strong> uses all of it.</li>
+<li><code>SetTurntable(degreesPerSecond)</code> turns the object slowly; dragging takes over for a moment. <code>ArriveNow()</code> ends the
+  ease to a new view at once (after a cut, or before taking a picture).</li>
+</ul>
+</li>
+<li><strong>Canvas Settings → Generate Mipmaps:</strong> stops a painted object shimmering at a distance.</li>
+<li><strong>Brush Cursor:</strong> the UI kit's cursor follows the pointer on 3D objects too and shows the brush's real size there.</li>
+</ul>
+<h2 id="from-code">From code</h2>
+<ul>
+<li><code>painter.SetBrush("Spray")</code>, <code>painter.SetColor</code>, <code>painter.SetSize</code>, <code>painter.SetTool</code>: the brush. The Painter's
+  <strong>Brushes</strong> limits which brushes the player may use (the toolbar's picker too).</li>
+<li><code>Painter.IsPainting</code> is true while the player is painting on any object: use it to pause the camera.</li>
+<li><code>canvas.SetPaintRegions(map)</code>: applies an island map to a canvas (Mesh Canvas Surface does this for you).</li>
+<li><code>canvas.SetSurfacePaint(new MeshPaintData(vertices, uvs, normals, triangles, islands))</code>: the model's shape, for paint that follows it (Mesh Canvas Surface does this for you).</li>
+<li><code>canvas.BreakStroke()</code>: lifts the brush inside the local stroke.</li>
+<li><code>new UVIslandMap(uvs, triangles)</code>: works out a mesh's islands. <code>Analyze(resolution)</code> gives the numbers behind the check.</li>
+<li><code>orbitCamera.SetSurface(surface)</code>, <code>orbitCamera.ResetView()</code>, <code>orbitCamera.SetViewArea(rect)</code>, <code>orbitCamera.SetTurntable(speed)</code>.</li>
+<li><code>ObjectPicture.Render(camera, surface.WorldBounds, yaw, pitch, size)</code>: a square picture of the painted object, for galleries and <code>DrawingSave.Preview</code>. A canvas capture only shows the flat texture.</li>
+</ul>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

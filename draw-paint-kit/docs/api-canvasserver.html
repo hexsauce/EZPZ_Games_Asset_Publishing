@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CanvasServer - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Multiplayer/CanvasServer.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html" aria-current="page">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-multiplayer.html">Multiplayer</a></p>
+<article>
+<h1 id="canvasserver">CanvasServer</h1>
+<p><em>class</em> in <code>Runtime/Multiplayer/CanvasServer.cs</code></p>
+<p>Server side of a networked canvas. Netcode-agnostic: it keeps the authoritative stroke history, checks every message against the rules, and relays strokes to the players allowed to see them. It does not draw anything itself, so it also runs on dedicated servers. Game modes talk to this class: SetCanDraw, SetVisibility, SetCanvasOwner, ServerClear, OnStrokeCompleted...</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>event Action&lt;int&gt; OnPlayerJoined</code></td>
+<td>Raised after a player joined this canvas and was sent their session and a copy of it. The int is their player id.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;int&gt; OnPlayerLeft</code></td>
+<td>Raised after a player left this canvas. The int is their player id.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;Stroke&gt; OnStrokeCompleted</code></td>
+<td>A stroke was accepted and added to the history. Game modes use this to count strokes or end turns.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;int, string&gt; OnStrokeRejected</code></td>
+<td>A player's stroke was rejected. The string says why.</td>
+</tr>
+<tr>
+<td><code>event Action OnCleared</code></td>
+<td>Raised after ServerClear cleared the canvas for everyone (a player's Clear arrives as a stroke instead).</td>
+</tr>
+<tr>
+<td><code>event Action OnHistoryChanged</code></td>
+<td>The painting changed: a stroke finished, an undo, a redo, a clear or a load. Savers listen (a dedicated server has no canvas on screen to watch).</td>
+</tr>
+<tr>
+<td><code>CanvasServer(DrawCanvas canvas, ICanvasServerTransport transport, CanvasPermissions permissions, SyncSettings sync)</code></td>
+<td>Makes the server side of this canvas, reaching players through this transport. Nothing happens until Start.</td>
+</tr>
+<tr>
+<td><code>DrawCanvas Canvas</code></td>
+<td>The canvas whose shared painting this server keeps.</td>
+</tr>
+<tr>
+<td><code>int HostPlayerId</code></td>
+<td>The host's player id, or -1 on a dedicated server.</td>
+</tr>
+<tr>
+<td><code>int CanvasOwnerId</code></td>
+<td>The player who owns this canvas, or -1. Used by the CanvasOwner permission and visibility modes.</td>
+</tr>
+<tr>
+<td><code>ICanvasPermissionPolicy Policy</code></td>
+<td>Custom rules. Null means the sync settings decide everything.</td>
+</tr>
+<tr>
+<td><code>IReadOnlyList&lt;int&gt; Players</code></td>
+<td>Ids of every player who has joined this canvas.</td>
+</tr>
+<tr>
+<td><code>int StrokeCount</code></td>
+<td>How many strokes the shared painting holds (undone ones not counted).</td>
+</tr>
+<tr>
+<td><code>bool HasPaint</code></td>
+<td>True if something painted shows on this canvas (not cleared, not empty).</td>
+</tr>
+<tr>
+<td><code>bool KeepsWhatsPainted</code></td>
+<td>When hosting starts, what's already painted on the canvas (painted alone first) becomes the shared painting, so the players who join see it. Off: hosting starts blank. Set it before <code>Start</code>.</td>
+</tr>
+<tr>
+<td><code>bool HostMayUndoLoaded</code></td>
+<td>The host's undo also takes back pinned (loaded) strokes, after its own, and its redo puts them back.</td>
+</tr>
+<tr>
+<td><code>void SetPolicy(ICanvasPermissionPolicy value)</code></td>
+<td>Lets your policy decide per player (null: the permissions alone); players whose rights change hear at once.</td>
+</tr>
+<tr>
+<td><code>void SetHostMayUndoLoaded(bool value)</code></td>
+<td>Lets the host's undo reach a loaded painting's strokes; players whose rights change hear at once.</td>
+</tr>
+<tr>
+<td><code>void Stop()</code></td>
+<td>Stops serving: forgets the players, the strokes in progress and the replay history, and stops following the canvas's settings.</td>
+</tr>
+<tr>
+<td><code>void Tick(float deltaTime)</code></td>
+<td>Call every frame with the frame time. Refills each player's rate limit.</td>
+</tr>
+<tr>
+<td><code>bool CanDraw(int playerId)</code></td>
+<td>True if this player may draw (Draw Permission and SetCanDraw overrides, or your Canvas Permission Policy).</td>
+</tr>
+<tr>
+<td><code>bool CanClear(int playerId)</code></td>
+<td>True if this player may clear the canvas (Clear Permission, or your Canvas Permission Policy).</td>
+</tr>
+<tr>
+<td><code>bool CanAdjust(int playerId)</code></td>
+<td>True if this player may adjust the whole painting (Adjust Permission, or your Canvas Permission Policy).</td>
+</tr>
+<tr>
+<td><code>bool CanSelect(int playerId)</code></td>
+<td>True if this player may place a selection (Selection Permission, or your Canvas Permission Policy).</td>
+</tr>
+<tr>
+<td><code>bool CanChangeLayers(int playerId)</code></td>
+<td>True if this player may change the layers (Layer Permission, or your Canvas Permission Policy).</td>
+</tr>
+<tr>
+<td><code>bool CanUndo(int playerId)</code></td>
+<td>True if this player may undo their own strokes, which redo needs too (Allow Undo, or your Canvas Permission Policy).</td>
+</tr>
+<tr>
+<td><code>bool CanSee(int viewerId, int strokeOwnerId)</code></td>
+<td>True if this viewer receives this player's strokes and cursor; players always see their own (Visibility, or your Canvas Permission Policy).</td>
+</tr>
+<tr>
+<td><code>bool DefaultCanDraw(int playerId)</code></td>
+<td>The draw rule from the sync settings and SetCanDraw overrides, ignoring any custom policy.</td>
+</tr>
+<tr>
+<td><code>bool DefaultCanClear(int playerId)</code></td>
+<td>The clear rule from the canvas's Clear Permission, ignoring any custom policy.</td>
+</tr>
+<tr>
+<td><code>bool DefaultCanAdjust(int playerId)</code></td>
+<td>The adjust rule from the canvas's Adjust Permission, ignoring any custom policy.</td>
+</tr>
+<tr>
+<td><code>bool DefaultCanSelect(int playerId)</code></td>
+<td>The selection rule from the canvas's Selection Permission, ignoring any custom policy.</td>
+</tr>
+<tr>
+<td><code>bool DefaultCanChangeLayers(int playerId)</code></td>
+<td>The layer rule from the canvas's Layer Permission, ignoring any custom policy.</td>
+</tr>
+<tr>
+<td><code>bool DefaultCanUndo(int playerId)</code></td>
+<td>The undo rule from the canvas's Allow Undo (the same for every player), ignoring any custom policy.</td>
+</tr>
+<tr>
+<td><code>bool DefaultCanSee(int viewerId, int strokeOwnerId)</code></td>
+<td>The visibility rule from the canvas's Visibility, ignoring any custom policy; a player's own strokes are left to CanSee.</td>
+</tr>
+<tr>
+<td><code>void SetCanDraw(int playerId, bool canDraw)</code></td>
+<td>Lets one player draw (or not) regardless of the draw permission mode. Turn-based modes use this.</td>
+</tr>
+<tr>
+<td><code>void SetSoleDrawer(int playerId)</code></td>
+<td>Only this player may draw (pass -1 for nobody). One update for everyone instead of several.</td>
+</tr>
+<tr>
+<td><code>void AllowEveryone()</code></td>
+<td>Everyone may draw: clears overrides and sets the permission to Everyone in one update.</td>
+</tr>
+<tr>
+<td><code>void ClearCanDrawOverride(int playerId)</code></td>
+<td>Removes this player's SetCanDraw override, so Draw Permission decides again; players whose rights change hear at once.</td>
+</tr>
+<tr>
+<td><code>void ClearAllCanDrawOverrides()</code></td>
+<td>Removes every SetCanDraw override, so Draw Permission decides again; players whose rights change hear at once.</td>
+</tr>
+<tr>
+<td><code>void SetDrawPermission(DrawPermission permission)</code></td>
+<td>Who may draw, from now on; players whose rights change hear at once.</td>
+</tr>
+<tr>
+<td><code>void SetClearPermission(ClearPermission permission)</code></td>
+<td>Who may clear the canvas, from now on; players whose rights change hear at once.</td>
+</tr>
+<tr>
+<td><code>void SetAdjustPermission(ClearPermission permission)</code></td>
+<td>Who may adjust the whole painting, from now on (every player is told).</td>
+</tr>
+<tr>
+<td><code>void SetSelectionPermission(ClearPermission permission)</code></td>
+<td>Who may place a selection, from now on (every player is told).</td>
+</tr>
+<tr>
+<td><code>void SetLayerPermission(ClearPermission permission)</code></td>
+<td>Who may change the layers, from now on (every player is told).</td>
+</tr>
+<tr>
+<td><code>void SetUndoAllowed(bool allowed)</code></td>
+<td>Whether players may undo their own strokes.</td>
+</tr>
+<tr>
+<td><code>void SetRedoAllowed(bool allowed)</code></td>
+<td>Whether players may redo their own undone strokes.</td>
+</tr>
+<tr>
+<td><code>void SetVisibility(StrokeVisibility visibility)</code></td>
+<td>Changes who sees strokes and re-syncs every player. Widen it to reveal hidden drawings.</td>
+</tr>
+<tr>
+<td><code>void SetCanvasOwner(int playerId)</code></td>
+<td>Assigns the canvas to a player (or -1 for nobody). Used for per-player canvases.</td>
+</tr>
+<tr>
+<td><code>void RefreshPermissions()</code></td>
+<td>Re-checks every player's permissions and tells anyone whose permissions changed.</td>
+</tr>
+<tr>
+<td><code>void ServerClear()</code></td>
+<td>Clears the canvas for everyone, regardless of clear permission.</td>
+</tr>
+<tr>
+<td><code>void GetStrokes(List&lt;Stroke&gt; results)</code></td>
+<td>Copies every finished stroke, oldest first. Save these to replay a drawing later.</td>
+</tr>
+<tr>
+<td><code>void LoadStrokes(IList&lt;Stroke&gt; strokes)</code></td>
+<td>Replaces the canvas with these strokes for everyone (for example to show a saved drawing).</td>
+</tr>
+<tr>
+<td><code>void LoadStrokes(IList&lt;Stroke&gt; strokes, bool pin)</code></td>
+<td>Replaces the canvas with these strokes for everyone. Pinned: no player's undo reaches them (they keep their old owners, which a new player may be given); see <code>HostMayUndoLoaded</code>.</td>
+</tr>
+<tr>
+<td><code>void ResyncAll()</code></td>
+<td>Sends every player a fresh copy of the canvas, filtered by what each may see.</td>
+</tr>
+<tr>
+<td><code>void HandleJoin(int playerId)</code></td>
+<td>A player said hello: sends them their session, the host's settings and a copy of the canvas, and raises OnPlayerJoined.</td>
+</tr>
+<tr>
+<td><code>void HandleLeave(int playerId)</code></td>
+<td>A player left: hides their cursor, keeps or removes their unfinished strokes (Disconnected Strokes), and raises OnPlayerLeft.</td>
+</tr>
+<tr>
+<td><code>void HandleStrokeBegin(int sender, StrokeHeader header, ushort[] points)</code></td>
+<td>A player started a stroke: checked against the rules and relayed to the players who may see it, or rejected.</td>
+</tr>
+<tr>
+<td><code>void HandleStrokePoints(int sender, int strokeId, ushort[] points)</code></td>
+<td>More points of a player's stroke: relayed to its viewers, or, past the limits, the stroke is removed for everyone and rejected.</td>
+</tr>
+<tr>
+<td><code>void HandleStrokeEnd(int sender, int strokeId, bool pressGoesOn)</code></td>
+<td>A player's stroke is finished; with <code>pressGoesOn</code>, their press goes on in their next one.</td>
+</tr>
+<tr>
+<td><code>void HandleStrokeDiscard(int sender, int strokeId)</code></td>
+<td>A player dropped a stroke in progress: removed for everyone who saw it.</td>
+</tr>
+<tr>
+<td><code>void HandleStrokeComplete(int sender, StrokeHeader header, ushort[] points)</code></td>
+<td>A whole stroke from a player: checked, added to the shared painting and relayed, and raises OnStrokeCompleted; rejected if it breaks the rules.</td>
+</tr>
+<tr>
+<td><code>void HandleUndo(int sender)</code></td>
+<td>A player's undo request: takes back their last step for everyone if they may undo (the host's may reach loaded strokes).</td>
+</tr>
+<tr>
+<td><code>void HandleRedo(int sender)</code></td>
+<td>A player's redo request: puts back their last undone step for everyone if they may undo and redo is allowed.</td>
+</tr>
+<tr>
+<td><code>void HandleSnapshotRequest(int sender)</code></td>
+<td>Sends this player a fresh copy of the canvas, filtered by what they may see.</td>
+</tr>
+<tr>
+<td><code>void HandleCursor(int sender, CursorState cursor)</code></td>
+<td>A player's cursor moved. Relayed to the players who may see that player's strokes.</td>
+</tr>
+<tr>
+<td><code>void Start()</code></td>
+<td>Starts serving: reads the canvas's settings and rules, keeps what's already painted when KeepsWhatsPainted is on, and follows later changes.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

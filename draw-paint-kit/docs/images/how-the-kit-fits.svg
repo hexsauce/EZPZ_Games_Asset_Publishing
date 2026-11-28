@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="'Space Grotesk', 'Segoe UI', system-ui, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">How the kit fits together</title>
+  <desc id="desc">Mouse, touch or pen aim the Painter, the player's hand with the brush, color and tool. The Painter paints on a painted object: a Draw Canvas with its surface and its paint rules and settings. The Drawing Kit UI changes the Painter's brush. A game session says who may draw where. When it's multiplayer, a Networked Canvas shares the painting through your netcode with the other players.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0a0a0a"/>
+    </marker>
+  </defs>
+  <rect width="960" height="560" fill="#f2f2f2"/>
+
+  <!-- arrows (under the boxes) -->
+  <g stroke="#0a0a0a" stroke-width="3" fill="none" marker-end="url(#head)">
+    <line x1="220" y1="262" x2="282" y2="262"/>
+    <line x1="550" y1="262" x2="622" y2="262"/>
+    <line x1="420" y1="128" x2="420" y2="200"/>
+    <line x1="780" y1="128" x2="780" y2="176"/>
+    <line x1="780" y1="356" x2="780" y2="418"/>
+    <line x1="660" y1="470" x2="568" y2="470"/>
+    <line x1="300" y1="470" x2="238" y2="470"/>
+  </g>
+  <g font-size="13" fill="#5c5a57" font-family="'IBM Plex Mono', Consolas, monospace">
+    <text x="251" y="250" text-anchor="middle">aims</text>
+    <text x="588" y="250" text-anchor="middle" font-size="12">paints on</text>
+    <text x="430" y="168">changes the brush</text>
+    <text x="790" y="156">who may draw where</text>
+    <text x="790" y="392">when it's multiplayer</text>
+    <text x="614" y="458" text-anchor="middle">shares</text>
+    <text x="269" y="458" text-anchor="middle">with</text>
+  </g>
+
+  <!-- a box: hard shadow, then the card -->
+  <g>
+    <rect x="36" y="216" width="184" height="92" fill="#0a0a0a"/>
+    <rect x="30" y="210" width="184" height="92" fill="#ffffff" stroke="#0a0a0a" stroke-width="3"/>
+    <text x="122" y="248" text-anchor="middle" font-size="19" font-weight="700" fill="#0a0a0a">Input</text>
+    <text x="122" y="274" text-anchor="middle" font-size="15" fill="#2b2b2b">mouse · touch · pen</text>
+  </g>
+
+  <g>
+    <rect x="296" y="206" width="254" height="112" fill="#0a0a0a"/>
+    <rect x="290" y="200" width="254" height="112" fill="#ee7103" stroke="#0a0a0a" stroke-width="3"/>
+    <text x="417" y="236" text-anchor="middle" font-size="21" font-weight="700" fill="#0a0a0a">Painter</text>
+    <text x="417" y="262" text-anchor="middle" font-size="15" fill="#0a0a0a">the player's hand:</text>
+    <text x="417" y="282" text-anchor="middle" font-size="15" fill="#0a0a0a">brush, color and tool</text>
+    <text x="417" y="302" text-anchor="middle" font-size="13" fill="#0a0a0a" font-family="'IBM Plex Mono', Consolas, monospace">one per scene</text>
+  </g>
+
+  <g>
+    <rect x="296" y="46" width="254" height="82" fill="#0a0a0a"/>
+    <rect x="290" y="40" width="254" height="82" fill="#ffffff" stroke="#0a0a0a" stroke-width="3"/>
+    <text x="417" y="74" text-anchor="middle" font-size="19" font-weight="700" fill="#0a0a0a">Drawing Kit UI</text>
+    <text x="417" y="100" text-anchor="middle" font-size="15" fill="#2b2b2b">toolbar · pickers · theme</text>
+  </g>
+
+  <g>
+    <rect x="636" y="46" width="294" height="82" fill="#0a0a0a"/>
+    <rect x="630" y="40" width="294" height="82" fill="#ffffff" stroke="#0a0a0a" stroke-width="3" stroke-dasharray="8 5"/>
+    <text x="777" y="74" text-anchor="middle" font-size="19" font-weight="700" fill="#0a0a0a">Game Session + game mode</text>
+    <text x="777" y="100" text-anchor="middle" font-size="15" fill="#2b2b2b">lobby, turns, scores (optional)</text>
+  </g>
+
+  <g>
+    <rect x="636" y="182" width="294" height="174" fill="#0a0a0a"/>
+    <rect x="630" y="176" width="294" height="174" fill="#ffffff" stroke="#0a0a0a" stroke-width="3"/>
+    <text x="777" y="208" text-anchor="middle" font-size="21" font-weight="700" fill="#0a0a0a">Painted object</text>
+    <line x1="650" y1="222" x2="904" y2="222" stroke="#ee7103" stroke-width="3"/>
+    <text x="650" y="250" font-size="15" font-weight="700" fill="#0a0a0a">Draw Canvas</text>
+    <text x="650" y="269" font-size="14" fill="#2b2b2b">the painting and its history</text>
+    <text x="650" y="297" font-size="15" font-weight="700" fill="#0a0a0a">A surface</text>
+    <text x="650" y="316" font-size="14" fill="#2b2b2b">a mesh, a UI image or a sprite</text>
+    <text x="650" y="340" font-size="14" fill="#2b2b2b"><tspan font-weight="700" fill="#0a0a0a">Paint Rules · Settings</tspan>  what it takes</text>
+  </g>
+
+  <g>
+    <rect x="666" y="430" width="254" height="82" fill="#0a0a0a"/>
+    <rect x="660" y="424" width="254" height="82" fill="#ffffff" stroke="#0a0a0a" stroke-width="3"/>
+    <text x="787" y="458" text-anchor="middle" font-size="19" font-weight="700" fill="#0a0a0a">Networked Canvas</text>
+    <text x="787" y="484" text-anchor="middle" font-size="15" fill="#2b2b2b">sends every stroke</text>
+  </g>
+
+  <g>
+    <rect x="306" y="430" width="262" height="82" fill="#0a0a0a"/>
+    <rect x="300" y="424" width="262" height="82" fill="#ffffff" stroke="#0a0a0a" stroke-width="3"/>
+    <text x="431" y="458" text-anchor="middle" font-size="19" font-weight="700" fill="#0a0a0a">Your netcode</text>
+    <text x="431" y="484" text-anchor="middle" font-size="15" fill="#2b2b2b">NGO · Mirror · Fish-Net</text>
+  </g>
+
+  <g>
+    <rect x="36" y="430" width="194" height="82" fill="#0a0a0a"/>
+    <rect x="30" y="424" width="194" height="82" fill="#ffffff" stroke="#0a0a0a" stroke-width="3"/>
+    <text x="127" y="458" text-anchor="middle" font-size="19" font-weight="700" fill="#0a0a0a">Other players</text>
+    <text x="127" y="484" text-anchor="middle" font-size="15" fill="#2b2b2b">see it as it's drawn</text>
+  </g>
+</svg>

@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painter - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Input/Painter.Pointing.cs, Runtime/Input/Painter.Reach.cs, Runtime/Input/Painter.Spray.cs, Runtime/Input/Painter.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html" aria-current="page">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-painting-core.html">Painting core</a></p>
+<article>
+<h1 id="painter">Painter</h1>
+<p><em>class</em> in <code>Runtime/Input/Painter.Pointing.cs</code>, <code>Runtime/Input/Painter.Reach.cs</code>, <code>Runtime/Input/Painter.Spray.cs</code>, <code>Runtime/Input/Painter.cs</code></p>
+<p>The player's hand: what paints, where it aims, which painted object it's over, and the brush it holds (tool, color, size, brush, symmetry), which each painted object paints as its own rules allow. One per scene; turn it off to stop painting. The Drawing Toolbar, your UI and your code all change the same brush: painter.SetColor(Color.red).</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bool IsPainting</code></td>
+<td>True while the player is painting on any object. Check it in your camera or controller to pause looking around.</td>
+</tr>
+<tr>
+<td><code>DrawCanvas PointedCanvas</code></td>
+<td>The painted object the player's pointer is over now, or null. It can differ from <code>CurrentCanvas</code> (the object the brush is on) mid-stroke, when the pointer drags across another object.</td>
+</tr>
+<tr>
+<td><code>bool IgnorePressesOverOtherUI</code></td>
+<td>A press that lands on other UI on top of a painted object (a toolbar, a popup) doesn't paint, and the cursor hides there.</td>
+</tr>
+<tr>
+<td><code>float MaxJump</code></td>
+<td>One step of a stroke further than this lifts the brush: a share of the canvas's height on a flat canvas, of the object's size on one in the world (a handle in front of the body behind it).</td>
+</tr>
+<tr>
+<td><code>float CancelYoungStrokeSeconds</code></td>
+<td>When a zoom or pan gesture starts (a second finger lands), a stroke younger than this is removed instead of kept, so pinching leaves no stray mark.</td>
+</tr>
+<tr>
+<td><code>bool IsPointerFree</code></td>
+<td>True while it aims by itself (the screen center, along an object) and the mouse pointer shows: your game freed it for a menu or the toolbar (as a first-person controller does on Tab or Esc), so a press is for what the pointer is on, not for painting, and the brush cursor hides. Locked or hidden while looking around, as every first-person controller has it, the aim paints. Phones have no pointer to free.</td>
+</tr>
+<tr>
+<td><code>Vector2 StrokeAxis</code></td>
+<td>The line the next stamp lies along on the painted object, in its canvas pixels (unit length, either way along it): a long tip (a roller, a flat brush) lies across it. While painting, the stroke's own line (<code>TryGetStrokeLine</code>, as its stamps lie); before a press, the way the aim goes, measured the same way (it turns halfway toward each move for each quarter of the brush's width, so a shaking hand doesn't swing it). The press's first stamp, the brush cursor and a Paint Tool Mover all turn with it.</td>
+</tr>
+<tr>
+<td><code>StampPose AimPose</code></td>
+<td>The pose under the next stamp where the aim is on a skinned model (an empty pose anywhere else).</td>
+</tr>
+<tr>
+<td><code>StrokeCard AimCard</code></td>
+<td>How the next stamp is held where the aim is on a painted model (an empty card off one).</td>
+</tr>
+<tr>
+<td><code>bool IsLiftedOffEdge</code></td>
+<td>True while a brush that touches is lifted off an edge mid-stroke (Crosses Gaps): nothing paints, the brush cursor hides.</td>
+</tr>
+<tr>
+<td><code>bool TryGetStrokeLineInWorld(out Vector3 line)</code></td>
+<td>The <code>StrokeAxis</code> on the 3D object the aim is on, in the world (unit length), as a stamp turned along it lies there. False on a drawing on the screen, or off every object.</td>
+</tr>
+<tr>
+<td><code>bool TryGetStampAcrossInWorld(out Vector3 across)</code></td>
+<td>The next stamp's long side on the 3D object the aim is on (world, unit length), along the brush cursor's bar: a roller lies along it.</td>
+</tr>
+<tr>
+<td><code>bool TryGetStampPlace(out Vector3 point, out Vector3 facing)</code></td>
+<td>Where a tool held to the next stamp touches and how it lies, in the world: as <code>TryGetAimHit</code>, but on a painted object the stamp's middle and the surface's facing smoothed over the stamp's round (on a crumpled thing, back along the aim), so a tool laid there lies steadily on what it paints. Lifted off an edge (<code>IsLiftedOffEdge</code>), in the air on the aim as far away as it last painted.</td>
+</tr>
+<tr>
+<td><code>bool TryGetPressedPiece(out CanvasSurface surface, out int piece)</code></td>
+<td>While a press paints with Crosses Gaps off: the object it began on and the piece of that model it stays on. The brush cursor lights nothing elsewhere. False when nothing is pressed, or paint crosses gaps.</td>
+</tr>
+<tr>
+<td><code>bool IsPointingAt(DrawCanvas canvas, out Vector2 uv)</code></td>
+<td>True if the player's pointer is over this painted object, with where on it (canvas UVs). Brush and shared cursors ask this.</td>
+</tr>
+<tr>
+<td><code>void ReportPointer(DrawCanvas canvas, Vector2 uv, bool over)</code></td>
+<td>For your own pointer (a VR pointer, say): tells the Painter where it is on a painted object, or that it left it, so the brush and shared cursors show it. The Painter finds the screen pointer itself.</td>
+</tr>
+<tr>
+<td><code>bool TryFindSurfaceAt(Vector2 screenPoint, out CanvasSurface surface, out Vector2 uv)</code></td>
+<td>The painted object under this screen point, and where on its canvas. Flat UI wins over the 3D world; in the 3D world the nearest object (each surface only answers when it's the first thing hit). With Ignore Presses Over Other UI, an object under other UI (a toolbar) doesn't count.</td>
+</tr>
+<tr>
+<td><code>PaintTool HeldTool</code></td>
+<td>The Paint Tool that's out (its Take Out), or null: while one is out, its settings are the ones in use.</td>
+</tr>
+<tr>
+<td><code>bool PaintsOnlyWithTool</code></td>
+<td>True when the Painter paints only while a Paint Tool is out (off with none): its own setting, or a Paint Tool Switcher in the scene.</td>
+</tr>
+<tr>
+<td><code>float FarDistanceInUse</code></td>
+<td>Where pressure is full and, with Stops At Far Distance, how far paint reaches from the tip: the held Paint Tool's reach while one is out, else Far Distance. Paint Effect lets its mist die out here.</td>
+</tr>
+<tr>
+<td><code>float AimReach</code></td>
+<td>For Screen center and Along an object: how far paint reaches, in meters, from the camera (Screen center) or from Aim From (Along an object). Past it nothing paints and the brush ring hides.</td>
+</tr>
+<tr>
+<td><code>float NearDistance</code></td>
+<td>For Pressure From Distance: where pressure is none, in meters (0 for a spray's cone).</td>
+</tr>
+<tr>
+<td><code>Transform AimFrom</code></td>
+<td>For Along an object: the object paint is aimed from (a ray from its front).</td>
+</tr>
+<tr>
+<td><code>bool PressureFromDistance</code></td>
+<td>True when pressure comes from the distance between Distance From and where the paint lands.</td>
+</tr>
+<tr>
+<td><code>Transform DistanceFrom</code></td>
+<td>Where the distance for Pressure From Distance is measured from.</td>
+</tr>
+<tr>
+<td><code>float FarDistance</code></td>
+<td>For Pressure From Distance: where pressure is full, in meters (with Stops At Far Distance, the reach).</td>
+</tr>
+<tr>
+<td><code>bool StopsAtFarDistance</code></td>
+<td>True when nothing paints farther than Far Distance (a spray can's reach).</td>
+</tr>
+<tr>
+<td><code>bool IsOutOfReach</code></td>
+<td>True while nothing paints at the aimed spot because it's too far: farther than Far Distance from the tip with Stops At Far Distance on, or, aiming at the screen center, farther than Aim Reach from the camera (a brush in hand).</td>
+</tr>
+<tr>
+<td><code>bool IsHeld</code></td>
+<td>True while the paint button is held and the Painter is on, painting or not (out of reach, aimed at nothing).</td>
+</tr>
+<tr>
+<td><code>bool CrossesGaps</code></td>
+<td>True when paint reaches separate pieces of a model and other objects under the brush, as real paint does (a spray over a fist and the beard behind it). False: each stamp paints only the piece of the model it lands on, wrapping round it, and the brush cursor shows that piece alone. Every player paints each stroke the way its painter had this set.</td>
+</tr>
+<tr>
+<td><code>float SmallestSize</code></td>
+<td>The smallest brush on objects in the world, in centimeters across.</td>
+</tr>
+<tr>
+<td><code>float LargestSize</code></td>
+<td>The largest brush on objects in the world, in centimeters across.</td>
+</tr>
+<tr>
+<td><code>float SmallestSizeOnScreen</code></td>
+<td>The smallest brush on flat canvases on the screen, in the canvas's pixels.</td>
+</tr>
+<tr>
+<td><code>float LargestSizeOnScreen</code></td>
+<td>The largest brush on flat canvases on the screen, in the canvas's pixels.</td>
+</tr>
+<tr>
+<td><code>float SizeStep</code></td>
+<td>How much one size step grows or shrinks the brush (1.15: 15% a step), the same in centimeters and pixels.</td>
+</tr>
+<tr>
+<td><code>float AimRadius</code></td>
+<td>How wide the aim is, in meters from its middle: a Paint Tool in hand that touches what it paints (a roller, a brush) rests on what its width meets, so the aim doesn't slip through a gap narrower than the tool (a crate's slats, a grate) onto what's behind. 0 for a thin aim: a spray, the pointer's brush (a point on the screen), no Painter.</td>
+</tr>
+<tr>
+<td><code>Vector2 SizeRangeOn(DrawCanvas canvas)</code></td>
+<td>The sizes the brush goes between on this painted object, the Painter's own: centimeters on an object in the world (Smallest to Largest Size In World, or the Paint Tool's in hand), the canvas's pixels on a flat canvas on the screen (Smallest to Largest Size On Screen). The one answer for the size controls and for what's painted.</td>
+</tr>
+<tr>
+<td><code>bool UsesCentimetersOn(DrawCanvas canvas)</code></td>
+<td>True when the brush size means centimeters on this painted object: it's in the world, so a size is the same on every object. False on a flat canvas on the screen, where it's the canvas's pixels. With no object (the brush on none yet): centimeters when a painted object in the scene is in the world, so the size reads the same before and after.</td>
+</tr>
+<tr>
+<td><code>bool TryGetAimHit(out Vector3 point, out Vector3 normal)</code></td>
+<td>Where paint would land in the 3D world now, if anything is there: through the camera at the aim point. Asked again in the same frame along the same aim, it answers as it did.</td>
+</tr>
+<tr>
+<td><code>bool TryGetAirSpot(out Vector3 point, out float width)</code></td>
+<td>Nothing aimed at (the sky): where the paint would die out in the air, along the aim at Far Distance, and how wide it is there (meters). Paint Effect sprays its mist there, so a held spray can still hisses at nothing. False without a camera.</td>
+</tr>
+<tr>
+<td><code>bool TryGetPaintSpot(out Vector3 point, out float width, out float flow)</code></td>
+<td>What a stroke would paint now on a 3D object: where (the point under the aim), how wide (meters across the object), and how much of the brush's paint lands there (0-1, after pressure). Paint Effect shapes its mist from this. False when nothing is aimed at or it's a flat canvas.</td>
+</tr>
+<tr>
+<td><code>float PaintedSizeOn(CanvasSurface surface, BrushState shown)</code></td>
+<td>How big (canvas pixels) a stroke on this surface would paint right now: centimeters turned into the surface's pixels, and with pressure from distance, the size after pressure and the brush's scattered specks. The brush cursor shows this, so its ring is the spot the paint will cover.</td>
+</tr>
+<tr>
+<td><code>bool SpraysCone</code></td>
+<td>True when the brush sprays (its Sprays, the Spray Can's) from the Painter's Distance From with Pressure From Distance: the paint leaves the nozzle as a cone, the cursor is its light, and the paint reaches every surface the cone's middle covers.</td>
+</tr>
+<tr>
+<td><code>float SprayOutlineStrength</code></td>
+<td>How strongly the spray's outline shows (0-1): full in reach, fading over the last part of Far Distance, so it doesn't blink at the edge of the reach. 0 when the aim is past it or there's no spray.</td>
+</tr>
+<tr>
+<td><code>bool TryGetSprayCone(out SprayCone cone)</code></td>
+<td>The spray's cone now: from the nozzle (Distance From) to what the crosshair is on, as wide at the end of its reach as the brush size and widening from the eye (one size on the screen), and as long as the reach (its outline stops where paint can't land). Seen from the player's eye its footprint stretches on a floor, wraps round a can and bends at a corner, as a real spray's does, and stays centered on the crosshair.</td>
+</tr>
+<tr>
+<td><code>int FindSprayedObjects(List&lt;CanvasSurface&gt; surfaces)</code></td>
+<td>The painted objects the spray's brush reaches now (each once): the one its middle lands on, and with <code>CrossesGaps</code> every other its patch reaches, as the rays across the body find them (<code>MeetPatch</code>). Each lights its part of the patch on itself.</td>
+</tr>
+<tr>
+<td><code>const string PixelGridPrefsKey</code></td>
+<td>The player's device remembers whether they want the pixel grid.</td>
+</tr>
+<tr>
+<td><code>const float FaintestOpacity</code></td>
+<td>The faintest opacity a player can paint at: below it a stroke barely shows, which reads as broken.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;DrawCanvas&gt; OnCanvasChanged</code></td>
+<td>The brush moved to another painted object. The Drawing Toolbar follows it.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;bool&gt; OnPress</code></td>
+<td>Painting pressed (true) or released (false), from whatever Paints With says.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;Painter&gt; OnInstanceChanged</code></td>
+<td>The scene's Painter arrived or went away (null). Widgets bind to the new one.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;DrawTool&gt; OnToolChanged</code></td>
+<td>The tool changed (the toolbar listens to these).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;Color&gt; OnColorChanged</code></td>
+<td>The brush's color changed.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;Color&gt; OnSecondColorChanged</code></td>
+<td>The second color changed (set, or swapped with the color).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;float&gt; OnSizeChanged</code></td>
+<td>The size changed, in canvas pixels.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;int&gt; OnBrushChanged</code></td>
+<td>The brush changed: its position in the Brush Library (-1 = the classic round brush).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;SymmetryMode&gt; OnSymmetryChanged</code></td>
+<td>The brush's symmetry changed.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;float&gt; OnOpacityChanged</code></td>
+<td>The brush's opacity changed.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;SelectionShape&gt; OnSelectionShapeChanged</code></td>
+<td>The Select tool's shape changed (box or free shape; the select picker listens).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;int&gt; OnStickerChanged</code></td>
+<td>The sticker the Sticker tool places changed (its position in the Sticker Library; the sticker picker listens).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;bool&gt; OnPixelGridChanged</code></td>
+<td>The pixel grid was turned on or off (the Pixel Grid widget and the zoom buttons' grid button listen).</td>
+</tr>
+<tr>
+<td><code>event Action OnCloneSourceChanged</code></td>
+<td>The Clone source was set, or the Painter started or stopped waiting for one (the toolbar's Set Source listens).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;Vector2&gt; OnPressWithMenuOpen</code></td>
+<td>A press came while a pop-up menu was open (MenuOpened): where, on screen. It painted nothing; the menus close unless the press was on them (the UI's Popup Keeper listens).</td>
+</tr>
+<tr>
+<td><code>event Action OnCloseMenusRequested</code></td>
+<td>Open pop-up menus are asked to close (<code>CloseMenus</code>); the UI's Popup Keeper listens.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;ColorPalette&gt; OnPaletteChanged</code></td>
+<td>The player's own palette changed. (A painted object's own colors change through its OnPaletteChanged.)</td>
+</tr>
+<tr>
+<td><code>ViewGestureEventSO ViewGestures</code></td>
+<td>The view gesture channel this Painter listens to (zoom and pan); the shortcuts component sets its pan key.</td>
+</tr>
+<tr>
+<td><code>Painter Instance</code></td>
+<td>The scene's Painter, on or off. Null when the scene has none.</td>
+</tr>
+<tr>
+<td><code>bool IsOn</code></td>
+<td>True while a Painter exists and is on, so painting may start.</td>
+</tr>
+<tr>
+<td><code>DrawCanvas CurrentCanvas</code></td>
+<td>The painted object the brush is on now (the one pointed at or last painted). Null before any.</td>
+</tr>
+<tr>
+<td><code>bool IsViewGestureActive</code></td>
+<td>True while a zoom or pan gesture is in progress (or the pan key is held): painting waits. Never while it aims by itself (Uses View Gestures).</td>
+</tr>
+<tr>
+<td><code>bool UsesViewGestures</code></td>
+<td>True when zoom and pan gestures (the wheel, Space or the middle button and a drag, two fingers) work: painting where the pointer is. While aiming (the crosshair, along an object) they're off, so a game's own keys and wheel (Space to jump, the wheel for weapons) never stop the paint or zoom.</td>
+</tr>
+<tr>
+<td><code>PaintTrigger PaintsWith</code></td>
+<td>What starts and stops painting: the mouse, a finger or a pen, your own Input Action, a key on the old Input Manager, or only your code.</td>
+</tr>
+<tr>
+<td><code>PaintAim PaintsAt</code></td>
+<td>Where paint lands: where the pointer is, or the screen center (a crosshair). With a Paint Tool Switcher in the scene, always its camera's center; setting it sets the aim for scenes without one.</td>
+</tr>
+<tr>
+<td><code>Camera ViewCamera</code></td>
+<td>The camera the player looks through: a Paint Tool Switcher's (the camera holding its tools), else Looks Through's, or null if there's none.</td>
+</tr>
+<tr>
+<td><code>Camera PointingCamera</code></td>
+<td>The camera the player points through: the scene Painter's, or with no Painter the Main Camera (with none tagged MainCamera, the camera drawing the screen).</td>
+</tr>
+<tr>
+<td><code>bool ShowCursor</code></td>
+<td>Show the brush cursor (a ring the size of the brush) over the painted object.</td>
+</tr>
+<tr>
+<td><code>bool ShowsWhereItWontPaint</code></td>
+<td>Where a press would paint nothing, the cursor shows a no-sign instead of hiding.</td>
+</tr>
+<tr>
+<td><code>PointerHoverMode CursorOnPhones</code></td>
+<td>When the brush cursor shows on phones and tablets (Auto: only while touching).</td>
+</tr>
+<tr>
+<td><code>int EyedropperSize</code></td>
+<td>How wide a square the eyedropper averages, in canvas pixels (1 = exactly one pixel).</td>
+</tr>
+<tr>
+<td><code>bool RepeatUndoWhileHeld</code></td>
+<td>Holding Undo or Redo (key or toolbar button) keeps going (see <code>HoldRepeater</code>).</td>
+</tr>
+<tr>
+<td><code>BrushMovesTo BrushMovesTo</code></td>
+<td>Which painted object the brush, the toolbar and the keys are on: the one last pressed on, or the one pointed at.</td>
+</tr>
+<tr>
+<td><code>bool ReturnToPreviousToolAfterPick</code></td>
+<td>Go back to the previous tool after picking a color with the eyedropper.</td>
+</tr>
+<tr>
+<td><code>BrushState Brush</code></td>
+<td>The brush the player holds: tool, color, size, brush (its position in the Brush Library) and symmetry. Painted objects paint it as their rules allow: see <code>BrushOn</code>.</td>
+</tr>
+<tr>
+<td><code>BrushSelection Brushes</code></td>
+<td>The brushes the player may use: Every Brush, or Only These. Change it with its OnlyThese and EveryBrush.</td>
+</tr>
+<tr>
+<td><code>ColorPalette Palette</code></td>
+<td>The player's own palette: the colors they pick from wherever an object doesn't offer its own.</td>
+</tr>
+<tr>
+<td><code>SelectionShape SelectionShape</code></td>
+<td>How the Select tool marks an area: a box, or a free shape.</td>
+</tr>
+<tr>
+<td><code>int CurrentSticker</code></td>
+<td>The sticker the Sticker tool places: its position in the Sticker Library, or -1 before one is picked.</td>
+</tr>
+<tr>
+<td><code>float StickerSize</code></td>
+<td>How big a tapped sticker is on a flat canvas on the screen: its side, as a share of the canvas's height (0.02-1).</td>
+</tr>
+<tr>
+<td><code>float StickerSizeInWorld</code></td>
+<td>How big a tapped sticker is on an object in the world: its side in centimeters, the same on every object.</td>
+</tr>
+<tr>
+<td><code>float Opacity</code></td>
+<td>Multiplies the brush's own opacity (an opacity slider), 0.05 to 1.</td>
+</tr>
+<tr>
+<td><code>string BrushName</code></td>
+<td>The name of the brush it paints with now (empty for the classic round brush).</td>
+</tr>
+<tr>
+<td><code>bool ShowsPixelGrid</code></td>
+<td>Whether this player wants the pixel grid over pixel-art canvases (it shows once their pixels are big enough on screen).</td>
+</tr>
+<tr>
+<td><code>bool ConstrainShapes</code></td>
+<td>Square, circle, or a line snapped to 45 degrees while dragging a shape (the keyboard shortcuts hold it while Shift is down).</td>
+</tr>
+<tr>
+<td><code>bool IsMenuOpen</code></td>
+<td>True while a pop-up menu is open: a press then closes menus instead of painting.</td>
+</tr>
+<tr>
+<td><code>bool IsCloning</code></td>
+<td>True if the current brush is a Clone brush.</td>
+</tr>
+<tr>
+<td><code>bool PicksCloneSource</code></td>
+<td>True while the next press on a painted object sets the Clone source instead of painting.</td>
+</tr>
+<tr>
+<td><code>bool SetsCloneSourceWhileHeld</code></td>
+<td>While true, a press sets the Clone source (the keyboard shortcuts hold it while Alt is down).</td>
+</tr>
+<tr>
+<td><code>void SetShapesConstrained(bool value)</code></td>
+<td>Keeps dragged shapes square or round, lines at 45 degree steps, while it's on, on the object the brush is on.</td>
+</tr>
+<tr>
+<td><code>void SetStickerSize(float value)</code></td>
+<td>How big a tapped sticker is on a flat canvas on the screen, its side as a share of the canvas's height (0.02 to 1).</td>
+</tr>
+<tr>
+<td><code>void SetOpacity(float value)</code></td>
+<td>Scales the brush's own opacity for new strokes, 0.05 to 1; listeners hear of it.</td>
+</tr>
+<tr>
+<td><code>void SetCloneSourceWhileHeld(bool value)</code></td>
+<td>Sets the Clone source with each press while it's on (the Alt key's job), telling the toolbar.</td>
+</tr>
+<tr>
+<td><code>Painter FindOrMakeDefault()</code></td>
+<td>The scene's Painter, or the kit's default one (Resources/Drawing Kit Painter: the pointer reader, the Painter, the brush cursor) made now when the scene has none, so a prefab dropped into any scene paints. Null if the default is missing.</td>
+</tr>
+<tr>
+<td><code>void LookThrough(Camera camera)</code></td>
+<td>Looks through this camera from now on (null: the Main Camera again).</td>
+</tr>
+<tr>
+<td><code>void Press()</code></td>
+<td>Starts painting, as if the paint button went down. For Code Only, or your own button.</td>
+</tr>
+<tr>
+<td><code>void PointAt(Vector2 screenPosition)</code></td>
+<td>Points at this screen position (pixels, 0,0 bottom left), as if the mouse moved there: for a cursor of your own (a gamepad's, a bot's), called each frame it moves. The mouse, a finger or a pen moving takes over again.</td>
+</tr>
+<tr>
+<td><code>void Release()</code></td>
+<td>Stops painting, as if the paint button came up.</td>
+</tr>
+<tr>
+<td><code>BrushState BrushOn(DrawCanvas canvas)</code></td>
+<td>The brush as this painted object will paint it: its palette lock and allowed brushes, the size in the Painter's range there.</td>
+</tr>
+<tr>
+<td><code>void SetPalette(ColorPalette newPalette)</code></td>
+<td>Gives the player another palette, for example one they imported.</td>
+</tr>
+<tr>
+<td><code>ColorPalette PaletteOn(DrawCanvas canvas)</code></td>
+<td>The colors the player sees on this painted object (or anywhere, for null): the object's own if it has them, else the player's. The one answer the toolbar's palette, the number keys and your UI use.</td>
+</tr>
+<tr>
+<td><code>void SetColor(Color color)</code></td>
+<td>Paints in this color from now on, on every painted object.</td>
+</tr>
+<tr>
+<td><code>void SetSecondColor(Color color)</code></td>
+<td>The second color from now on: where gradients end.</td>
+</tr>
+<tr>
+<td><code>void SwapColors()</code></td>
+<td>Swaps the color and the second color (the toolbar's small circle, the X key).</td>
+</tr>
+<tr>
+<td><code>void SelectPaletteColor(int index)</code></td>
+<td>Paints in a color from the palette the player sees now (<code>PaletteOn</code>), by position (0 is the first). Nothing happens if it has no such color.</td>
+</tr>
+<tr>
+<td><code>void SetSize(float size)</code></td>
+<td>Paints at this size: centimeters on an object in the world, canvas pixels on a flat canvas on the screen, inside the Painter's own range of sizes there.</td>
+</tr>
+<tr>
+<td><code>void StepSize(int steps)</code></td>
+<td>Makes the brush bigger (steps above 0) or smaller by Size Step a step, from the size it paints where it is.</td>
+</tr>
+<tr>
+<td><code>bool SetTool(DrawTool tool)</code></td>
+<td>Paints with this tool (brush, eraser, fill, eyedropper, shapes). False if the current painted object doesn't take it.</td>
+</tr>
+<tr>
+<td><code>bool SetSelectionShape(SelectionShape shape)</code></td>
+<td>Takes the Select tool, marking areas with a box or a free shape. False if the object the brush is on doesn't take it.</td>
+</tr>
+<tr>
+<td><code>bool FinishSelection()</code></td>
+<td>Finishes the selection on the object the brush is on: one step for everyone. False if there was none, or it changed nothing.</td>
+</tr>
+<tr>
+<td><code>void CancelSelection()</code></td>
+<td>Lets the selection go without changing anything.</td>
+</tr>
+<tr>
+<td><code>bool DeleteSelection()</code></td>
+<td>Clears the selected area to the background (one step).</td>
+</tr>
+<tr>
+<td><code>bool DuplicateSelection()</code></td>
+<td>Leaves the selected area as it is and floats a copy of it to move.</td>
+</tr>
+<tr>
+<td><code>void FlipSelection(bool leftToRight)</code></td>
+<td>Flips the selection left to right, or upside down.</td>
+</tr>
+<tr>
+<td><code>bool CopySelection()</code></td>
+<td>Remembers the selected area to paste on this drawing.</td>
+</tr>
+<tr>
+<td><code>bool PasteSelection()</code></td>
+<td>Pastes the copied area as a new selection to move into place.</td>
+</tr>
+<tr>
+<td><code>void SetSticker(int index)</code></td>
+<td>Picks a sticker (its position in the Sticker Library) and takes the Sticker tool: the next press places it. Nothing happens if the library has no such sticker; the tool stays if the painted object the brush is on doesn't take stickers.</td>
+</tr>
+<tr>
+<td><code>void SetSticker(string key)</code></td>
+<td>Picks a sticker by name ("Set/Sticker", as the picker shows them) and takes the Sticker tool. Warns if there's no such sticker.</td>
+</tr>
+<tr>
+<td><code>void SetBrush(string brushName)</code></td>
+<td>Paints with this brush, by its name in the Brush Library (Pencil, Marker, Spray...). Warns if there's no such brush or it isn't allowed (ask <code>IsBrushAllowed</code> first).</td>
+</tr>
+<tr>
+<td><code>void SetBrush(int libraryIndex)</code></td>
+<td>Paints with the brush at this position in the Brush Library (-1 = the classic round brush). Nothing happens past its end.</td>
+</tr>
+<tr>
+<td><code>void SetSymmetry(SymmetryMode mode)</code></td>
+<td>Mirror drawing for new strokes (objects that don't allow symmetry paint without it).</td>
+</tr>
+<tr>
+<td><code>bool PickColor(DrawCanvas canvas, Vector2 uv)</code></td>
+<td>The eyedropper: takes the painted object's color at this point as the player's color, then goes back to the previous tool if set to.</td>
+</tr>
+<tr>
+<td><code>bool IsBrushAllowed(string brushName)</code></td>
+<td>True if the player may use this brush.</td>
+</tr>
+<tr>
+<td><code>void Undo()</code></td>
+<td>Undoes the player's last stroke on the object the brush is on (across objects with Shared Undo). Nothing happens when there's nothing to undo (<code>CurrentCanvas</code>'s Can Undo says).</td>
+</tr>
+<tr>
+<td><code>void Redo()</code></td>
+<td>Redoes the player's last undone stroke on the object the brush is on (across objects with Shared Undo).</td>
+</tr>
+<tr>
+<td><code>void Clear()</code></td>
+<td>Clears the object the brush is on, as one step that can be undone: with layers, only the layer the player is on (like paint apps); otherwise the whole painting. Nothing happens before the brush is on an object.</td>
+</tr>
+<tr>
+<td><code>bool AdjustPainting(PaintingAdjustment adjustment)</code></td>
+<td>Changes the whole painting's colors on the object the brush is on (Adjust Painting), as one step that can be undone. Online, only if this player's Adjust Permission allows. False if nothing happened.</td>
+</tr>
+<tr>
+<td><code>void Zoom(float factor)</code></td>
+<td>Zooms the player's view of the flat canvas the brush is on, around its middle; 0 or less shows the whole canvas again.</td>
+</tr>
+<tr>
+<td><code>void SetPixelGrid(bool shown)</code></td>
+<td>Turns the pixel grid on or off for this player; the device remembers it.</td>
+</tr>
+<tr>
+<td><code>void TogglePixelGrid()</code></td>
+<td>The grid button and the ' key: the pixel grid on if it was off, off if it was on.</td>
+</tr>
+<tr>
+<td><code>void MenuOpened()</code></td>
+<td>A pop-up menu opened (the UI's Popup Keeper calls it). Until it closes, a press doesn't paint.</td>
+</tr>
+<tr>
+<td><code>void MenuClosed()</code></td>
+<td>A pop-up menu closed.</td>
+</tr>
+<tr>
+<td><code>void CloseMenus()</code></td>
+<td>Closes every open pop-up menu: call it when your game takes the mouse back (a first-person game going back to looking around), so the next press paints instead of closing a menu the player left open. Menus also close by themselves while the mouse is locked.</td>
+</tr>
+<tr>
+<td><code>bool HasCloneSourceOn(DrawCanvas canvas)</code></td>
+<td>True if a Clone source is set on this object.</td>
+</tr>
+<tr>
+<td><code>bool TryGetCloneSource(out DrawCanvas canvas, out Vector2 uv)</code></td>
+<td>Where Clone copies from, on its object (false if none is set).</td>
+</tr>
+<tr>
+<td><code>bool TryGetCloneOffset(out Vector2 offset)</code></td>
+<td>The Clone offset once a stroke has fixed it (source minus where that stroke started), in canvas units.</td>
+</tr>
+<tr>
+<td><code>void PickCloneSource()</code></td>
+<td>The next press sets where Clone copies from (the toolbar's Set Source). Pressing it again cancels.</td>
+</tr>
+<tr>
+<td><code>void SetCloneSource(DrawCanvas canvas, Vector2 uv)</code></td>
+<td>Clone copies from here: the next stroke fixes the offset from where it starts.</td>
+</tr>
+<tr>
+<td><code>void MoveTo(DrawCanvas canvas)</code></td>
+<td>Moves the player's brush to this painted object and tells the toolbar; keyboard shortcuts act on it from now on. Games that choose the canvas themselves call this (always moves, whatever Follow Pointed Object says).</td>
+</tr>
+<tr>
+<td><code>void ResetStatics()</code></td>
+<td>Every Painter's static state back to empty. Runs when Play starts (also without a domain reload); tests call it too.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painting core - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="The scripting API&#x27;s EZPZ.DrawingKit namespace: 165 types, from the code&#x27;s own comments.">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html" aria-current="page">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API</p>
+<article>
+<h1 id="painting-core">Painting core</h1>
+<p>The scripting API's <code>EZPZ.DrawingKit</code> namespace: 165 types, from the code's own comments.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="api-autosaver.html">AutoSaver</a></td>
+<td>Saves and loads this object's painting by itself: loads it when the scene starts, and saves a moment after the player stops painting, and when the game is paused, closed or leaves the scene.</td>
+</tr>
+<tr>
+<td><a href="api-browserstorage.html">BrowserStorage</a></td>
+<td>A browser only keeps files in Application.persistentDataPath once they're copied to its long-term storage.</td>
+</tr>
+<tr>
+<td><a href="api-brushblend.html">BrushBlend</a></td>
+<td>How a brush's paint mixes with what's already on the canvas.</td>
+</tr>
+<tr>
+<td><a href="api-brushchoice.html">BrushChoice</a></td>
+<td>Which brushes a Painter offers or a painted object takes.</td>
+</tr>
+<tr>
+<td><a href="api-brusheffect.html">BrushEffect</a></td>
+<td>What a brush does to the paint already under it, instead of laying down its own color.</td>
+</tr>
+<tr>
+<td><a href="api-brushgrain.html">BrushGrain</a></td>
+<td>The paper grain a brush reacts to: none, one the kit generates, or Custom for the brush's own Grain Texture.</td>
+</tr>
+<tr>
+<td><a href="api-brushgroup.html">BrushGroup</a></td>
+<td>Which tab of the Brush Picker a brush shows in.</td>
+</tr>
+<tr>
+<td><a href="api-brushlibrary.html">BrushLibrary</a></td>
+<td>A list of brushes (Pencil, Marker, Spray...).</td>
+</tr>
+<tr>
+<td><a href="api-brushmovesto.html">BrushMovesTo</a></td>
+<td>Which painted object the brush (and the toolbar and keys with it) is on: the Painter's Brush Moves To.</td>
+</tr>
+<tr>
+<td><a href="api-brushnameattribute.html">BrushNameAttribute</a></td>
+<td>Shows a brush-name field (or each entry of a list of them) as a dropdown of the Brush Library's brushes in the Inspector, so a name can't be mistyped.</td>
+</tr>
+<tr>
+<td><a href="api-brushpattern.html">BrushPattern</a></td>
+<td>A pattern the paint lands in (stripes, dots...): one the kit generates, or Custom for the brush's own Pattern Texture.</td>
+</tr>
+<tr>
+<td><a href="api-brushpatterns.html">BrushPatterns</a></td>
+<td>The patterns paint can land in (stripes, dots, hearts...).</td>
+</tr>
+<tr>
+<td><a href="api-brushpreset.html">BrushPreset</a></td>
+<td>One drawing tool's feel: pencil, marker, spray, charcoal...</td>
+</tr>
+<tr>
+<td><a href="api-brushpreviewrenderer.html">BrushPreviewRenderer</a></td>
+<td>Draws a small picture of what a brush paints: one sample stroke, a gentle wave thick in the middle where the pen presses hardest, through the same Stroke Renderer every canvas uses.</td>
+</tr>
+<tr>
+<td><a href="api-brushrotation.html">BrushRotation</a></td>
+<td>How the stamp turns along the stroke.</td>
+</tr>
+<tr>
+<td><a href="api-brushselection.html">BrushSelection</a></td>
+<td>A choice of brushes from the Brush Library: Every Brush, or Only These (a list of names).</td>
+</tr>
+<tr>
+<td><a href="api-brushstate.html">BrushState</a></td>
+<td>What a player paints with right now: tool, color and second color, size, brush and symmetry.</td>
+</tr>
+<tr>
+<td><a href="api-brushtextures.html">BrushTextures</a></td>
+<td>The kit's brush tip and paper grain textures, generated in code from fixed seeds: no image files to ship or license, and every player gets exactly the same texture.</td>
+</tr>
+<tr>
+<td><a href="api-brushtip.html">BrushTip</a></td>
+<td>The shape of a brush's stamp: one the kit generates (the same on every machine), or Custom for the brush's own Tip Texture.</td>
+</tr>
+<tr>
+<td><a href="api-builtinbrushes.html">BuiltInBrushes</a></td>
+<td>The brushes the kit comes with, each from its own method, in a fixed order: strokes name a brush by its place in the Brush Library, so new ones only ever go at the end.</td>
+</tr>
+<tr>
+<td><a href="api-bytereader.html">ByteReader</a></td>
+<td>Reads bytes written by <code>ByteWriter</code>.</td>
+</tr>
+<tr>
+<td><a href="api-bytewriter.html">ByteWriter</a></td>
+<td>Packs game data into bytes, so game messages work with any netcode and need no code generation.</td>
+</tr>
+<tr>
+<td><a href="api-canvasbackground.html">CanvasBackground</a></td>
+<td>What a canvas starts as, and what the eraser brings back.</td>
+</tr>
+<tr>
+<td><a href="api-canvascommand.html">CanvasCommand</a></td>
+<td>Everything a keyboard shortcut can do: pick a tool, swap colors, undo, redo, clear, change the size, zoom, pan, the pixel grid.</td>
+</tr>
+<tr>
+<td><a href="api-canvasconfig.html">CanvasConfig</a></td>
+<td>All canvas-level settings.</td>
+</tr>
+<tr>
+<td><a href="api-canvaslineframe.html">CanvasLineFrame</a></td>
+<td>A spot on a painted object: which ways its canvas's x and y run there and which way it faces, on the model (its own measure) and in the world, and where the spot is in the world.</td>
+</tr>
+<tr>
+<td><a href="api-canvasorbitcamera.html">CanvasOrbitCamera</a></td>
+<td>Turns the camera around an object being painted.</td>
+</tr>
+<tr>
+<td><a href="api-canvaspaintrules.html">CanvasPaintRules</a></td>
+<td>A painted object's rules, often shared by many objects (a game's canvases, a level's walls): which tools and brushes work, the palette and whether it's locked, symmetry and shapes.</td>
+</tr>
+<tr>
+<td><a href="api-canvaspaintrulesconfig.html">CanvasPaintRulesConfig</a></td>
+<td>A painted object's rules: the brush sizes, tools, colors and brushes it takes.</td>
+</tr>
+<tr>
+<td><a href="api-canvassettings.html">CanvasSettings</a></td>
+<td>A reusable canvas preset, such as "Party Game 16:9" or "Pixel Art 64x64".</td>
+</tr>
+<tr>
+<td><a href="api-canvasshortcuts.html">CanvasShortcuts</a></td>
+<td>Keyboard shortcuts using the Input System.</td>
+</tr>
+<tr>
+<td><a href="api-canvasshortcutsbase.html">CanvasShortcutsBase</a></td>
+<td>Shared logic for keyboard shortcuts.</td>
+</tr>
+<tr>
+<td><a href="api-canvassurface.html">CanvasSurface</a></td>
+<td>Something that shows a <code>DrawCanvas</code> and turns screen positions into canvas UVs: the painted object's shape on screen.</td>
+</tr>
+<tr>
+<td><a href="api-canvasundotimeline.html">CanvasUndoTimeline</a></td>
+<td>One undo order across several canvases, for a player painting several objects: undo takes back the last thing painted, on whichever canvas it was, and what one press painted goes back and comes back together.</td>
+</tr>
+<tr>
+<td><a href="api-canvasview.html">CanvasView</a></td>
+<td>The part of the canvas a surface shows: a zoom (1 = the whole canvas) and the canvas point in the middle of the view.</td>
+</tr>
+<tr>
+<td><a href="api-cardsight.html">CardSight</a></td>
+<td>How the one who sprayed saw the spray's card on one object: from how far (the circle is one size on their screen, so wider on the object the farther it is), and which parts were hidden: the card's circle split into a grid of 8 by 8 cells, each seen or hidden behind something nearer (a post before a wall).</td>
+</tr>
+<tr>
+<td><a href="api-channellistener.html">ChannelListener</a></td>
+<td>The listener components' common part: the channel they listen to while enabled, and switching it.</td>
+</tr>
+<tr>
+<td><a href="api-clickactionlink.html">ClickActionLink</a></td>
+<td>One button or key for the <code>InputActionEventBridge</code>: an Input System action and the Click Event its presses and releases are sent on.</td>
+</tr>
+<tr>
+<td><a href="api-clickeventlistener.html">ClickEventListener</a></td>
+<td>Turns a click channel into UnityEvents, so you can react to it in the inspector without code.</td>
+</tr>
+<tr>
+<td><a href="api-clickeventso.html">ClickEventSO</a></td>
+<td>Event channel for button-style input: a press, click or key.</td>
+</tr>
+<tr>
+<td><a href="api-clickphase.html">ClickPhase</a></td>
+<td>Where a press is: just went down (Started), counted as a press (Performed), or let go (Canceled).</td>
+</tr>
+<tr>
+<td><a href="api-colormode.html">ColorMode</a></td>
+<td>For an object with its own colors: whether they're suggestions or the only colors it takes.</td>
+</tr>
+<tr>
+<td><a href="api-colorpalette.html">ColorPalette</a></td>
+<td>An ordered list of up to 256 colors.</td>
+</tr>
+<tr>
+<td><a href="api-cursorlook.html">CursorLook</a></td>
+<td>How the brush cursor looks wherever it shows: a light where the next stamp will paint, in its own color tinted with the paint's, with a rim along its edge so it shows on any surface.</td>
+</tr>
+<tr>
+<td><a href="api-cursorstamp.html">CursorStamp</a></td>
+<td>The next stamp a brush cursor shows: its tip picture (none: a round tip of this hardness), its turn and its paint's color.</td>
+</tr>
+<tr>
+<td><a href="api-devicesavestore.html">DeviceSaveStore</a></td>
+<td>The kit's own save store: files on this device, in Drawings inside Application.persistentDataPath (a browser's storage for the site, on the web).</td>
+</tr>
+<tr>
+<td><a href="api-drawcanvas.html">DrawCanvas</a></td>
+<td>The heart of the kit: one painting and its rules.</td>
+</tr>
+<tr>
+<td><a href="api-drawingsave.html">DrawingSave</a></td>
+<td>One saved painting: the finished picture, the strokes, a timeline of how it was made and a copy of the brushes it used.</td>
+</tr>
+<tr>
+<td><a href="api-drawtool.html">DrawTool</a></td>
+<td>The tools a canvas supports.</td>
+</tr>
+<tr>
+<td><a href="api-drawtoolutility.html">DrawToolUtility</a></td>
+<td>Sorts the Draw Tools by kind: shapes, tools dragged to size, tools that fill an area, and tools that paint with the brush.</td>
+</tr>
+<tr>
+<td><a href="api-firstpersonplayer.html">FirstPersonPlayer</a></td>
+<td>A plain first-person controller, written the way most are: it walks, runs, jumps and looks around with the mouse, with the cursor locked while looking and freed on Tab or Esc for the toolbar and menus (a click on the game, or the window getting focus back, looks around again).</td>
+</tr>
+<tr>
+<td><a href="api-framearea.html">FrameArea</a></td>
+<td>Where on screen a Canvas Orbit Camera fits the object.</td>
+</tr>
+<tr>
+<td><a href="api-hitcolors.html">HitColors</a></td>
+<td>Where a hit's color comes from.</td>
+</tr>
+<tr>
+<td><a href="api-hitpaintedby.html">HitPaintedBy</a></td>
+<td>Which machines paint a hit online.</td>
+</tr>
+<tr>
+<td><a href="api-hitpainter.html">HitPainter</a></td>
+<td>Paints where this object hits a painted object: a ball, a projectile, a foot, a particle system.</td>
+</tr>
+<tr>
+<td><a href="api-hitshape.html">HitShape</a></td>
+<td>What a hit paints.</td>
+</tr>
+<tr>
+<td><a href="api-holdrepeater.html">HoldRepeater</a></td>
+<td>Times the repeats of a held press, the way held keys repeat: nothing for a short pause, then steps that come faster the longer it's held.</td>
+</tr>
+<tr>
+<td><a href="api-icanvasauthority.html">ICanvasAuthority</a></td>
+<td>Lets something else (usually the network layer) decide whether history actions apply right away.</td>
+</tr>
+<tr>
+<td><a href="api-inputactioneventbridge.html">InputActionEventBridge</a></td>
+<td>Forwards Input System actions into event channels.</td>
+</tr>
+<tr>
+<td><a href="api-inputsystemkeys.html">InputSystemKeys</a></td>
+<td>Reads keys named by Unity's <code>KeyCode</code> through the Input System, and turns simple keyboard binding paths ("&lt;Keyboard&gt;/z") into KeyCodes, so player keys work the same with both input systems.</td>
+</tr>
+<tr>
+<td><a href="api-ipainttimesource.html">IPaintTimeSource</a></td>
+<td>Somewhere paintings can be timed from: a time in seconds, always going up, the same for everyone who reads it.</td>
+</tr>
+<tr>
+<td><a href="api-isavestore.html">ISaveStore</a></td>
+<td>Where the kit keeps what players save: auto saves, kept paintings and kept pictures.</td>
+</tr>
+<tr>
+<td><a href="api-iscreenblocker.html">IScreenBlocker</a></td>
+<td>Something drawn outside the EventSystem (for example an OnGUI panel) that should still block drawing and keyboard shortcuts.</td>
+</tr>
+<tr>
+<td><a href="api-isharedcanvas.html">ISharedCanvas</a></td>
+<td>A canvas painted together over the network, as saving sees it (the Networked Canvas implements this, so saving never needs to know about networking).</td>
+</tr>
+<tr>
+<td><a href="api-izoomablesurface.html">IZoomableSurface</a></td>
+<td>Zoom and pan on a surface that supports them (the flat UI canvas does).</td>
+</tr>
+<tr>
+<td><a href="api-keycombo.html">KeyCombo</a></td>
+<td>A key plus modifiers for the legacy Input Manager.</td>
+</tr>
+<tr>
+<td><a href="api-kittext.html">KitText</a></td>
+<td>Text the server sends to players: a key, the English text and its values.</td>
+</tr>
+<tr>
+<td><a href="api-kittextdefinition.html">KitTextDefinition</a></td>
+<td>A message key with its English text, for example ("game.playerJoined", "{0} joined.").</td>
+</tr>
+<tr>
+<td><a href="api-latepaintphase.html">LatePaintPhase</a></td>
+<td>The order of the kit's work once a frame after every LateUpdate (see <code>LatePaintRunner</code>).</td>
+</tr>
+<tr>
+<td><a href="api-latepaintrunner.html">LatePaintRunner</a></td>
+<td>Runs the kit's painting work once a frame after every LateUpdate, when every camera has moved (a first-person controller's, a camera rig's): the Painter's aim and its strokes, the brush cursor, the tools in hand, their sprays, then the painted objects' pictures.</td>
+</tr>
+<tr>
+<td><a href="api-layeraction.html">LayerAction</a></td>
+<td>What a layer step does to the canvas's layers.</td>
+</tr>
+<tr>
+<td><a href="api-layerblend.html">LayerBlend</a></td>
+<td>How a layer mixes with the layers under it.</td>
+</tr>
+<tr>
+<td><a href="api-layerinfo.html">LayerInfo</a></td>
+<td>One of a canvas's layers, as it is at some step of the painting.</td>
+</tr>
+<tr>
+<td><a href="api-layerkeeper.html">LayerKeeper</a></td>
+<td>The layers of one painted object as this player works with them: the layer they paint on, layer steps (each one step for everyone that Undo takes back), an opacity preview on this screen only, and thumbnails.</td>
+</tr>
+<tr>
+<td><a href="api-layerstep.html">LayerStep</a></td>
+<td>A change to a canvas's layers, made into one step.</td>
+</tr>
+<tr>
+<td><a href="api-legacycanvasshortcuts.html">LegacyCanvasShortcuts</a></td>
+<td>Keyboard shortcuts using the legacy Input Manager.</td>
+</tr>
+<tr>
+<td><a href="api-legacyclicklink.html">LegacyClickLink</a></td>
+<td>One key or mouse button for the <code>LegacyInputBridge</code>: the key and the Click Event its presses and releases are sent on.</td>
+</tr>
+<tr>
+<td><a href="api-legacyinputbridge.html">LegacyInputBridge</a></td>
+<td>Fires event channels from the legacy Input Manager.</td>
+</tr>
+<tr>
+<td><a href="api-loadedpaintundo.html">LoadedPaintUndo</a></td>
+<td>Who may undo the strokes of a shared painting loaded from a save.</td>
+</tr>
+<tr>
+<td><a href="api-meshcanvassurface.html">MeshCanvasSurface</a></td>
+<td>Shows the canvas on any 3D mesh, such as a whiteboard or an object to paint.</td>
+</tr>
+<tr>
+<td><a href="api-meshpaintdata.html">MeshPaintData</a></td>
+<td>What the surface brush needs to know about a mesh: which triangles a stamp touches in 3D, across seams.</td>
+</tr>
+<tr>
+<td><a href="api-objectcolors.html">ObjectColors</a></td>
+<td>Whose colors the player picks from while painting an object.</td>
+</tr>
+<tr>
+<td><a href="api-objectpicture.html">ObjectPicture</a></td>
+<td>Takes a square picture of a painted 3D object, for galleries, podiums and <code>Preview</code>.</td>
+</tr>
+<tr>
+<td><a href="api-orbittarget.html">OrbitTarget</a></td>
+<td>What a Canvas Orbit Camera frames.</td>
+</tr>
+<tr>
+<td><a href="api-paintableobject.html">PaintableObject</a></td>
+<td>A 3D object players can paint: the name players see and its model.</td>
+</tr>
+<tr>
+<td><a href="api-paintableobjectlist.html">PaintableObjectList</a></td>
+<td>A list of 3D objects players can paint.</td>
+</tr>
+<tr>
+<td><a href="api-paintaim.html">PaintAim</a></td>
+<td>Where paint lands on screen.</td>
+</tr>
+<tr>
+<td><a href="api-paintburst.html">PaintBurst</a></td>
+<td>Bursts this object into flying paint: <code>Burst</code> throws drops that splat their color where they land (each a small ball with a <code>HitPainter</code>); the caller hides or removes the object.</td>
+</tr>
+<tr>
+<td><a href="api-paintclock.html">PaintClock</a></td>
+<td>The clocks painting runs on.</td>
+</tr>
+<tr>
+<td><a href="api-painteffect.html">PaintEffect</a></td>
+<td>Shows paint leaving a tool while the Painter paints, as a mist (a spray can) or a water jet (a pressure washer): put it where paint comes from, the nozzle.</td>
+</tr>
+<tr>
+<td><a href="api-painter.html">Painter</a></td>
+<td>The player's hand: what paints, where it aims, which painted object it's over, and the brush it holds (tool, color, size, brush, symmetry), which each painted object paints as its own rules allow.</td>
+</tr>
+<tr>
+<td><a href="api-paintercamera.html">PainterCamera</a></td>
+<td>Which camera the player looks through, for pointing at painted objects in 3D.</td>
+</tr>
+<tr>
+<td><a href="api-paintevents.html">PaintEvents</a></td>
+<td>Raises UnityEvents when the painted object it's on is painted, undone or cleared, by anyone (you and other players), for a sound, a score or a message without code.</td>
+</tr>
+<tr>
+<td><a href="api-paintingadjustment.html">PaintingAdjustment</a></td>
+<td>A change to the whole painting's colors: brightness, contrast, hue and saturation, each -1 to 1 (0 changes nothing; saturation -1 is grayscale; hue -1 to 1 turns the colors -180 to 180 degrees round the color wheel).</td>
+</tr>
+<tr>
+<td><a href="api-paintingkeysource.html">PaintingKeySource</a></td>
+<td>Where a <code>SavedPainting</code>'s key comes from.</td>
+</tr>
+<tr>
+<td><a href="api-paintinglibrary.html">PaintingLibrary</a></td>
+<td>The paintings this player chose to keep (Save Painting, or a file they imported), one per key in the game's own folder of the save store (<code>Store</code>).</td>
+</tr>
+<tr>
+<td><a href="api-paintinglibraryentry.html">PaintingLibraryEntry</a></td>
+<td>A kept painting, as listed by <code>List</code>.</td>
+</tr>
+<tr>
+<td><a href="api-paintingsaver.html">PaintingSaver</a></td>
+<td>Saves and loads a canvas's painting under a key of your choosing, through the save store (<code>Store</code>).</td>
+</tr>
+<tr>
+<td><a href="api-paintspray.html">PaintSpray</a></td>
+<td>Paint on its way from a tool, as a Paint Effect shows it: where it lands, how wide it is there, how much of it lands and its color.</td>
+</tr>
+<tr>
+<td><a href="api-painttinter.html">PaintTinter</a></td>
+<td>Tints parts of a tool's model with a paint color: a can's cap, the bristles, a stick of chalk.</td>
+</tr>
+<tr>
+<td><a href="api-painttool.html">PaintTool</a></td>
+<td>A paint tool held in a game (a spray can, a paintbrush, a roller): while it's out the Painter paints its way, with its brushes, sizes, reach and, for a spray, pressure from the tip's distance.</td>
+</tr>
+<tr>
+<td><a href="api-painttoolmover.html">PaintToolMover</a></td>
+<td>Moves a tool while it paints.</td>
+</tr>
+<tr>
+<td><a href="api-painttoolswitcher.html">PaintToolSwitcher</a></td>
+<td>Switches the paint tools in a player's hand, like a game's weapon switch: the number keys take one out (the same number again puts it away), the wheel goes through them, [ and ] change the size.</td>
+</tr>
+<tr>
+<td><a href="api-painttrigger.html">PaintTrigger</a></td>
+<td>What starts and stops painting.</td>
+</tr>
+<tr>
+<td><a href="api-paletteentry.html">PaletteEntry</a></td>
+<td>One color of a <code>ColorPalette</code> and its name.</td>
+</tr>
+<tr>
+<td><a href="api-paletteparser.html">PaletteParser</a></td>
+<td>Reads palette files.</td>
+</tr>
+<tr>
+<td><a href="api-patternpixels.html">PatternPixels</a></td>
+<td>A pattern's values on the CPU (0 = no paint, 255 = full paint), read the way the brush's shader reads its texture: tiled, and blended between the four nearest values unless the texture is set to Point filtering.</td>
+</tr>
+<tr>
+<td><a href="api-pickupmode.html">PickupMode</a></td>
+<td>How a brush with Paint Pickup uses the paint under it.</td>
+</tr>
+<tr>
+<td><a href="api-pipelineshaders.html">PipelineShaders</a></td>
+<td>Finds shaders that fit the project's render pipeline, so one scene works on all of them.</td>
+</tr>
+<tr>
+<td><a href="api-placereplay.html">PlaceReplay</a></td>
+<td>Plays a whole place being painted again: every painted object paints itself again from its start (or its last clear), all together in the order it really happened (times from the <code>PaintClock</code>), fitted into a length with long pauses shortened.</td>
+</tr>
+<tr>
+<td><a href="api-placereplayobjects.html">PlaceReplayObjects</a></td>
+<td>Which painted objects a <code>PlaceReplay</code> plays.</td>
+</tr>
+<tr>
+<td><a href="api-pointactionlink.html">PointActionLink</a></td>
+<td>One screen position for the <code>InputActionEventBridge</code>: an Input System action (the mouse, a finger, a pen) and the Point Event each new position is sent on.</td>
+</tr>
+<tr>
+<td><a href="api-pointerhovermode.html">PointerHoverMode</a></td>
+<td>When the Painter counts the pointer as over a painted object, for the brush cursor and shared cursors.</td>
+</tr>
+<tr>
+<td><a href="api-pointeruiutility.html">PointerUIUtility</a></td>
+<td>Small helpers for checking what UI sits under the pointer.</td>
+</tr>
+<tr>
+<td><a href="api-pointeventlistener.html">PointEventListener</a></td>
+<td>Turns a point channel into a UnityEvent with the screen position, for no-code hookups.</td>
+</tr>
+<tr>
+<td><a href="api-pointeventso.html">PointEventSO</a></td>
+<td>Event channel for a screen position: mouse, touch, pen, a gamepad virtual cursor or a replay.</td>
+</tr>
+<tr>
+<td><a href="api-quickreplay.html">QuickReplay</a></td>
+<td>How a Quick replay is paced.</td>
+</tr>
+<tr>
+<td><a href="api-quickreplaypace.html">QuickReplayPace</a></td>
+<td>The steady pace of a Quick replay.</td>
+</tr>
+<tr>
+<td><a href="api-reachpictures.html">ReachPictures</a></td>
+<td>Pictures of everywhere one step of a brush can lay paint, for its cursor, when its stamps differ from step to step: its tip at any turn a Random turn may give it, anywhere its scatter may move it, and its core under them.</td>
+</tr>
+<tr>
+<td><a href="api-realtimereplay.html">RealTimeReplay</a></td>
+<td>How a Real Time replay treats time away.</td>
+</tr>
+<tr>
+<td><a href="api-replayaway.html">ReplayAway</a></td>
+<td>A place in a Real Time replay where the painter was away: where it starts, how long it plays, how long it really was.</td>
+</tr>
+<tr>
+<td><a href="api-replaymode.html">ReplayMode</a></td>
+<td>The two ways a <code>StrokeReplay</code> can show a painting.</td>
+</tr>
+<tr>
+<td><a href="api-savedpainting.html">SavedPainting</a></td>
+<td>Which saved painting this object is: the key its painting is saved under, through <code>PaintingSaver</code>.</td>
+</tr>
+<tr>
+<td><a href="api-savefolder.html">SaveFolder</a></td>
+<td>Keeps each game's saved pictures and paintings apart: the subfolder they go in.</td>
+</tr>
+<tr>
+<td><a href="api-saves.html">Saves</a></td>
+<td>Holds the save store everything the kit keeps goes through: auto saves (<code>PaintingSaver</code>), kept paintings (<code>PaintingLibrary</code>) and kept pictures.</td>
+</tr>
+<tr>
+<td><a href="api-savestoreentry.html">SaveStoreEntry</a></td>
+<td>One thing in a save store: its key, its size in bytes, and when it was last written.</td>
+</tr>
+<tr>
+<td><a href="api-sceneobjects.html">SceneObjects</a></td>
+<td>The kit's one way to list objects in the open scenes.</td>
+</tr>
+<tr>
+<td><a href="api-sceneplace.html">ScenePlace</a></td>
+<td>An object's place in its scene, as text: the scene's name and the names down the Hierarchy ("Alley:Walls/Left Wall").</td>
+</tr>
+<tr>
+<td><a href="api-selectionaction.html">SelectionAction</a></td>
+<td>What a finished selection does to its area: moves it, leaves the original and places a copy, or clears it.</td>
+</tr>
+<tr>
+<td><a href="api-selectionkeeper.html">SelectionKeeper</a></td>
+<td>This player's selection on one painted object: drawn round, held, moved, resized, turned, flipped, copied and pasted, with its own undo while it's held.</td>
+</tr>
+<tr>
+<td><a href="api-selectionmove.html">SelectionMove</a></td>
+<td>A selection made into one step: an area of the painting (a box, or a free shape), and what happens to it: moved, copied or cleared to the background, and placed turned, resized or flipped.</td>
+</tr>
+<tr>
+<td><a href="api-selectionshape.html">SelectionShape</a></td>
+<td>How the Select tool marks an area: a box dragged corner to corner, or a free shape drawn round it.</td>
+</tr>
+<tr>
+<td><a href="api-shapebuilder.html">ShapeBuilder</a></td>
+<td>The points of a shape stroke (line, rectangle, ellipse), built in canvas pixels so circles stay round.</td>
+</tr>
+<tr>
+<td><a href="api-shapeplacer.html">ShapePlacer</a></td>
+<td>A shape, gradient or sticker being dragged on one painted object: shown on this screen while dragged, placed as one finished stroke for everyone on release.</td>
+</tr>
+<tr>
+<td><a href="api-shortcutassignresult.html">ShortcutAssignResult</a></td>
+<td>What happened when a player picked a new key for a shortcut.</td>
+</tr>
+<tr>
+<td><a href="api-shortcutmap.html">ShortcutMap</a></td>
+<td>The shortcuts in effect: the component's defaults plus this player's changes (overrides).</td>
+</tr>
+<tr>
+<td><a href="api-shownwhenattribute.html">ShownWhenAttribute</a></td>
+<td>Shows a field in the Inspector only while a choice next to it has one of these values, so nothing sits empty on purpose: "Frame In: This Box" shows the box field, "Whole Screen" hides it.</td>
+</tr>
+<tr>
+<td><a href="api-simplestagelighting.html">SimpleStageLighting</a></td>
+<td>Makes a plain stage for a painted object look right on every render pipeline: softens the shadows with a fill light, which matters most on HDRP, and sets the camera's backdrop.</td>
+</tr>
+<tr>
+<td><a href="api-splasheffect.html">SplashEffect</a></td>
+<td>Shows what water does where a Paint Effect's spray lands (a pressure washer): droplets thrown back off the surface, a mist that hangs there and drifts, water running down and dripping off where it's wet for a while after the spray moves on, small splashes where the drips land, and a few drops from the nozzle when the spray stops.</td>
+</tr>
+<tr>
+<td><a href="api-spraycone.html">SprayCone</a></td>
+<td>A spray's cone in the world: paint leaves its tip (a spray can's nozzle) toward its middle; it widens from the player's eye, this wide per meter (so its round is one size on the screen), and its paint reaches past its edge; and the patch its brush paints where the middle lands (one circle as the player sees it, as big as the brush's body there, its specks a little farther).</td>
+</tr>
+<tr>
+<td><a href="api-spraylook.html">SprayLook</a></td>
+<td>How paint looks on its way from a tool (Paint Effect: Look).</td>
+</tr>
+<tr>
+<td><a href="api-spritecanvassurface.html">SpriteCanvasSurface</a></td>
+<td>Shows the canvas on a 2D Sprite Renderer.</td>
+</tr>
+<tr>
+<td><a href="api-squeezedtime.html">SqueezedTime</a></td>
+<td>A stretch of time with its long pauses shortened: the moments something happened are kept as they were, and any wait between them longer than a limit plays as that limit.</td>
+</tr>
+<tr>
+<td><a href="api-stamppose.html">StampPose</a></td>
+<td>The pose of a character under a stamp when it was painted: the bone that held the spot the stamp landed on, and for every other bone whose part of the model lies under the stamp (up to <code>MostBones</code>), how it had that part turned and moved from there.</td>
+</tr>
+<tr>
+<td><a href="api-sticker.html">Sticker</a></td>
+<td>One sticker: a picture placed on a painting in one go (tap to place, drag to size and turn).</td>
+</tr>
+<tr>
+<td><a href="api-stickercolors.html">StickerColors</a></td>
+<td>How a sticker is colored when it's placed.</td>
+</tr>
+<tr>
+<td><a href="api-stickerlibrary.html">StickerLibrary</a></td>
+<td>Every sticker a game offers, as a list of <code>StickerSet</code>s (a tab each in the sticker picker); the kit's is Stickers/Sticker Library.</td>
+</tr>
+<tr>
+<td><a href="api-stickerset.html">StickerSet</a></td>
+<td>A group of stickers shown together in the sticker picker (Animals, Food, Faces...).</td>
+</tr>
+<tr>
+<td><a href="api-stickershape.html">StickerShape</a></td>
+<td>Where a placed sticker sits and how big it is.</td>
+</tr>
+<tr>
+<td><a href="api-stroke.html">Stroke</a></td>
+<td>One stroke on the canvas.</td>
+</tr>
+<tr>
+<td><a href="api-strokecard.html">StrokeCard</a></td>
+<td>How a stamp is held on a painted model: a flat card with the tip's shape on it, facing back along the aim.</td>
+</tr>
+<tr>
+<td><a href="api-strokehistory.html">StrokeHistory</a></td>
+<td>Keeps every stroke in draw order.</td>
+</tr>
+<tr>
+<td><a href="api-strokepoints.html">StrokePoints</a></td>
+<td>A stroke's points packed small: x and y (and pen pressure when the stroke has it) as 16-bit numbers, 1/65535 of the canvas, far finer than any canvas, then each point's card, pose and sight when the stroke has them.</td>
+</tr>
+<tr>
+<td><a href="api-strokereplay.html">StrokeReplay</a></td>
+<td>Paints a painting again on a canvas, Real Time (as it really went, strokes painted at the same time together, time away shortened: <code>RealTimeReplay</code>) or Quick (a steady pace fitted into a time: <code>QuickReplay</code>), and seeks to any moment.</td>
+</tr>
+<tr>
+<td><a href="api-surfacepoint.html">SurfacePoint</a></td>
+<td>A spot on a model's surface, in the mesh's own space, with directions along the surface.</td>
+</tr>
+<tr>
+<td><a href="api-symmetrymath.html">SymmetryMath</a></td>
+<td>Where the mirrored copies of a point go.</td>
+</tr>
+<tr>
+<td><a href="api-symmetrymode.html">SymmetryMode</a></td>
+<td>Mirror drawing.</td>
+</tr>
+<tr>
+<td><a href="api-timelineevent.html">TimelineEvent</a></td>
+<td>One step in how a painting was made.</td>
+</tr>
+<tr>
+<td><a href="api-timelineeventkind.html">TimelineEventKind</a></td>
+<td>What happened at one moment of a canvas's history.</td>
+</tr>
+<tr>
+<td><a href="api-uicanvassurface.html">UICanvasSurface</a></td>
+<td>Shows the canvas on a UI RawImage.</td>
+</tr>
+<tr>
+<td><a href="api-uvislandmap.html">UVIslandMap</a></td>
+<td>Which part of a canvas belongs to which UV island of a mesh (an island is one connected piece of the model's unwrap).</td>
+</tr>
+<tr>
+<td><a href="api-uvislandreport.html">UVIslandReport</a></td>
+<td>How well a mesh's unwrap suits painting.</td>
+</tr>
+<tr>
+<td><a href="api-viewgestureeventso.html">ViewGestureEventSO</a></td>
+<td>Event channel for view gestures: zoom around a screen point and pan from one point to another.</td>
+</tr>
+<tr>
+<td><a href="api-viewgestureinput.html">ViewGestureInput</a></td>
+<td>What the pointer devices did this frame, as the input bridges read it.</td>
+</tr>
+<tr>
+<td><a href="api-viewgesturetracker.html">ViewGestureTracker</a></td>
+<td>Turns raw pointer state into view gestures (pure, shared by both input bridges): wheel zoom, middle-drag and Space+drag pan, and two-finger pinch zoom + pan.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

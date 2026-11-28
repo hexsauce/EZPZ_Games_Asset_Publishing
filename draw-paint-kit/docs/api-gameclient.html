@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameClient - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Games/GameClient.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html" aria-current="page">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-games.html">Games</a></p>
+<article>
+<h1 id="gameclient">GameClient</h1>
+<p><em>class</em> in <code>Runtime/Games/GameClient.cs</code></p>
+<p>Client side of a game session. Netcode-agnostic: it mirrors the players, game state, room settings and timer from the server and raises an event for every change. UI listens to these events and calls the request methods (SetName, SetReady, SendChat...); the server decides what actually happens.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>event Action OnWelcomed</code></td>
+<td>The server welcomed this player: they're in the room, with its players and state.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;DisconnectReason, string&gt; OnDisconnectNotice</code></td>
+<td>The server is about to disconnect us and said why (kicked, host left). Game Session passes it to the hub.</td>
+</tr>
+<tr>
+<td><code>event Action OnPlayersChanged</code></td>
+<td>Anything about any player changed (joined, left, renamed, score, ready...).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;PlayerInfo&gt; OnPlayerJoined</code></td>
+<td>A player joined the room.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;PlayerInfo&gt; OnPlayerLeft</code></td>
+<td>A player left the room.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;string&gt; OnStateChanged</code></td>
+<td>A game state value changed (its key).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;string&gt; OnRoomChanged</code></td>
+<td>A room setting changed (its key).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;string&gt; OnPrivateChanged</code></td>
+<td>One of this player's private values changed (its key).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;string&gt; OnPhaseChanged</code></td>
+<td>The game moved to this phase.</td>
+</tr>
+<tr>
+<td><code>event Action OnTimerChanged</code></td>
+<td>The timer started, stopped or was changed.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;ChatMessage&gt; OnChatMessage</code></td>
+<td>A chat message or announcement arrived.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;GamePrompt&gt; OnPromptShown</code></td>
+<td>The server asks this player to choose (a prompt with its choices).</td>
+</tr>
+<tr>
+<td><code>event Action OnPromptClosed</code></td>
+<td>The prompt closed (answered, or the server took it back).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;string, ByteReader&gt; OnCustomMessage</code></td>
+<td>A custom message from the server (also passed to the game mode).</td>
+</tr>
+<tr>
+<td><code>GameClient(IGameClientTransport transport, GameModeBase mode, string playerName)</code></td>
+<td>The client for this game mode, with the player's name; Game Session makes it when this machine hosts or joins.</td>
+</tr>
+<tr>
+<td><code>bool IsWelcomed</code></td>
+<td>True once the server has welcomed this player into the room.</td>
+</tr>
+<tr>
+<td><code>int LocalPlayerId</code></td>
+<td>This player's id in the room.</td>
+</tr>
+<tr>
+<td><code>PlayerInfo LocalPlayer</code></td>
+<td>This player, or null before the welcome.</td>
+</tr>
+<tr>
+<td><code>int OwnerId</code></td>
+<td>The player who controls the room (starts games, changes room settings).</td>
+</tr>
+<tr>
+<td><code>bool IsOwner</code></td>
+<td>True when this player owns the room (the host, or who it was handed to).</td>
+</tr>
+<tr>
+<td><code>bool CanKick</code></td>
+<td>True when the local player owns the room and the game allows kicking.</td>
+</tr>
+<tr>
+<td><code>IReadOnlyList&lt;PlayerInfo&gt; Players</code></td>
+<td>Everyone in the session, in join order.</td>
+</tr>
+<tr>
+<td><code>PropertyBag State</code></td>
+<td>Game state from the server ("phase", "round", "hint"...).</td>
+</tr>
+<tr>
+<td><code>PropertyBag Room</code></td>
+<td>The room settings, as the host set them.</td>
+</tr>
+<tr>
+<td><code>PropertyBag Private</code></td>
+<td>Values only this player can see (for example the word to draw).</td>
+</tr>
+<tr>
+<td><code>string Phase</code></td>
+<td>The current phase (Lobby Phase in the lobby).</td>
+</tr>
+<tr>
+<td><code>bool IsInGame</code></td>
+<td>True from the game's start until it ends.</td>
+</tr>
+<tr>
+<td><code>float TimeRemaining</code></td>
+<td>Seconds left on the timer.</td>
+</tr>
+<tr>
+<td><code>float TimerDuration</code></td>
+<td>Length of the current timer, or 0 when no timer is running.</td>
+</tr>
+<tr>
+<td><code>IReadOnlyList&lt;ChatMessage&gt; ChatLog</code></td>
+<td>The chat so far, oldest first.</td>
+</tr>
+<tr>
+<td><code>GamePrompt ActivePrompt</code></td>
+<td>The choice waiting for this player, or null.</td>
+</tr>
+<tr>
+<td><code>void Stop()</code></td>
+<td>Stops the client: no more messages handled or sent.</td>
+</tr>
+<tr>
+<td><code>void Tick(float deltaTime)</code></td>
+<td>Moves the client's clock on (Game Session calls it each frame).</td>
+</tr>
+<tr>
+<td><code>PlayerInfo GetPlayer(int playerId)</code></td>
+<td>The player with this id, or null.</td>
+</tr>
+<tr>
+<td><code>void SetName(string name)</code></td>
+<td>Changes this player's name (sent to the server, which may filter it).</td>
+</tr>
+<tr>
+<td><code>void SetReady(bool ready)</code></td>
+<td>Says this player is ready (or not) in the lobby.</td>
+</tr>
+<tr>
+<td><code>void SetRoomSetting(string key, int value)</code></td>
+<td>Asks to change a room setting. Only the room owner's requests are accepted.</td>
+</tr>
+<tr>
+<td><code>void SetRoomSetting(string key, float value)</code></td>
+<td>Asks the server to change a room setting (only the room owner's count).</td>
+</tr>
+<tr>
+<td><code>void SetRoomSetting(string key, bool value)</code></td>
+<td>Asks the server to change a room setting (only the room owner's count).</td>
+</tr>
+<tr>
+<td><code>void SetRoomSetting(string key, string value)</code></td>
+<td>Asks the server to change a room setting (only the room owner's count).</td>
+</tr>
+<tr>
+<td><code>void StartGame()</code></td>
+<td>Asks to start the game (room owner only).</td>
+</tr>
+<tr>
+<td><code>void EndGame()</code></td>
+<td>Asks to end the game and return to the lobby (room owner only).</td>
+</tr>
+<tr>
+<td><code>void KickPlayer(int playerId)</code></td>
+<td>Asks to remove a player from the session (room owner only, and only if the game allows kicking).</td>
+</tr>
+<tr>
+<td><code>void SendChat(string text)</code></td>
+<td>Sends a chat message (the server filters it and may treat it as a guess).</td>
+</tr>
+<tr>
+<td><code>void AnswerPrompt(int optionIndex)</code></td>
+<td>Answers the active prompt with the chosen option.</td>
+</tr>
+<tr>
+<td><code>void RequestImportPalette(string paletteName, IList&lt;Color&gt; colors)</code></td>
+<td>Asks the server to use this palette for everyone (if the game mode's Palette Import setting allows you). The server answers with a system message if it refuses.</td>
+</tr>
+<tr>
+<td><code>void SendCustom(string name, ByteWriter data)</code></td>
+<td>Sends your game mode's own message to the server.</td>
+</tr>
+<tr>
+<td><code>void HandleMessage(ushort type, byte[] payload)</code></td>
+<td>For the transport: a message from the server arrived.</td>
+</tr>
+<tr>
+<td><code>void Start()</code></td>
+<td>Starts the client: it asks the server to join with the player's name.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

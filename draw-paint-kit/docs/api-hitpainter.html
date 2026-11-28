@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HitPainter - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Core/HitPainter.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html" aria-current="page">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-painting-core.html">Painting core</a></p>
+<article>
+<h1 id="hitpainter">HitPainter</h1>
+<p><em>class</em> in <code>Runtime/Core/HitPainter.cs</code></p>
+<p>Paints where this object hits a painted object: a ball, a projectile, a foot, a particle system. Each hit is a splat (or one dab) of a brush where it touched (3D collisions, 2D collisions, particle collisions), on every painted object it lands on there, each a finished stroke like a player's: undo, other players, late joiners, replays and saves all have it. Online, by default only the machine that owns the object paints its hits, so each hit is painted once. From code without this component: <code>PaintAt</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>event System.Action&lt;DrawCanvas, Vector2&gt; OnPainted</code></td>
+<td>A hit was painted: the canvas, and where on it (0-1).</td>
+</tr>
+<tr>
+<td><code>event System.Action&lt;DrawCanvas, Vector3&gt; OnHit</code></td>
+<td>It hit a painted object, on every machine whichever one paints the hit: the object's canvas and the world point. For what everyone should see or hear (a splat sound, a score); <code>OnPainted</code> runs only where it's painted.</td>
+</tr>
+<tr>
+<td><code>string Brush</code></td>
+<td>The brush each hit paints with.</td>
+</tr>
+<tr>
+<td><code>Color Color</code></td>
+<td>The color of every hit.</td>
+</tr>
+<tr>
+<td><code>float Meters</code></td>
+<td>How wide a hit's paint is, in meters, the same on every object.</td>
+</tr>
+<tr>
+<td><code>bool Drips</code></td>
+<td>Lets wet splats on walls run down in a drip or two, more likely the bigger and faster the hit.</td>
+</tr>
+<tr>
+<td><code>float DripLength</code></td>
+<td>How long drips run, as a share of the usual (0.4 to 1.2 times the splat's width).</td>
+</tr>
+<tr>
+<td><code>float Droplets</code></td>
+<td>How messy splats are, 0 to 3: how often a splat throws droplets, and how many (each splat rolls its own).</td>
+</tr>
+<tr>
+<td><code>float FullSplatSpeed</code></td>
+<td>The hit speed, in meters per second, that makes a full-Size splat with droplets (slower is smaller and cleaner, faster bigger and messier).</td>
+</tr>
+<tr>
+<td><code>float SecondsBetweenHits</code></td>
+<td>The least time between two hits it paints, in seconds (a ball rolling on a surface touches it every frame).</td>
+</tr>
+<tr>
+<td><code>bool GoneAfterPainting</code></td>
+<td>The object is gone once it hits a painted object (a paint ball that bursts), on every machine, whichever one paints the hit.</td>
+</tr>
+<tr>
+<td><code>GameObject OwnerObject</code></td>
+<td>The object whose netcode owner paints this one's hits, when this one isn't on the network itself: a projectile a networked player fired, the drops of a <code>PaintBurst</code>. Unset (null): this object.</td>
+</tr>
+<tr>
+<td><code>HitShape Shape</code></td>
+<td>What a hit paints: a Splat shaped by the hit's angle and speed (use a brush whose size follows pressure, like the kit's Splat) or one round Dab.</td>
+</tr>
+<tr>
+<td><code>HitPaintedBy PaintedBy</code></td>
+<td>Which machines paint a hit: the netcode owner only (once for everyone), every machine it hits on, or none here (a copy that only shows).</td>
+</tr>
+<tr>
+<td><code>bool PaintHit(Component hit, Vector3 point, Vector3 normal)</code></td>
+<td>Paints one hit: a splat (or dab) of this painter's brush, color and size where <code>point</code> (world) lands on the painted object <code>hit</code> belongs to (its collider, or any part of it), and on the painted objects beside it that the paint reaches. False if nothing painted is there, it's too soon after the last hit, another machine paints this object's hits, or the object doesn't take paint now.</td>
+</tr>
+<tr>
+<td><code>bool PaintHit(Component hit, Vector3 point, Vector3 normal, Vector3 travel)</code></td>
+<td>A hit by something moving at <code>travel</code> (world units a second): a splat stretches and throws its droplets that way.</td>
+</tr>
+<tr>
+<td><code>bool PaintsHere()</code></td>
+<td>True if this machine paints this object's hits (see <code>PaintedBy</code>).</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

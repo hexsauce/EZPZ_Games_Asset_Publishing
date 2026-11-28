@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DrawCanvas - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Core/DrawCanvas.History.cs, Runtime/Core/DrawCanvas.Painting.cs, Runtime/Core/DrawCanvas.Pictures.cs,...">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html" aria-current="page">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-painting-core.html">Painting core</a></p>
+<article>
+<h1 id="drawcanvas">DrawCanvas</h1>
+<p><em>class</em> in <code>Runtime/Core/DrawCanvas.History.cs</code>, <code>Runtime/Core/DrawCanvas.Painting.cs</code>, <code>Runtime/Core/DrawCanvas.Pictures.cs</code>, <code>Runtime/Core/DrawCanvas.Settings.cs</code>, <code>Runtime/Core/DrawCanvas.Strokes.cs</code>, <code>Runtime/Core/DrawCanvas.Waking.cs</code>, <code>Runtime/Core/DrawCanvas.cs</code></p>
+<p>The heart of the kit: one painting and its rules. It owns the canvas texture, the stroke history (undo, redo, the timeline) and what it accepts (Canvas Paint Rules), and knows nothing about input, UI or networking: the <code>Painter</code> brings the player's brush with each stroke, surfaces show its texture. Coordinates are 0-1 canvas UVs with (0,0) at the bottom-left.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>void UseUndoTimeline(CanvasUndoTimeline value)</code></td>
+<td>Joins this shared undo order (null: undo on its own again).</td>
+</tr>
+<tr>
+<td><code>bool RewindTo(int eventCount)</code></td>
+<td>Shows the painting as it was after this many steps of its <code>Timeline</code> (0 = blank, Timeline.Count = now); painting from there drops the later steps. False while online (the host keeps a shared painting).</td>
+</tr>
+<tr>
+<td><code>bool Undo()</code></td>
+<td>Undoes your latest stroke. When online, this asks the server instead.</td>
+</tr>
+<tr>
+<td><code>bool Undo(int ownerId)</code></td>
+<td>Undoes the latest stroke by this owner, right away (no authority check).</td>
+</tr>
+<tr>
+<td><code>bool Redo()</code></td>
+<td>Redoes your latest undone stroke. When online, this asks the server instead.</td>
+</tr>
+<tr>
+<td><code>bool Redo(int ownerId)</code></td>
+<td>Redoes the latest undone stroke by this owner, right away (no authority check).</td>
+</tr>
+<tr>
+<td><code>bool UndoStroke(int ownerId, int strokeId)</code></td>
+<td>Undoes one specific stroke. Returns false if it is not in the undoable history (for example already baked).</td>
+</tr>
+<tr>
+<td><code>bool RedoStroke(int ownerId, int strokeId)</code></td>
+<td>Redoes one specific undone stroke. Returns false if it is not in the redo history.</td>
+</tr>
+<tr>
+<td><code>bool RemoveStroke(int ownerId, int strokeId)</code></td>
+<td>Removes a finished stroke for good (no redo). Used when the server rejects a stroke.</td>
+</tr>
+<tr>
+<td><code>void RestoreTimeline(IList&lt;TimelineEvent&gt; events)</code></td>
+<td>Replaces the timeline, for a loaded save. The strokes in it needn't all be on the canvas (undone ones aren't).</td>
+</tr>
+<tr>
+<td><code>void RestoreTimeline(IList&lt;TimelineEvent&gt; events, IList&lt;Stroke&gt; redo, int rewindPoint)</code></td>
+<td>Replaces the timeline and what can be redone, for a loaded save (after <code>LoadStrokes</code>). A rewind point of 0 or more means the save was rewound: the loaded strokes are the picture at that step, and the redo strokes are what could be redone before rewinding.</td>
+</tr>
+<tr>
+<td><code>void RestoreTimeline(IList&lt;TimelineEvent&gt; events, IList&lt;Stroke&gt; redo, int rewindPoint, float timeAway)</code></td>
+<td>As above, for a painting that was closed for <code>timeAway</code> seconds: the next step is marked Later with it, so a Real Time replay knows the painter was away (see <code>TimeAway</code>).</td>
+</tr>
+<tr>
+<td><code>void RestoreSharedTimeline(IList&lt;TimelineEvent&gt; events)</code></td>
+<td>A shared painting's history as the host kept it (after <code>LoadStrokes</code> of the strokes it ends with): sent with a snapshot, so a replay here shows how it was really made. Painting carries on from it; nothing was closed, so nothing is marked Later.</td>
+</tr>
+<tr>
+<td><code>void RestoreSharedTimeline(IList&lt;TimelineEvent&gt; events, double started)</code></td>
+<td>As above, with when the host's history started on the <code>PaintClock</code> (<code>TimelineStart</code>), so its times line up with every other painting here; -1 when unknown (it carries on as if its last step were just now).</td>
+</tr>
+<tr>
+<td><code>BrushState Accept(BrushState wanted)</code></td>
+<td>What this object paints with when handed this brush: the color snapped to its palette when locked, no symmetry where it isn't allowed, and its first allowed brush in place of one it doesn't take. The size is the Painter's to decide. The tool isn't changed; check it with <code>Takes</code>. Strokes are always painted with the accepted brush.</td>
+</tr>
+<tr>
+<td><code>bool Takes(DrawTool tool)</code></td>
+<td>True if players may use this tool on this object (its Canvas Paint Rules).</td>
+</tr>
+<tr>
+<td><code>bool BeginStroke(Vector2 uv, BrushState brush)</code></td>
+<td>Starts a local brush, eraser or shape stroke with this brush (usually the Painter's), painted as this object accepts it (<code>Accept</code>). Returns false if drawing isn't allowed right now or the tool doesn't draw strokes.</td>
+</tr>
+<tr>
+<td><code>bool BeginStroke(Vector2 uv, float pressure, BrushState brush)</code></td>
+<td>Starts a local stroke with a pen pressure (0-1) for brushes that use it.</td>
+</tr>
+<tr>
+<td><code>bool BeginStroke(Vector2 uv, float pressure, BrushState brush, Vector2 startLine)</code></td>
+<td>Starts a local stroke whose long tip turned with the stroke (a roller) lies across this line at the press (canvas UVs' axes; the Painter's Stroke Axis): its first stamp prints at once. Zero waits for the stroke's own direction.</td>
+</tr>
+<tr>
+<td><code>bool PaintDab(Vector2 uv, BrushState brush)</code></td>
+<td>Paints one dab of this brush at a canvas position (0-1) as a finished stroke of this player's, as the rules accept it (what a hit paints); it goes online and Undo takes it back. False if this object doesn't take paint now.</td>
+</tr>
+<tr>
+<td><code>bool PaintStroke(IList&lt;Vector2&gt; points, IList&lt;float&gt; pressures, BrushState brush)</code></td>
+<td>Paints a whole stroke at once from code: canvas positions (0-1; <code>Break</code> lifts the brush) with a pressure each or null, as a finished stroke of this player's. False if this object doesn't take paint now.</td>
+</tr>
+<tr>
+<td><code>void AimStroke(StrokeCard card)</code></td>
+<td>On a painted model: how your stroke's next points are held (<code>StrokeCard</code>, kept as it travels), until the stroke ends. The Painter sets it from its aim before the stroke begins and before each point; a stroke begun without it lies as the surface does.</td>
+</tr>
+<tr>
+<td><code>void AimStroke(StrokeCard card, StampPose pose)</code></td>
+<td>The same on a skinned model, with the character's pose under the stamp (<code>StampPose</code>, kept as it travels): the stamp is laid on the character as it's posed now.</td>
+</tr>
+<tr>
+<td><code>void AimStroke(StrokeCard card, StampPose pose, CardSight sight)</code></td>
+<td>As <code>AimStroke(StrokeCard, StampPose)</code>, and which parts of the card were hidden from the one painting (a spray's, <code>CardSight</code>): every machine leaves those unpainted. Set before the stroke starts to keep sights.</td>
+</tr>
+<tr>
+<td><code>void ContinueStroke(Vector2 uv)</code></td>
+<td>Adds a point to the local stroke. Points closer than the minimum distance are skipped.</td>
+</tr>
+<tr>
+<td><code>void ContinueStroke(Vector2 uv, float pressure)</code></td>
+<td>Adds a point with a pen pressure (0-1). The preset's Smoothing steadies the line here, before it's sent.</td>
+</tr>
+<tr>
+<td><code>void ContinueStroke(Vector2 uv, float pressure, bool steadied)</code></td>
+<td>Adds a point with a pen pressure; steadied false paints exactly there, without the preset's Smoothing (an aim that's steady already, a crosshair turning with the view, so the paint lands under the brush cursor).</td>
+</tr>
+<tr>
+<td><code>bool TryGetStrokeLine(out Vector2 line)</code></td>
+<td>The line your stroke's next stamps lie along, in canvas pixels (unit length, either way along it): a long tip (a roller) lies across it, eased round as the stroke turns. False while no stroke runs, or before it has a line.</td>
+</tr>
+<tr>
+<td><code>void TickBuildUp(float deltaTime)</code></td>
+<td>A brush with Build Up Rate keeps painting while held: repeats the stroke's last point, and each repeat lands more stamps there. Being stroke points, repeats reach other players, late joiners and undo like any others. Runs each frame.</td>
+</tr>
+<tr>
+<td><code>void BreakStroke()</code></td>
+<td>Lifts the brush inside the local stroke: the next point isn't connected to the last one, but it stays one stroke (one undo). Input calls this when a stroke crosses a seam or leaves a 3D object.</td>
+</tr>
+<tr>
+<td><code>void LiftStroke()</code></td>
+<td>Lifts the brush for good inside the local stroke: the next point starts apart and is never joined to this one, even across a 3D model's seam (a spray's separate dots). Two breaks in a row, which nothing joins.</td>
+</tr>
+<tr>
+<td><code>void EndStroke()</code></td>
+<td>Ends the local player's stroke (or places the shape or selection being dragged).</td>
+</tr>
+<tr>
+<td><code>void CancelLocalStroke()</code></td>
+<td>Drops the local player's stroke in progress, as if it never started (a shape being dragged goes too).</td>
+</tr>
+<tr>
+<td><code>bool FillAt(Vector2 uv, BrushState brush)</code></td>
+<td>Flood fills from a point with this brush's color (as this object accepts it), in the brush's pattern if it has one.</td>
+</tr>
+<tr>
+<td><code>bool PickColorAt(Vector2 uv, out Color color)</code></td>
+<td>Reads the painting's color at a point (the eyedropper). The Painter makes it the player's color.</td>
+</tr>
+<tr>
+<td><code>bool PickColorAt(Vector2 uv, int sampleSize, out Color color)</code></td>
+<td>The painting's average color over a square of this many canvas pixels around a point (1 = that pixel, up to 31).</td>
+</tr>
+<tr>
+<td><code>bool AdjustPainting(PaintingAdjustment adjustment)</code></td>
+<td>Changes the whole painting's colors (brightness, contrast, hue, saturation; grayscale), as one step that can be undone, like Clear. Online, the host takes it if this player may adjust (Adjust Permission). False if it can't now.</td>
+</tr>
+<tr>
+<td><code>void PreviewAdjustment(PaintingAdjustment adjustment)</code></td>
+<td>Shows the painting with this adjustment on this screen only (the sliders being dragged), until AdjustPainting or StopPreviewingAdjustment. Nothing is painted or sent.</td>
+</tr>
+<tr>
+<td><code>void StopPreviewingAdjustment()</code></td>
+<td>Shows the painting as it is again, after Preview Adjustment.</td>
+</tr>
+<tr>
+<td><code>void Clear()</code></td>
+<td>Clears the canvas back to its background, as a step that can be undone (a player's Clear: the toolbar, the key). Online, the host takes it like any stroke if this player may clear.</td>
+</tr>
+<tr>
+<td><code>void ClearLayer(long key)</code></td>
+<td>Clears one layer's paint (the toolbar's Clear on a painting with layers: like paint apps, it empties the layer the player is on). A step in the history like <code>Clear</code>, so Undo brings it back; online it needs the clear permission. Nothing happens if that layer isn't there or was just cleared.</td>
+</tr>
+<tr>
+<td><code>void ApplyClear()</code></td>
+<td>Wipes the canvas and all its history right away, with no undo and no authority check, and starts a new painting: for a game resetting canvases between rounds (the host clears every player's). A player's Clear is <code>Clear</code>, which can be undone.</td>
+</tr>
+<tr>
+<td><code>Texture2D CaptureToTexture2D()</code></td>
+<td>Copies the canvas into a new readable Texture2D. You own it, so destroy it when done.</td>
+</tr>
+<tr>
+<td><code>float MeasurePaintedShare(int across</code></td>
+<td>The share of the painting, 0 to 1, that looks different from the blank background, measured on a copy about <code>across</code> pixels wide. It waits for the graphics card: measure now and then, not every frame.</td>
+</tr>
+<tr>
+<td><code>byte[] EncodeToPNG()</code></td>
+<td>The painting as a PNG file's bytes, at the canvas's resolution.</td>
+</tr>
+<tr>
+<td><code>void SetPalette(ColorPalette palette)</code></td>
+<td>Gives this object its own colors at runtime, for example a palette a player imported. Null: the player's colors again.</td>
+</tr>
+<tr>
+<td><code>void SetColorMode(ColorMode mode)</code></td>
+<td>Switches between free colors and palette-locked colors at runtime.</td>
+</tr>
+<tr>
+<td><code>CanvasConfig GetCanvasConfig()</code></td>
+<td>Returns a copy of the active canvas settings. Change it and pass it to <code>ApplyCanvasConfig</code>.</td>
+</tr>
+<tr>
+<td><code>CanvasPaintRulesConfig GetPaintRules()</code></td>
+<td>Returns a copy of the active canvas paint rules. Change it and pass it to <code>ApplyPaintRules</code>.</td>
+</tr>
+<tr>
+<td><code>void ApplyCanvasConfig(CanvasConfig config)</code></td>
+<td>Applies new canvas settings. Existing strokes are kept and redrawn.</td>
+</tr>
+<tr>
+<td><code>void ApplyPaintRules(CanvasPaintRulesConfig config)</code></td>
+<td>Applies new canvas paint rules (this object's rules). Strokes from now on are painted as they allow.</td>
+</tr>
+<tr>
+<td><code>void SetPaintRegions(UVIslandMap regions)</code></td>
+<td>Keeps paint on one piece of a 3D model at a time: fills stay on the clicked UV island and brush stamps don't spill onto neighbouring islands. Mesh Canvas Surface sets this. Pass null to paint the texture freely. Every machine must use the same mesh, because fills depend on it.</td>
+</tr>
+<tr>
+<td><code>void SetSurfacePaint(MeshPaintData data)</code></td>
+<td>The surface brush: stamps paint by 3D distance on the model, across seams, at an even size. Mesh Canvas Surface sets this. Pass null to go back to flat stamps. Every machine must use the same setting and mesh.</td>
+</tr>
+<tr>
+<td><code>void PaintLike(DrawCanvas other)</code></td>
+<td>Paints the way another canvas does on its model: its surface brush and the pieces of its texture layout. For a canvas made from code that stands in for that object's painting (a Place Replay's), after <code>CopySetupFrom</code>.</td>
+</tr>
+<tr>
+<td><code>void SetCanvasSettings(CanvasSettings preset)</code></td>
+<td>Swaps to a different canvas preset at runtime.</td>
+</tr>
+<tr>
+<td><code>void CopySetupFrom(DrawCanvas other)</code></td>
+<td>Uses another canvas's shader and settings: its presets, and its overrides with their values (a painted object's size and starting look live there). Best on an inactive object made from code, before it starts; on a running canvas the new settings apply at once.</td>
+</tr>
+<tr>
+<td><code>void SetPaintRules(CanvasPaintRules preset)</code></td>
+<td>Uses this Canvas Paint Rules asset from now on, instead of any override.</td>
+</tr>
+<tr>
+<td><code>void ReapplySettings()</code></td>
+<td>Re-reads the presets and overrides set in the inspector.</td>
+</tr>
+<tr>
+<td><code>void SetResolution(Vector2Int resolution)</code></td>
+<td>Changes the picture's size in pixels (strokes are redrawn at the new size; they're kept in 0-1 coordinates).</td>
+</tr>
+<tr>
+<td><code>void SetBackground(Color color, Texture2D texture)</code></td>
+<td>Changes the background: a color, or an image tinted by it (null for none). The eraser brings it back.</td>
+</tr>
+<tr>
+<td><code>Stroke StartStroke(int ownerId, DrawTool tool, Color color, float normalizedSize, float hardness, int paletteIndex</code></td>
+<td>Starts a stroke for any owner. Use this for remote players or custom tools. Pass id 0 to have the canvas assign one. Pass the palette index if the color came from the palette.</td>
+</tr>
+<tr>
+<td><code>Stroke StartStroke(Stroke template)</code></td>
+<td>Starts an unfinished stroke with the template's settings (tool, color, size, brush preset, opacity, pressure), for example a remote player's stroke. The template's points are not copied.</td>
+</tr>
+<tr>
+<td><code>void AppendPoints(Stroke stroke, IList&lt;Vector2&gt; points)</code></td>
+<td>Adds points (0-1 UVs) to an unfinished stroke and draws them.</td>
+</tr>
+<tr>
+<td><code>void AppendPoints(Stroke stroke, IList&lt;Vector2&gt; points, IList&lt;float&gt; pressures)</code></td>
+<td>Adds points with their pen pressures (ignored unless the stroke stores pressure; null = full pressure).</td>
+</tr>
+<tr>
+<td><code>void AppendPoints(Stroke stroke, IList&lt;Vector2&gt; points, IList&lt;float&gt; pressures, IList&lt;StrokeCard&gt; cards, IList&lt;StampPose&gt; poses)</code></td>
+<td>Adds points with their pen pressures, how each stamp was held and the pose under it (each ignored unless the stroke stores it; null = full pressure, as the surface faces, the rest shape).</td>
+</tr>
+<tr>
+<td><code>void AppendPoints(Stroke stroke, IList&lt;Vector2&gt; points, IList&lt;float&gt; pressures, IList&lt;StrokeCard&gt; cards, IList&lt;StampPose&gt; poses, IList&lt;CardSight&gt; sights)</code></td>
+<td>As the one before, and which parts of each card were hidden (ignored unless the stroke keeps sights; null: none).</td>
+</tr>
+<tr>
+<td><code>void CommitStroke(Stroke stroke)</code></td>
+<td>Finishes an unfinished stroke and adds it to the history.</td>
+</tr>
+<tr>
+<td><code>void DiscardStroke(Stroke stroke)</code></td>
+<td>Throws away an unfinished stroke and removes it from the canvas.</td>
+</tr>
+<tr>
+<td><code>void ApplyStroke(Stroke stroke)</code></td>
+<td>Draws a complete stroke in one go (any tool, including fill) and adds it to the history.</td>
+</tr>
+<tr>
+<td><code>void GetStrokes(List&lt;Stroke&gt; results)</code></td>
+<td>Copies every finished stroke, oldest first, into the list. Used to sync late joiners.</td>
+</tr>
+<tr>
+<td><code>void LoadStrokes(IList&lt;Stroke&gt; strokes)</code></td>
+<td>Replaces the whole canvas with the given strokes, oldest first.</td>
+</tr>
+<tr>
+<td><code>void PinStroke(Stroke stroke)</code></td>
+<td>For the network layer: this stroke (already on the canvas) is part of a loaded shared painting the server protects, so this player's own undo and redo never reach it.</td>
+</tr>
+<tr>
+<td><code>void GetRedoStrokes(List&lt;Stroke&gt; results)</code></td>
+<td>Copies the strokes that can be redone, oldest undo first (when rewound: what could be redone before it).</td>
+</tr>
+<tr>
+<td><code>void GetStrokesAt(int eventCount, List&lt;Stroke&gt; results)</code></td>
+<td>The picture after this many steps of the <code>Timeline</code>: the strokes showing then, oldest first. 0 is blank, Timeline.Count is the whole painting.</td>
+</tr>
+<tr>
+<td><code>const string DefaultShaderName</code></td>
+<td>The brush shader's name, used when the canvas has no shader of its own.</td>
+</tr>
+<tr>
+<td><code>void SetAsleep(bool value)</code></td>
+<td>A sleeping canvas keeps its strokes and goes on syncing, but has no textures, so it costs almost no memory. Waking redraws it from its strokes, which takes a moment on a big painting. For canvases nobody's looking at.</td>
+</tr>
+<tr>
+<td><code>void WakeInBackground()</code></td>
+<td>Wakes a sleeping canvas without redrawing it yet, so a finished painting doesn't stall the game. Call <code>ContinueWaking</code> each frame until it returns true. Anything that changes or reads the painting finishes the redraw first.</td>
+</tr>
+<tr>
+<td><code>bool LoadStrokesInBackground(IList&lt;Stroke&gt; strokes)</code></td>
+<td>A View Only canvas: shows these strokes starting from the nearest saved moment of the same strokes, and draws the rest with <code>ContinueWaking</code> instead of all at once. False if this canvas can't do that, and the caller should use <code>LoadStrokes</code>.</td>
+</tr>
+<tr>
+<td><code>bool ContinueWaking(float milliseconds, bool showProgress)</code></td>
+<td>Redraws for about this long, finishing the stroke it's on. True once the painting is complete.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;RenderTexture&gt; OnTextureCreated</code></td>
+<td>Fired when the canvas texture is created or recreated (for example after a resolution change).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;Stroke&gt; OnStrokeStarted</code></td>
+<td>Fired when any stroke starts, local or remote. Check <code>OwnerId</code> to tell them apart.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;Stroke, int&gt; OnStrokePointsAdded</code></td>
+<td>Fired when points are added to a stroke. The int is the index of the first new point.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;Stroke&gt; OnStrokeCompleted</code></td>
+<td>Fired when a stroke is finished and added to the history.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;Stroke&gt; OnStrokeDiscarded</code></td>
+<td>Fired when an unfinished stroke is thrown away.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;Stroke&gt; OnStrokeUndone</code></td>
+<td>A stroke was undone (by anyone).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;Stroke&gt; OnStrokeRedone</code></td>
+<td>A stroke was redone (by anyone).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;Stroke&gt; OnStrokeRemoved</code></td>
+<td>A finished stroke was taken off for good (the server refused it): it never happened, so it can't be redone.</td>
+</tr>
+<tr>
+<td><code>event Action OnCleared</code></td>
+<td>The canvas was wiped with its history (<code>ApplyClear</code>, a game's reset). A player's Clear is a stroke (its Tool is Clear) and comes through <code>OnStrokeCompleted</code>, as Undo can take it back.</td>
+</tr>
+<tr>
+<td><code>event Action OnShown</code></td>
+<td>What's shown (<code>Texture</code>) changed this frame: a surface that copies it elsewhere (a sprite) does so now.</td>
+</tr>
+<tr>
+<td><code>event Action OnStrokesLoaded</code></td>
+<td>A set of strokes was loaded at once (a save, or a late joiner's catch-up).</td>
+</tr>
+<tr>
+<td><code>event Action&lt;ColorPalette&gt; OnPaletteChanged</code></td>
+<td>This object's own colors changed (null: it takes the player's again). The Painter passes it on to the palette UI.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;CanvasConfig&gt; OnCanvasConfigChanged</code></td>
+<td>Fired after canvas settings change at runtime. The network layer uses this to re-sync clients.</td>
+</tr>
+<tr>
+<td><code>event Action&lt;CanvasPaintRulesConfig&gt; OnPaintRulesChanged</code></td>
+<td>Fired after canvas paint rules (including palette and color mode) change at runtime.</td>
+</tr>
+<tr>
+<td><code>DrawCanvas()</code></td>
+<td>Unity makes the component; add it with AddComponent.</td>
+</tr>
+<tr>
+<td><code>ShapePlacer Shapes</code></td>
+<td>The shape, gradient or sticker being dragged here: keeping it constrained, a sticker's size measured by its surface.</td>
+</tr>
+<tr>
+<td><code>LayerKeeper Layers</code></td>
+<td>The painting's layers as this player works with them: the one they paint on, adding, moving, merging.</td>
+</tr>
+<tr>
+<td><code>SelectionKeeper Selection</code></td>
+<td>This player's selection here: drawn, moved, copied and finished through it.</td>
+</tr>
+<tr>
+<td><code>bool DrawCopies</code></td>
+<td>For checks: copies of parts of textures are always drawn, as in browsers (which can't copy them), so a desktop's tests prove that way too. Off otherwise.</td>
+</tr>
+<tr>
+<td><code>RenderTexture Texture</code></td>
+<td>The texture to display. Stays the same object until <code>OnTextureCreated</code> fires again.</td>
+</tr>
+<tr>
+<td><code>bool IsPixelArt</code></td>
+<td>True for a pixel-art painting (Canvas Settings), read without copying the settings (UI asks every frame).</td>
+</tr>
+<tr>
+<td><code>int MaxLayers</code></td>
+<td>The most layers this painting can have (Canvas Settings), read without copying the settings.</td>
+</tr>
+<tr>
+<td><code>Vector2Int Resolution</code></td>
+<td>The painting's size in pixels.</td>
+</tr>
+<tr>
+<td><code>ColorPalette OwnPalette</code></td>
+<td>This object's own colors (its Canvas Paint Rules: Colors Its Own), or null when the player picks from their own palette (the Painter's). Which colors the player sees here is the Painter's answer: <code>PaletteOn</code>.</td>
+</tr>
+<tr>
+<td><code>bool IsColorLocked</code></td>
+<td>True when this object takes only its own colors (Its Own, Locked to Palette).</td>
+</tr>
+<tr>
+<td><code>bool IsDrawing</code></td>
+<td>True while the local player is in the middle of a stroke or dragging a shape.</td>
+</tr>
+<tr>
+<td><code>bool IsInteractable</code></td>
+<td>When false, local drawing is blocked. Remote strokes still apply. Used for turn-based modes.</td>
+</tr>
+<tr>
+<td><code>int LocalOwnerId</code></td>
+<td>Owner id stamped on local strokes. The network layer sets this to the player's id.</td>
+</tr>
+<tr>
+<td><code>int StrokeCount</code></td>
+<td>How many strokes the painting holds (undone ones not counted).</td>
+</tr>
+<tr>
+<td><code>bool HasPaint</code></td>
+<td>True if something painted shows. A cleared canvas has none, though its strokes and the Clear stay in the history (so Undo can bring them back) and still count in <code>StrokeCount</code>.</td>
+</tr>
+<tr>
+<td><code>bool CanUndo</code></td>
+<td>True if Undo would do something now. Online the network says (it may allow more than this player's own strokes).</td>
+</tr>
+<tr>
+<td><code>bool CanRedo</code></td>
+<td>True when the local player has a stroke to redo.</td>
+</tr>
+<tr>
+<td><code>bool HasOwnUndo</code></td>
+<td>This canvas itself has a stroke of yours to undo, whatever a shared timeline says.</td>
+</tr>
+<tr>
+<td><code>bool HasOwnRedo</code></td>
+<td>This canvas itself has a stroke of yours to redo, whatever a shared timeline says.</td>
+</tr>
+<tr>
+<td><code>CanvasUndoTimeline UndoTimeline</code></td>
+<td>Set this to share one undo order with other canvases. Null = this canvas undoes on its own. A network authority takes priority.</td>
+</tr>
+<tr>
+<td><code>Stroke CurrentLocalStroke</code></td>
+<td>The local stroke being drawn right now, or null.</td>
+</tr>
+<tr>
+<td><code>ICanvasAuthority Authority</code></td>
+<td>When set, Undo(), Redo() and Clear() are sent to the authority instead of applying locally. The network layer sets this while online.</td>
+</tr>
+<tr>
+<td><code>bool IsHeadless</code></td>
+<td>True when there is no graphics device (dedicated server). Data and settings work; nothing is drawn.</td>
+</tr>
+<tr>
+<td><code>int ChangeCount</code></td>
+<td>Goes up by one every time the painting changes (a stroke, undo, redo, clear, load or rewind) and never goes down, so "has it changed since I last looked" is one comparison. Not saved: it counts from when this canvas started.</td>
+</tr>
+<tr>
+<td><code>string PaintingId</code></td>
+<td>Which painting this is: a new id when the canvas starts or is cleared, and the saved one when a painting is loaded (<code>ApplyTo</code>). Undo, redo and rewind keep it. A copy kept in the player's Paintings carries it, so saving the same painting again can find its copy, even after the game restarts with the painting auto-loaded.</td>
+</tr>
+<tr>
+<td><code>IReadOnlyList&lt;TimelineEvent&gt; Timeline</code></td>
+<td>How this painting was made: every finished stroke, undo and redo since it was last cleared, oldest first.</td>
+</tr>
+<tr>
+<td><code>int RewindPoint</code></td>
+<td>How many steps of the <code>Timeline</code> show after <code>RewindTo</code>, or -1 when the canvas shows all of them. The later steps are kept until something new is painted, undone or redone.</td>
+</tr>
+<tr>
+<td><code>double TimelineStart</code></td>
+<td>When this painting's <code>Timeline</code> started, on the <code>PaintClock</code> (its step times count from here), or -1 before its first step. With a Shared Clock in the scene it's the session's time, the same on every machine.</td>
+</tr>
+<tr>
+<td><code>int PaintFingerprint</code></td>
+<td>Identifies the model this canvas paints on, 0 for a flat canvas. Saves use it to notice a different model.</td>
+</tr>
+<tr>
+<td><code>bool UsesSurfacePaint</code></td>
+<td>True if strokes paint with the surface brush.</td>
+</tr>
+<tr>
+<td><code>bool IsAsleep</code></td>
+<td>True while the canvas keeps its strokes but no textures. See <code>SetAsleep</code>.</td>
+</tr>
+<tr>
+<td><code>bool ViewOnly</code></td>
+<td>For a canvas that only shows paintings, such as a replay: it skips the work and memory that keep undo quick, which on a busy painting otherwise makes every stroke after the undo limit cost about twice as much. Set it before loading strokes. Undo still works, but redraws the painting.</td>
+</tr>
+<tr>
+<td><code>bool IsWaking</code></td>
+<td>True while a canvas woken with <code>WakeInBackground</code> is still redrawing.</td>
+</tr>
+<tr>
+<td><code>int LastRedrawCount</code></td>
+<td>How many strokes the last undo or other redraw had to paint again. Lower is faster.</td>
+</tr>
+<tr>
+<td><code>bool IsPreviewingAdjustment</code></td>
+<td>True while an adjustment preview shows on this screen.</td>
+</tr>
+<tr>
+<td><code>int UndoDepth</code></td>
+<td>How many of its last strokes this canvas can undo (its Max Undo Steps).</td>
+</tr>
+<tr>
+<td><code>void SetInteractable(bool value)</code></td>
+<td>Lets this player paint here, or not; turning it off ends a stroke in progress.</td>
+</tr>
+<tr>
+<td><code>void SetPaintingId(string id)</code></td>
+<td>Makes this canvas's painting the one with this id (a loaded painting keeps its id). Empty is ignored.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

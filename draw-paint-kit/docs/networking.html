@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Networking - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="What happens behind the scenes, so you know where to look when you customize or debug.">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html" aria-current="page">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Multiplayer</p>
+<article>
+<h1 id="how-networking-works">How Networking Works</h1><section class="videos"><h2>Watch</h2><div><a class="video" href="../tutorials/#paint-together"><img src="../tutorials/thumbs/03.jpg" alt="" loading="lazy" width="1280" height="720"><span>How do players paint together?</span></a><a class="video" href="../tutorials/#room-code"><img src="../tutorials/thumbs/04.jpg" alt="" loading="lazy" width="1280" height="720"><span>How do players join with a room code?</span></a><a class="video" href="../tutorials/#own-network"><img src="../tutorials/thumbs/05.jpg" alt="" loading="lazy" width="1280" height="720"><span>How do I add painting to my own multiplayer game?</span></a><a class="video" href="../tutorials/#own-cars"><img src="../tutorials/thumbs/16.jpg" alt="" loading="lazy" width="1280" height="720"><span>How do players paint the cars my game spawns?</span></a></div></section><nav class="on-page"><h2>On this page</h2><ul><li><a href="#the-big-idea-scenes-have-no-netcode">The big idea: scenes have no netcode</a></li><li><a href="#step-by-step">Step by step</a></li><li><a href="#permissions-each-canvas-and-syncing-the-whole-project">Permissions (each canvas) and syncing (the whole project)</a></li><li><a href="#canvas-id-rules">Canvas Id rules</a></li><li><a href="#who-decides-what">Who decides what</a></li><li><a href="#hosting-joining-and-leaving-from-your-own-ui">Hosting, joining and leaving from your own UI</a></li><li><a href="#rooms-that-close-by-themselves-room-rules">Rooms that close by themselves (Room Rules)</a></li><li><a href="#your-own-messages-network-channels">Your own messages: network channels</a></li><li><a href="#keeping-a-shared-painting-between-sessions">Keeping a shared painting between sessions</a></li><li><a href="#player-names">Player names</a></li><li><a href="#cursors">Cursors</a></li><li><a href="#other-players-tools-a-spray-can-a-brush-in-a-hand">Other players' tools (a spray can, a brush in a hand)</a></li><li><a href="#one-time-for-everyone-shared-clock-step-keeper">One time for everyone (Shared Clock, Step Keeper)</a></li><li><a href="#a-place-replayed-for-everyone-place-replay-sharer">A place replayed for everyone (Place Replay Sharer)</a></li><li><a href="#how-much-it-sends">How much it sends</a></li><li><a href="#using-your-own-networkmanager">Using your own NetworkManager</a></li><li><a href="#switching-netcode">Switching netcode</a></li><li><a href="#online-rooms-with-codes-unity-relay">Online rooms with codes (Unity Relay)</a></li><li><a href="#steam-rooms">Steam rooms</a></li><li><a href="#adding-another-netcode">Adding another netcode</a></li></ul></nav>
+<p>What happens behind the scenes, so you know where to look when you customize or debug.</p>
+<h2 id="the-big-idea-scenes-have-no-netcode">The big idea: scenes have no netcode</h2>
+<p>The kit's scenes never contain netcode components. Four pieces split the work:</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Where it lives</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Networked Canvas</strong></td>
+<td>On each canvas</td>
+<td>Marks the canvas as multiplayer and holds its id and <strong>Permissions</strong>. No netcode inside.</td>
+</tr>
+<tr>
+<td><strong>Network Bootstrap</strong></td>
+<td>One per scene</td>
+<td>Spawns the project's network prefab when the scene starts.</td>
+</tr>
+<tr>
+<td><strong>Network prefab</strong> (e.g. <code>Mirror Network</code>)</td>
+<td><code>Assets/My Drawing Kit/Networking/</code></td>
+<td>The netcode: NetworkManager, transport and a <strong>Canvas Hub</strong>.</td>
+</tr>
+<tr>
+<td><strong>Drawing Kit Network Settings</strong></td>
+<td><code>Assets/My Drawing Kit/Resources/</code></td>
+<td>Which network prefab the project uses. It's your project's own, outside the kit's folder, so an update never replaces it.</td>
+</tr>
+</tbody>
+</table>
+<p>So the same scene works with any supported netcode, and switching netcode means changing one setting. With no network prefab set, or until a player hosts or joins, every canvas works offline.</p>
+<h2 id="step-by-step">Step by step</h2>
+<ol>
+<li><strong>In the editor, once:</strong> your first networked canvas, or <strong>Set Up Multiplayer</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>, creates the network prefab and stores it in <strong>Drawing Kit Network Settings</strong>.</li>
+<li><strong>When a scene starts:</strong> <strong>Network Bootstrap</strong> spawns the network prefab, unless a hub was carried over from a previous scene.</li>
+<li><strong>When a player hosts or joins:</strong> the <strong>Canvas Hub</strong> starts every canvas, and each client gets a snapshot of each drawing. From then on, strokes, undo, redo and clear travel tagged with the canvas's id. Canvases created later (one on each player's spawned car) start by themselves.</li>
+</ol>
+<h2 id="permissions-each-canvas-and-syncing-the-whole-project">Permissions (each canvas) and syncing (the whole project)</h2>
+<h3 id="on-each-networked-canvas">On each Networked Canvas</h3>
+<ul>
+<li><strong>Id From:</strong> <em>Automatic</em> (no setup) or <em>This Id</em> (typed, or <code>SetCanvasId</code> from code). See <a href="#canvas-id-rules">Canvas Id rules</a>.</li>
+<li><strong>Permissions:</strong> who may do what on this canvas (below).</li>
+<li><strong>Script Decides Too:</strong> your own <code>CanvasPermissionPolicy</code> component also decides per player, on the server; what it doesn't decide follows the permissions.</li>
+<li><strong>Keep What's Painted:</strong> off, hosting starts blank (<a href="#alone-then-together">Alone, then together</a>).</li>
+</ul>
+<h3 id="permissions">Permissions</h3>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Options</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Draw Permission</strong>: painting</td>
+<td>Everyone, Host Only, Canvas Owner Only, Nobody. Per-player overrides from code (<code>server.SetCanDraw</code>) come first.</td>
+<td>Everyone</td>
+</tr>
+<tr>
+<td><strong>Clear Permission</strong>: clearing</td>
+<td>Host Only, Canvas Owner, Anyone Who Can Draw, Everyone, Nobody</td>
+<td>Host Only</td>
+</tr>
+<tr>
+<td><strong>Adjust Permission</strong>: adjusting the whole painting (such as black and white)</td>
+<td>The same as Clear</td>
+<td>Host Only</td>
+</tr>
+<tr>
+<td><strong>Selection Permission</strong>: placing a selection, which moves other players' paint too (Selection.md)</td>
+<td>The same as Clear</td>
+<td>Host Only</td>
+</tr>
+<tr>
+<td><strong>Layer Permission</strong>: changing the layers (Layers.md)</td>
+<td>The same as Clear</td>
+<td>Anyone Who Can Draw</td>
+</tr>
+<tr>
+<td><strong>Allow Undo</strong>, <strong>Allow Redo</strong>: for players' own strokes</td>
+<td>On or off</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Visibility</strong>: who sees the strokes</td>
+<td>Everyone, Canvas Owner Only, Host Only, Owners Only (each sees only their own)</td>
+<td>Everyone</td>
+</tr>
+</tbody>
+</table>
+<p>Layers are shared; which layer each player paints on is their own. Game modes change permissions while playing, such as <code>SetSoleDrawer</code>.</p>
+<h3 id="who-owns-it">Who owns it</h3>
+<p>On an object your netcode spawns, the object's owner owns the canvas, and ownership follows the object when the netcode hands it over. An object the server owns is the host's. The game can also set an owner on the server (<code>server.SetCanvasOwner(playerId)</code>): it stays until the netcode's owner changes. Other canvases have no owner until the game sets one.</p>
+<ul>
+<li><strong>Draw Permission: Canvas Owner Only</strong> lets only the owner paint it (a car only its driver paints).</li>
+<li><strong>Visibility: Canvas Owner Only</strong> shows its strokes only to them.</li>
+</ul>
+<h3 id="common-setups">Common setups</h3>
+<ul>
+<li><strong>A reset button players share</strong> (the Paint First Person wash bay's red button) needs <strong>Clear Permission</strong> at Anyone Who Can Draw. A Clear is a step in the history (one undo step for whoever cleared), so it reaches everyone and Undo brings the painting back.</li>
+<li><strong>An object that starts covered</strong> (3DPainting.md, "Washing things clean") is covered on every machine, a late joiner's too: the cover is part of the scene, and only strokes travel.</li>
+<li><strong>Teams</strong> are your game's: set a player's color on their machine (<code>Painter.Instance.SetColor</code>). Which team may paint over which can't be set (paint is pixels), but an area can be its own painted object only one team may paint (a Canvas Permission Policy). To see who covers more, read the picture back (<code>CaptureToTexture2D</code>) and count colors.</li>
+<li><strong>A griefer:</strong> the host can remove a player (<a href="#kicks-and-the-host-leaving">Kicks and the host leaving</a>), stop one painting (<code>server.SetCanDraw(playerId, false)</code>) or clear the painting. There's no taking back only that player's strokes: Undo takes back a player's own strokes, one press at a time.</li>
+</ul>
+<h3 id="syncing-the-whole-project">Syncing (the whole project)</h3>
+<p>Set once in <strong>Drawing Kit Network Settings</strong> (Assets/My Drawing Kit/Resources; Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager, Project Settings), under <strong>Syncing</strong>, for every networked canvas.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sync Canvas Settings</strong></td>
+<td>Players use the host's canvas size, background color, undo depth and stroke rules. Background images aren't sent: keep them the same in every build.</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Sync Brush Rules</strong></td>
+<td>Players use the host's brush size range, hardness, palette, color mode and tools.</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Send Interval</strong></td>
+<td>Seconds between point batches while painting: lower feels more live, sends more.</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td><strong>Max Points Per Message</strong></td>
+<td>Most points in one message.</td>
+<td>128</td>
+</tr>
+<tr>
+<td><strong>Snapshot Points Per Chunk</strong></td>
+<td>Points per message when sending a canvas to a late joiner.</td>
+<td>4096</td>
+</tr>
+<tr>
+<td><strong>Send History</strong></td>
+<td>Snapshots bring the drawing's history (below).</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Max Points Per Second</strong></td>
+<td>Points per second a player may send before strokes are refused; 0 = no limit.</td>
+<td>2000</td>
+</tr>
+<tr>
+<td><strong>Max Active Strokes Per Player</strong></td>
+<td>Unfinished strokes one player may have at once.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Disconnected Strokes</strong></td>
+<td>A leaving player's stroke in progress: Keep (as a finished stroke) or Discard.</td>
+<td>Keep</td>
+</tr>
+<tr>
+<td><strong>Share Cursors</strong></td>
+<td>Players see where others point, following each canvas's visibility.</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Cursors Only From Drawers</strong></td>
+<td>Only players who may paint share their cursor.</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Cursor Send Rate</strong></td>
+<td>Cursor updates per second each player sends.</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<p>The server checks the two limits, so one player can't flood the others.</p>
+<p><strong>Send History</strong> lets a late joiner's replay, or one of a private painting shown to everyone, play in Real Time as it was made (each player gets the history of only the strokes they may see). It makes snapshots about a fifth bigger, more with many undos: turn it off for huge shared canvases where late joiners must load fast.</p>
+<h2 id="canvas-id-rules">Canvas Id rules</h2>
+<p>A canvas id must be the <strong>same on every machine</strong> and <strong>unique</strong> in the session. Two canvases with the same id log "Two networked canvases share the id ...".</p>
+<p><strong>Id From: Automatic</strong> (the default) depends on where the canvas comes from:</p>
+<ul>
+<li><strong>Placed in a scene:</strong> Unity's own id for the object in the scene file. Names don't matter, a copy (Ctrl+D) gets its own, and it matches on every machine running the same scene.</li>
+<li><strong>On an object your netcode spawns</strong> (with Mirror's NetworkIdentity, or the NetworkObject of Netcode for GameObjects or Fish-Net): the object's network id once spawned, plus its place below the object for a canvas lower down ("network object 12/Door"). Despawned, it goes offline; spawned again, it comes back under its new id. Make the prefab multiplayer once, with no code: a copy in the scene, <strong>Make Selected Object Multiplayer</strong>, then <strong>Overrides &gt; Apply All</strong>.</li>
+<li><strong>Made by your own code</strong> while playing, with no netcode spawning it: its place in the scene, which only matches if every machine makes it the same way, in the same order. Give it an id instead.</li>
+</ul>
+<p><strong>Id From: This Id</strong> is a fixed id. For canvases your code creates, call <code>SetCanvasId</code>, e.g. <code>"player-canvas-" + playerId</code> (that switches it to This Id), best before the canvas is enabled: on a canvas already online, it goes online again under the new id. On a spawned object, it still waits for the spawn.</p>
+<h2 id="who-decides-what">Who decides what</h2>
+<ul>
+<li><strong>The server is the authority.</strong> It checks every stroke (permissions, tools, palette rules, rate limits) and keeps the official history. Rejected strokes disappear from the sender's screen.</li>
+<li><strong>Brush size is each player's own</strong>, so the server doesn't limit it; no stroke can be wider than the canvas is high.</li>
+<li><strong>Your own strokes appear instantly.</strong> Undo, redo and clear wait for the server, so everyone ends up with the same picture.</li>
+<li><strong>Undo takes back a whole press</strong>, online too, and Max Undo Steps counts presses. With the Painter's Shared Undo, it takes back the player's last press wherever they aim.</li>
+</ul>
+<h2 id="hosting-joining-and-leaving-from-your-own-ui">Hosting, joining and leaving from your own UI</h2>
+<p>No game, just people drawing together? The <strong>Drawing Kit Connect Bar</strong> (added by Make Multiplayer) has Host, Join by address or room code, the room code with Copy, and Leave. It only appears when the scene has a network, so the same tools work alone. The <strong>Paint 3D</strong> and <strong>Draw 2D</strong> demos show it.</p>
+<p><strong>Play Alone</strong> (<strong>Show Play Alone</strong> on the bar) adds a third button, for a scene whose first step is choosing, such as a first-person game that captures the mouse. Its <strong>When Playing Alone</strong> event (or <code>OnPlayAlone</code>) says what it does.</p>
+<h3 id="alone-then-together">Alone, then together</h3>
+<p>A Networked Canvas works alone until the player hosts or joins. <strong>Hosting</strong> keeps what's painted: it becomes the shared painting joiners get, and the host's strokes stay theirs to undo (<strong>Keep What's Painted</strong> off starts blank). <strong>Joining</strong> shows the host's painting. <strong>Leaving</strong> keeps what's on screen.</p>
+<h3 id="connecting-from-code">Connecting from code</h3>
+<p>Any UI can drive the connection without knowing the netcode, through <code>CanvasNetworkHub.Current</code> (as the UI kit's Main Menu does):</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Host()</code>, <code>Join(address)</code>, <code>StartDedicatedServer()</code>, <code>Leave()</code></td>
+<td>Start and stop the connection.</td>
+</tr>
+<tr>
+<td><code>ConnectionState</code>, <code>OnConnectionStateChanged</code></td>
+<td>Offline, Connecting, Client, Host or Server.</td>
+</tr>
+<tr>
+<td><code>OnDisconnected(reason, message)</code></td>
+<td>Why this machine went offline (below), with a message ready to show.</td>
+</tr>
+<tr>
+<td><code>CanHost</code></td>
+<td>False in a browser with no online rooms (a web page can't open a server port); the Main Menu then hides Host.</td>
+</tr>
+<tr>
+<td><code>JoinAddressLabel</code></td>
+<td>What Join takes: an IP address; with online rooms, a room code or IP address (only a code, in a browser that needs one).</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th><code>DisconnectReason</code></th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Left</code></td>
+<td>The player left or cancelled.</td>
+</tr>
+<tr>
+<td><code>ConnectFailed</code></td>
+<td>Joining failed (wrong address, host not running, blocked port...).</td>
+</tr>
+<tr>
+<td><code>HostFailed</code></td>
+<td>Hosting couldn't start (such as the port in use).</td>
+</tr>
+<tr>
+<td><code>ConnectionLost</code></td>
+<td>The connection to the host was lost, or the host quit without telling anyone.</td>
+</tr>
+<tr>
+<td><code>Kicked</code></td>
+<td>The room owner removed this player.</td>
+</tr>
+<tr>
+<td><code>HostLeft</code></td>
+<td>The host stopped hosting.</td>
+</tr>
+<tr>
+<td><code>CannotHost</code></td>
+<td>This platform can't host (browsers can only join).</td>
+</tr>
+<tr>
+<td><code>RoomCreateFailed</code></td>
+<td>An online room couldn't be created (service, account or internet).</td>
+</tr>
+<tr>
+<td><code>RoomJoinFailed</code></td>
+<td>An online room couldn't be joined (wrong code, or the host has gone).</td>
+</tr>
+<tr>
+<td><code>RoomClosed</code></td>
+<td>The room this player hosted closed, such as after their device slept.</td>
+</tr>
+<tr>
+<td><code>RoomsNotAvailable</code></td>
+<td>A room code was typed, but this game has no online rooms.</td>
+</tr>
+<tr>
+<td><code>RoomCodeNeeded</code></td>
+<td>A browser typed an address, on a netcode where browsers reach apps only through a room.</td>
+</tr>
+<tr>
+<td><code>GameInProgress</code></td>
+<td>The game had started, and its Late Join setting turns new players away.</td>
+</tr>
+<tr>
+<td><code>RoomIdle</code></td>
+<td>The host closed the room after nobody drew or moved a pointer for a while (<a href="#rooms-that-close-by-themselves-room-rules">Room Rules</a>).</td>
+</tr>
+<tr>
+<td><code>RoomTimeUp</code></td>
+<td>The host closed the room after it was open its longest.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kicks-and-the-host-leaving">Kicks and the host leaving</h3>
+<p>Before closing a connection on purpose, the server sends a notice, so the player sees the real reason:</p>
+<ul>
+<li><strong>Kick:</strong> the player gets "The host removed you from the game." and is disconnected 0.25 s later (<code>IGameServerTransport.Disconnect</code>).</li>
+<li><strong>Host leaving:</strong> <code>Leave()</code> on the host tells everyone "The host left the game." and stops hosting <strong>Host Leave Delay</strong> seconds later (on the Canvas Hub, default 0.25). If the host's game crashes or is closed, players see "Lost the connection to the host..." instead.</li>
+</ul>
+<p>None of the three netcodes hands hosting to someone else: when the host leaves, the session ends (Troubleshooting: "The session ends when the host leaves"). Use a dedicated server if sessions must survive it.</p>
+<h2 id="rooms-that-close-by-themselves-room-rules">Rooms that close by themselves (Room Rules)</h2>
+<p>A host can close its room by itself, so rooms in public demos and free-to-play games don't sit open forever. Set it in <strong>Drawing Kit Network Settings</strong> (Help tab of <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager &gt; Project Settings</strong>), under <strong>Rooms</strong>:</p>
+<ul>
+<li><strong>Close When Idle:</strong> minutes with nobody drawing, undoing, clearing, moving a pointer or joining; 0 = never. Chat and other channels don't count, since some talk on their own.</li>
+<li><strong>Longest Room:</strong> minutes a room stays open at most; 0 = no limit.</li>
+</ul>
+<p>A minute before (half the limit, if it's under two minutes), every player is warned, in the <strong>Connect Bar</strong>'s status line and by the kit's <strong>Toast</strong> (<strong>Room Notice Toasts</strong>). Then the room closes with <code>RoomIdle</code> or <code>RoomTimeUp</code>.</p>
+<ul>
+<li><strong>Your own UI:</strong> listen to <code>hub.OnRoomClosingSoon</code> and use <code>ConnectionMessages.ForRoomClosingSoon(reason)</code>.</li>
+<li><strong>Other rules for a hub's next room:</strong> <code>NetcodeHub.SetRoomRules(new RoomRules(idleMinutes, longestMinutes))</code> before it hosts (null: the project's).</li>
+<li><strong>Room size</strong> is the room service's <strong>Max Connections</strong> (<a href="#online-rooms-with-codes-unity-relay">below</a>) and a game's <strong>Max Players</strong>.</li>
+</ul>
+<h2 id="your-own-messages-network-channels">Your own messages: network channels</h2>
+<p>Besides canvases, the kit's network carries <strong>channels</strong>: anything that implements <code>INetworkChannel</code> and registers with <code>NetworkChannels.Register(this)</code>. A game, a vote or a chat of your own plugs in this way, on any netcode.</p>
+<ul>
+<li><strong><code>ChannelId</code>:</strong> the same on every machine. The kit uses 1 (game session), 2 (paint tools), 3 (Shared Clock) and 4 (shared Place Replay): give yours 100 or more.</li>
+<li><strong>Running:</strong> the router starts and stops it with the network and hands it its messages. It sends with the <code>INetworkChannelSender</code> it's given (<code>SendToClient</code>, <code>SendToServer</code>, <code>DisconnectPlayer</code>).</li>
+<li><strong>Delivery:</strong> reliable by default. Pass <code>reliable: false</code> for frequent small updates where only the newest counts: they may be lost or arrive out of order, and are never split.</li>
+</ul>
+<h3 id="a-channel-of-your-own">A channel of your own</h3>
+<p>The Paint First Person demo's range is an example (<code>Examples/Demos/PaintFirstPerson/Scripts</code>): <code>PaintballChannel</code> (plain C#, channel 100), registered by the <code>PaintballSharer</code> component.</p>
+<ul>
+<li><strong>A shot</strong> goes through the host to the other players, whose machines fly the ball with Hit Painter's Painted By on Another Machine, so only the shooter paints its splat.</li>
+<li><strong>A balloon's bursting hit</strong> goes to everyone, and only its player paints the splats (<code>Burst()</code> there, <code>BurstShownOnly()</code> elsewhere; Hits.md, "Online").</li>
+</ul>
+<h2 id="keeping-a-shared-painting-between-sessions">Keeping a shared painting between sessions</h2>
+<p>Add Auto Save to a multiplayer canvas: the machine running the server (a host or a dedicated server) loads it at start and saves it after changes and at the end. See Saving.md, "A shared world".</p>
+<blockquote>
+<p><strong>Note:</strong> Not in this version: a player's own saved painting brought into a shared game (their car painted alone, then seen online). Only the machine running the server loads a painting for everyone.</p>
+</blockquote>
+<h2 id="player-names">Player names</h2>
+<p>Other players' cursors show names from <code>PlayerNames</code> (<code>PlayerNames.Set(playerId, name)</code>). The kit's game session fills it; a game of your own sets it when it knows a name. Players without one show as "Player 2".</p>
+<h2 id="cursors">Cursors</h2>
+<p>Players see where others point on a canvas (UI kit: <strong>Remote Cursors</strong>). The canvas's input reports the pointer (<code>DrawCanvas.SetPointer</code>), and it's sent about 15 times a second, unreliably, only to players allowed to see that player's strokes, so hidden drawings never show a cursor.</p>
+<ul>
+<li><strong>Settings:</strong> under <a href="#syncing-the-whole-project">Syncing</a> (<strong>Share Cursors</strong>, <strong>Cursors Only From Drawers</strong>, <strong>Cursor Send Rate</strong>).</li>
+<li><strong>From code:</strong> <code>client.GetRemoteCursors(list)</code> and <code>client.OnRemoteCursorChanged</code>.</li>
+</ul>
+<h2 id="other-players-tools-a-spray-can-a-brush-in-a-hand">Other players' tools (a spray can, a brush in a hand)</h2>
+<p>In a game, the others should look like people painting, not cursors on a wall. Two pieces do it, the same in every player's copy of the scene (the Paint First Person demo has them on <strong>Shared Paint Tools</strong>).</p>
+<h3 id="paint-tool-sharer">Paint Tool Sharer</h3>
+<p>It shares the <strong>Paint Tool</strong> this player has out (3DPainting.md, "Tools in hand"): its <strong>Tool Number</strong>, where its Tip is and points, and its spray.</p>
+<ul>
+<li>Moves go about 15 times a second (<strong>Send Rate</strong>), unreliably, and once a second while it's still; taking out, putting away, switching and starting or stopping a spray go reliably. Traffic is in <a href="#how-much-it-sends">How much it sends</a>.</li>
+<li>A late joiner gets every tool that's out. A player who leaves, or isn't heard from for 3 seconds, has theirs taken away.</li>
+</ul>
+<h3 id="remote-paint-tools">Remote Paint Tools</h3>
+<p>For each player with a tool out, it shows the <strong>Tool Looks</strong> entry with their Tool Number (a number with no look shows the first, with a warning), placed and turned like their tool, gliding between updates (<strong>Smoothing</strong>), with their name (<strong>Show Names</strong>). The kit's six tools have looks in <strong>Paint Tools/</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Tool Number</th>
+<th>Look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Remote Spray Can</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Remote Paintbrush</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Remote Marker</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Remote Chalk</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Remote Roller</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Remote Pressure Washer (its jet, splash and drips show too)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cost:</strong> each tool out costs its model, plus one Paint Effect for a spray. With seven spraying, the kit's own work was 0.02 ms a frame, and the frame 0.1 ms longer than with none.</p>
+<p><strong>Making a look:</strong> a prefab with a <strong>Remote Paint Tool</strong> on top; the model built around where paint leaves it (pointing ahead, the blue arrow); a <strong>Paint Tinter</strong> with Follows Painter off for parts in the player's color; a TextMeshPro <strong>Name Label</strong>; and for a spray, <strong>Sprays</strong> on and a Paint Effect with <strong>Follows Painter</strong> off and <strong>Sound From Here</strong> on.</p>
+<h3 id="a-tool-that-isnt-a-paint-tool">A tool that isn't a Paint Tool</h3>
+<p>For a tool such as a paintball gun, call <code>sharer.ShowToolInHand(toolNumber, tip)</code> when it's taken out and <code>sharer.ClearToolInHand()</code> when it's put away. The others see that Tool Look at the tip while the tip's object is active; a Paint Tool that's out comes first. The Paint First Person demo's Tool Switcher does this for its gun (number 6; its look, Remote Paintball Gun, sits inactive under Shared Paint Tools).</p>
+<h3 id="players-with-characters">Players with characters</h3>
+<p>Syncing characters is your game's netcode work. Once you know whose character it is, <code>remotePaintTools.Attach(playerId, handTransform)</code> puts the tool in its hand (the kit's player id is your netcode's connection or client id); <code>Detach(playerId)</code> floats it again. If the character already holds a can, make its look just a Paint Effect.</p>
+<h3 id="reading-the-tools-from-code">Reading the tools from code</h3>
+<ul>
+<li><code>sharer.GetOtherTools(list)</code>: each a <code>PaintToolState</code> (<code>IsOut</code>, <code>Tool</code>, <code>IsSpraying</code>, <code>Position</code>, <code>Direction</code>, <code>Twist</code>, <code>PaintPoint</code>, <code>Width</code>, <code>Color</code>).</li>
+<li><code>sharer.Channel.LocalTool</code>: what this player shares now.</li>
+</ul>
+<h2 id="one-time-for-everyone-shared-clock-step-keeper">One time for everyone (Shared Clock, Step Keeper)</h2>
+<p>For things that must look the same for every player at the same moment: a dancer, a moving platform, a replay everyone watches.</p>
+<h3 id="shared-clock">Shared Clock</h3>
+<p><strong>Shared Clock</strong> (Add Component &gt; EZPZ Draw &amp; Paint Kit &gt; Multiplayer, one per scene) is the session's time: the host's, which every joining player takes over, within a frame or two. It eases toward the host's and never jumps back.</p>
+<ul>
+<li><strong>From code:</strong> <code>SharedClock.Instance.Now</code> (seconds), and <code>IsInStep</code> (false only for a player that hasn't heard the host yet).</li>
+<li><strong>Alone,</strong> it's this machine's time since the clock started, and it carries on without a jump when hosting starts, a player leaves, or a player hosts next.</li>
+</ul>
+<h3 id="step-keeper">Step Keeper</h3>
+<p><strong>Step Keeper</strong> (Add Component &gt; EZPZ Draw &amp; Paint Kit &gt; Multiplayer) loops an animation clip on its object at the Shared Clock's time, so everyone sees the same pose, a late joiner too. Set its <strong>Clip</strong> (made for the model's rig), <strong>Speed</strong> and <strong>Offset</strong> (seconds ahead, to put two dancers out of step). It drives the object's Animator itself (no Animator Controller), and a painted model takes paint where it is in the pose. The Paint First Person demo's dancer has one.</p>
+<h2 id="a-place-replayed-for-everyone-place-replay-sharer">A place replayed for everyone (Place Replay Sharer)</h2>
+<p>A <strong>Place Replay Sharer</strong> plays your Place Replay for everyone at once (Saving.md, "A whole place, played again"). Add it with Add Component &gt; EZPZ Draw &amp; Paint Kit &gt; Multiplayer, one per scene, beside the Place Replay; it needs a <strong>Shared Clock</strong> in the scene (a warning says so).</p>
+<p>Call the sharer's <code>Play</code>, <code>Pause</code>, <code>SeekTo</code>, <code>SetSpeed</code> and <code>BackToNow</code> instead of the replay's own: alone they go straight to the replay, online they ask the host.</p>
+<ul>
+<li><strong>Who controls it:</strong> the first player to play, until it ends; the others' asks do nothing. <code>CanControl</code> says whether this player may, <code>Controller</code> who does. If they leave, the host takes over.</li>
+<li><strong>In step:</strong> every machine shows the same moment, a mid-replay joiner too (about 25 bytes per change).</li>
+<li><strong>A reset button players share</strong> (Clear Room) needs the objects' Clear Permission at Anyone Who Can Draw.</li>
+</ul>
+<h2 id="how-much-it-sends">How much it sends</h2>
+<p>The kit's own bytes, over a simulated network, with every player painting non-stop (a point a frame at 60 frames a second) and cursors on. Your netcode adds its packet headers.</p>
+<table>
+<thead>
+<tr>
+<th>Painters</th>
+<th>Each sends</th>
+<th>Each player receives</th>
+<th>The host sends in all</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>0.6 KB/s</td>
+<td>0.8 KB/s</td>
+<td>1 KB/s</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0.6 KB/s</td>
+<td>5.4 KB/s</td>
+<td>38 KB/s (0.3 Mbit/s)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>0.6 KB/s</td>
+<td>11.7 KB/s</td>
+<td>175 KB/s (1.4 Mbit/s)</td>
+</tr>
+<tr>
+<td>32</td>
+<td>0.6 KB/s</td>
+<td>24 KB/s</td>
+<td>750 KB/s (6 Mbit/s)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The host passes each painter's strokes to everyone, so its share grows with the square of the painters.</li>
+<li><strong>Cursors</strong> are a third of what a player receives at 32: turn <strong>Share Cursors</strong> off if you don't show them.</li>
+<li><strong>Paint tools in hand</strong> add about 500 bytes a second per player spraying and moving, passed to every other player.</li>
+<li>A player who stops painting sends almost nothing.</li>
+</ul>
+<p>For 16 or more painting at once, host from a good connection or a dedicated server (<code>StartDedicatedServer</code>). Unity Relay is billed by data too.</p>
+<h2 id="using-your-own-networkmanager">Using your own NetworkManager</h2>
+<p>Your game keeps its own NetworkManager, on Mirror, Netcode for GameObjects or Fish-Net. The kit only needs its <strong>Canvas Hub</strong> next to it (Mirror Canvas Hub, NGO Canvas Hub or Fish-Net Canvas Hub).</p>
+<ul>
+<li><strong>In the editor:</strong> with your NetworkManager in the scene, use <strong>Make Selected Object Multiplayer</strong> (or right-click a Draw Canvas → <strong>Make Multiplayer (Draw &amp; Paint Kit)</strong>). The kit adds the hub to your manager with <strong>Use Online Rooms</strong> off, and removes the Network Bootstrap, which would spawn a second NetworkManager. It adds no Connect Bar: players use your UI.</li>
+<li><strong>At runtime:</strong> if your manager lives in another scene (a menu, kept with Don't Destroy On Load), keep the Network Bootstrap in the drawing scene: it finds your manager and adds the hub to it instead of spawning the kit's prefab.</li>
+<li><strong>By hand:</strong> add the hub to your NetworkManager's object and remove any Network Bootstrap.</li>
+</ul>
+<p>The hub only adds the kit's own messages. It changes nothing on your NetworkManager (transport, player prefab, scenes, authenticator), and the kit spawns no objects and adds no RPCs.</p>
+<blockquote>
+<p><strong>Note:</strong> Room codes (Unity Relay, Steam) run on the kit's own room transport, inside the kit's network prefab. With your own manager, players connect the way your game already does.</p>
+</blockquote>
+<h2 id="switching-netcode">Switching netcode</h2>
+<p>Point <strong>Drawing Kit Network Settings → Network Prefab</strong> at another netcode's prefab; scenes, canvases and game logic don't change. <strong>Set Up Multiplayer</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong> makes the installed netcode the project's: with several it asks which, with none it explains what to install.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Mirror</th>
+<th>Netcode for GameObjects</th>
+<th>Fish-Net</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Install</td>
+<td>From the Asset Store (Package Manager → My Assets → Mirror → Import)</td>
+<td><strong>Get Netcode for GameObjects</strong> in the Manager opens it in Package Manager: press Install</td>
+<td><strong>Get Fish-Net</strong> in the Manager, then import it</td>
+</tr>
+<tr>
+<td>Network prefab</td>
+<td>Mirror Network</td>
+<td>NGO Network</td>
+<td>Fish-Net Network</td>
+</tr>
+<tr>
+<td>Canvas Hub</td>
+<td>Mirror Canvas Hub</td>
+<td>NGO Canvas Hub</td>
+<td>Fish-Net Canvas Hub</td>
+</tr>
+<tr>
+<td>Room codes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Browsers</td>
+<td>Host or join with a room code, or join by IP address</td>
+<td>Host or join with a room code</td>
+<td>Host or join with a room code</td>
+</tr>
+<tr>
+<td>Apps by IP address</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Steam rooms and invites</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="everyone-uses-the-same-netcode">Everyone uses the same netcode</h3>
+<p>Players on different netcodes can't play together, even in the same Relay project. Choose before you ship: switching later only changes the network prefab, but older builds can't join newer ones.</p>
+<h3 id="online-rooms-and-mixed-rooms">Online rooms and mixed rooms</h3>
+<p>Online rooms work the same on all three once the Multiplayer Services package is installed: <strong>Host</strong> makes a room and players type its code. Browsers and apps can share a room, whichever hosts, because browsers use smaller packets (Troubleshooting: "An app can't join a room hosted in a browser"). On NGO, <code>NgoBrowserDriver</code> does that as Unity Transport's driver constructor in browser builds: a driver constructor of your own, or anything you add that talks to Relay, must keep the limit.</p>
+<h3 id="mirror">Mirror</h3>
+<ol>
+<li>Install Mirror from the Asset Store (Package Manager → My Assets → Mirror → Import).</li>
+<li>Press <strong>Set Up Multiplayer</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>. It makes <code>Assets/My Drawing Kit/Networking/Mirror Network.prefab</code> (a NetworkManager, a Multiplex transport with KCP for apps and Simple Web Transport for browsers, and the Mirror Canvas Hub) and uses it for the project.</li>
+</ol>
+<h3 id="netcode-for-gameobjects">Netcode for GameObjects</h3>
+<ol>
+<li>Press <strong>Get Netcode for GameObjects</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>: it opens NGO in Package Manager, where you press <strong>Install</strong> (tested on 2.13.3; the kit never installs packages itself).</li>
+<li>When Unity has compiled it, the kit makes an <strong>NGO Network</strong> prefab and uses it for the project. If NGO was installed before, press <strong>Set Up Multiplayer</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong> instead.</li>
+</ol>
+<ul>
+<li>The prefab is made in your project, not shipped, so projects without NGO never see a Missing Script.</li>
+<li><strong>NGO 3</strong> needs a newer Unity than the kit's minimum and hasn't been tested with the kit.</li>
+<li><strong>Browsers need a room code:</strong> NGO's transport carries UDP or WebSockets, not both at once like Mirror's Multiplex. A browser that types an address is told so.</li>
+</ul>
+<h3 id="fish-net">Fish-Net</h3>
+<ol>
+<li>Press <strong>Get Fish-Net</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>: it opens the page for the tested version, 4.7.4.</li>
+<li>Download its <code>.unitypackage</code> and import it, or get Fish-Net from the Asset Store.</li>
+<li>Press <strong>Set Up Multiplayer</strong> in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>: it makes a <strong>Fish-Net Network</strong> prefab and uses it for the project.</li>
+</ol>
+<blockquote>
+<p><strong>Note:</strong> With Mirror in the project, leave out <code>Assets/FishNet/Upgrading</code> when you import (it doesn't compile against current Mirror). Don't install Fish-Net from its Git URL: at 4.7.4 that copy doesn't compile, and it clashes with Netcode for GameObjects. See Troubleshooting.</p>
+</blockquote>
+<p>Browsers need a room code, as on NGO. The prefab's transport, <strong>Fish-Net Room Switch</strong>, passes everything to Tugboat, or to <strong>Fish-Net Relay Transport</strong> for a room. Fish-Net connects to its transport once at startup, so to use another transport for addresses, assign it in the switch's <strong>Direct</strong> field, not on the Transport Manager.</p>
+<h2 id="online-rooms-with-codes-unity-relay">Online rooms with codes (Unity Relay)</h2>
+<p>Players join with a short code instead of an IP address, with no port forwarding, from desktop, phone or browser. Relay bridges the protocols: apps use DTLS, browsers secure WebSockets.</p>
+<h3 id="setup">Setup</h3>
+<ol>
+<li>Use the <strong>Online rooms</strong> step in <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>. It opens <strong>Multiplayer Services</strong> (<code>com.unity.services.multiplayer</code>) in Package Manager, where you press <strong>Install</strong>. The kit's Relay code compiles only with that package, and adds itself to the hub at runtime.</li>
+<li>Link your project in <strong>Edit &gt; Project Settings &gt; Services</strong>, and turn on <strong>Relay</strong> in the Unity dashboard. Each developer uses their own Unity account.</li>
+<li><strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong> shows whether it's installed and linked.</li>
+</ol>
+<h3 id="which-path-players-get">Which path players get</h3>
+<table>
+<thead>
+<tr>
+<th>Your project</th>
+<th>Host</th>
+<th>Join</th>
+<th>Browsers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No Relay package</td>
+<td>Local network</td>
+<td>Address</td>
+<td>Join by address only</td>
+</tr>
+<tr>
+<td>Package, not linked</td>
+<td>Local network, with a Console warning</td>
+<td>Address</td>
+<td>Join by address only</td>
+</tr>
+<tr>
+<td>Package, linked</td>
+<td><strong>Host Online</strong> with a code, or <strong>Host Local</strong></td>
+<td>Code or address</td>
+<td>Host Online and join; no Host Local</td>
+</tr>
+<tr>
+<td>Linked, but Relay off, or no internet</td>
+<td>Host Online fails and suggests <strong>Host Local</strong></td>
+<td>Addresses still work</td>
+<td>Host Online fails, with no local option</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Use Online Rooms</strong> on the Canvas Hub turns rooms off for a project with the package.</p>
+<h3 id="how-it-behaves">How it behaves</h3>
+<ul>
+<li><strong>Host</strong> creates a room, signing the player in anonymously. The lobby shows its code with Copy (<strong>Room Code</strong> widget); from code, <code>CanvasNetworkHub.Current.RoomCode</code>.</li>
+<li><strong>Browsers can host too</strong>, since Relay does the listening. If a host's browser pauses (phone locked, tab hidden), the room stalls; after <strong>Room Lost After Seconds</strong> (about 10) it's over, players are told, and the host gets a new code from the menu.</li>
+<li><strong>Join</strong> takes a room code, or an IP address or host name on your normal transport. Exactly six letters and digits counts as a code, so join a six-letter host name by its IP address.</li>
+<li><strong>Testing with a clone:</strong> each copy of the project signs in as its own player.</li>
+</ul>
+<h3 id="settings-limits-and-cost">Settings, limits and cost</h3>
+<p>To change room settings, add your netcode's Relay components to your network prefab yourself (otherwise they're added at runtime with defaults), but not in a project that might not have the package.</p>
+<table>
+<thead>
+<tr>
+<th>Netcode</th>
+<th>Add</th>
+<th>Room Lost After Seconds is on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mirror</td>
+<td><strong>Unity Relay Rooms</strong> (<code>UnityRelayRooms</code>) and <strong>Unity Relay Transport</strong>, set as the rooms' <strong>Relay Transport</strong></td>
+<td>Unity Relay Transport</td>
+</tr>
+<tr>
+<td>Netcode for GameObjects</td>
+<td><strong>NGO Relay Rooms</strong> (<code>NgoRelayRooms</code>), on NGO's own Unity Transport</td>
+<td>NGO Relay Rooms</td>
+</tr>
+<tr>
+<td>Fish-Net</td>
+<td><strong>Fish-Net Relay Rooms</strong> (<code>FishNetRelayRooms</code>) and <strong>Fish-Net Relay Transport</strong>, set as the rooms' <strong>Relay Transport</strong></td>
+<td>Fish-Net Relay Transport</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Max Connections</strong> on the Relay Rooms component: players who can join, not counting the host (default 15, up to 100).</li>
+<li><strong>Messages over 16 KB</strong> aren't supported, as with browsers on Simple Web Transport; the kit's own messages fit.</li>
+<li><strong>Cost:</strong> Relay is your own Unity account's service, billed by average concurrent players and data. Check Unity's pricing page for current free limits.</li>
+<li><strong>Other services</strong> plug in the same way: implement <code>IOnlineRoomService</code> on the network prefab.</li>
+</ul>
+<h2 id="steam-rooms">Steam rooms</h2>
+<p>Rooms can run on Steam instead of Unity Relay, on any of the three netcodes.</p>
+<ol>
+<li>In <strong>Tools &gt; EZPZ Draw &amp; Paint Kit &gt; Manager</strong>, choose Steam under <strong>Rooms Run On</strong>, then press <strong>Get Steam Support</strong>. It copies the Git URL of Steamworks.NET 2025.164.1 and opens Package Manager.</li>
+<li>Press <strong>+ &gt; Install package from git URL</strong>, paste it and press <strong>Install</strong> (Git must be on your machine). When Unity has compiled it, the Manager says what's next.</li>
+<li>Set <strong>Steam App Id</strong> to your game's in the same Manager step (480 is Valve's test app).</li>
+<li>Host and Join work as before, with room codes. An <strong>Invite</strong> button opens the Steam overlay: a friend who accepts while in the game joins with no code. Accepting with the game closed needs your own App ID (Steam starts the app it knows for that ID), so test that with yours.</li>
+</ol>
+<h3 id="things-to-know">Things to know</h3>
+<ul>
+<li><strong>Steamworks.NET 2025.164.1:</strong> the kit needs nothing newer, and an older library works with more players' Steam clients (Troubleshooting).</li>
+<li><strong>Only players on Steam can share a Steam room</strong>, so Steam and browser players can't play together: choose one service per build. Browser and phone builds use Unity Relay, whatever the setting says.</li>
+<li><strong>The Steam parts only compile for Windows, Mac or Linux</strong>, the editor included: with the target on WebGL, Play uses Unity Relay.</li>
+<li><strong>The Steam client must be running, signed in and up to date</strong>, or the Console says so and Host stays on the local network.</li>
+<li><strong><code>steam_appid.txt</code></strong> (your Steam App Id) goes beside desktop builds so they start without Steam. Steam ignores it: leave it out of your upload. Steam App Id 0 stops the kit writing it.</li>
+<li><strong>Testing takes two machines and two accounts</strong> (one account can't join itself), not ParrelSync.</li>
+<li><strong>The overlay usually needs the game started from Steam</strong> to show the invite dialog. Room codes work either way.</li>
+</ul>
+<p><strong>Another room service:</strong> implement <code>IRoomEngine</code> (the kit's room transports work with any engine), and <code>IRoomInvites</code> on the room service for the Invite button.</p>
+<h2 id="adding-another-netcode">Adding another netcode</h2>
+<p>Derive from <code>NetcodeHub</code> and fill in two small jobs; <code>MirrorCanvasHub</code> is the example.</p>
+<ol>
+<li><strong>Say what the network is doing, and start and stop it:</strong> <code>NetworkServerActive</code>, <code>NetworkClientConnected</code>, <code>NetworkClientActive</code>, <code>HasRemotePlayers</code>, <code>NetworkReady()</code>, <code>StartNetworkHost()</code>, <code>StartNetworkClient(address)</code>, <code>StartNetworkServer()</code>, <code>StopNetwork()</code>, and <code>UseRoomNetwork</code> / <code>UseDirectNetwork</code> for rooms (empty if you have none).</li>
+<li><strong>Carry bytes:</strong> <code>HostPlayerId</code> (-1 on a dedicated server), <code>MaxMessageBytes</code>, <code>SendToClient</code>, <code>SendToServer</code>, <code>DisconnectPlayer</code> (do nothing for the host's own player), <code>IsPlayerConnected</code>. Give what you receive to <code>Router.ReceiveOnServer(playerId, data)</code> or <code>Router.ReceiveOnClient(data)</code>. Start listening in <code>OnNetworkServerStarting</code> / <code>OnNetworkClientStarting</code>, and stop in the matching <code>Stopped</code> method.</li>
+</ol>
+<p>Register it with <code>NetcodeManagers.Register(name, finder, typeof(YourHub), new YourObjectReader())</code>. The finder returns your manager's GameObject (or null), so both setups in <a href="#using-your-own-networkmanager">Using your own NetworkManager</a> find it. Your <code>NetworkObjectReader</code> says which network objects are spawned, under which id, who owns them, and whether one is this machine's (for a Hit Painter set to The Owner).</p>
+<p>Everything else is shared: hosting, joining, rooms, late joiners, message formats, kicks (through your <code>DisconnectPlayer</code>) and disconnect messages (the host-leaving notice and <code>hub.ExpectDisconnect(reason, message)</code>). Get these right:</p>
+<ul>
+<li><strong>Delivery:</strong> <code>reliable</code> messages must arrive complete and in order. Unreliable ones (cursors, paint tool moves, Shared Clock pings) may be lost; they're small.</li>
+<li><strong>Size:</strong> set <code>MaxMessageBytes</code> a little under what your netcode can send whole. Bigger reliable messages are split and rejoined for you.</li>
+<li><strong>Player ids:</strong> the same id for a player in every call, never reused in a session if your netcode lets you avoid it.</li>
+<li><strong>Untrusted data:</strong> bytes from players are checked as they're read and damaged messages dropped, so you needn't validate them.</li>
+</ul>
+<p><strong>Rooms on your netcode:</strong> derive from <code>RelayRoomsBase</code> (sign-in, room creation and joining), give its transport the room's details in <code>UseServerData</code>, and register it with <code>NetcodeHub.SetRoomServiceFactory</code> under your hub's <code>NetcodeName</code>. A netcode with no Relay support can wrap <code>RelayEngine</code>, as <code>UnityRelayTransport</code> and <code>FishNetRelayTransport</code> do. A host's own player can't connect to itself through Relay.</p>
+<blockquote>
+<p><strong>Note:</strong> Hosts and players must run the same kit version: the message format can change between versions.</p>
+</blockquote>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

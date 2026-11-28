@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KitText - EZPZ Multiplayer Draw &amp; Paint Kit</title>
+<meta name="description" content="class in Runtime/Text/KitText.cs">
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="EZPZ Games home"></a>
+      <nav>
+        <a href="../">Draw &amp; Paint Kit</a>
+        <a href="../docs/">Docs</a>
+        <a href="../tutorials/">Tutorials</a>
+        <a href="../play/">Try it</a>
+        <a href="../#support">Support</a>
+      </nav>
+    </div>
+  </header>
+<div class="layout">
+<nav class="side"><a class="side-home" href="quickstart.html">Draw &amp; Paint Kit docs</a><input id="find" type="search" placeholder="Search the docs" aria-label="Search the docs" hidden><ol id="found" hidden></ol><h3>Start here</h3><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="setup.html">Setup and settings</a></li><li><a href="../tutorials/">Video tutorials</a></li></ul><h3>Painting</h3><ul><li><a href="3dpainting.html">3D painting</a></li><li><a href="brushes.html">Brushes</a></li><li><a href="layers.html">Layers</a></li><li><a href="selection.html">Selection</a></li><li><a href="stickers.html">Stickers</a></li><li><a href="sprites.html">2D sprites</a></li><li><a href="hits.html">Paint where things hit</a></li></ul><h3>Saving</h3><ul><li><a href="saving.html">Saving and replays</a></li></ul><h3>Multiplayer</h3><ul><li><a href="networking.html">Networking</a></li><li><a href="gamemodes.html">Games and game modes</a></li></ul><h3>Look and platforms</h3><ul><li><a href="ui.html">The ready-made UI</a></li><li><a href="mobile.html">Phones and browsers</a></li><li><a href="performance.html">Performance</a></li></ul><h3>Code</h3><ul><li><a href="scripting.html">Scripting: the kit from your code</a></li><li><a href="editorscripting.html">Editor scripting</a></li></ul><h3>Help</h3><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="release-notes.html">Release notes</a></li></ul><h3>Scripting API</h3><ul><li><a href="api-reference.html">Overview</a></li><li><a href="api-reference-painting-core.html" aria-current="page">Painting core</a></li><li><a href="api-reference-multiplayer.html">Multiplayer</a></li><li><a href="api-reference-ready-made-ui.html">Ready-made UI</a></li><li><a href="api-reference-games.html">Games</a></li></ul></nav>
+<main>
+<p class="crumb">Scripting API · <a href="api-reference-painting-core.html">Painting core</a></p>
+<article>
+<h1 id="kittext">KitText</h1>
+<p><em>class</em> in <code>Runtime/Text/KitText.cs</code></p>
+<p>Text the server sends to players: a key, the English text and its values. Each player's game words it from its own UI Strings asset (so everyone can see their own language) and falls back to the English text. A plain string converts to a KitText with no key, so Server.Chat.SendSystemMessage("Hi!") still works.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KitText(string key, string template, string[] args)</code></td>
+<td>Makes a text from its key (null or empty for plain text), its English text with {0}, {1}... holes, and the values for them.</td>
+</tr>
+<tr>
+<td><code>string Key</code></td>
+<td>Empty for plain text.</td>
+</tr>
+<tr>
+<td><code>string Template</code></td>
+<td>The English text, with {0}, {1}... where the values go.</td>
+</tr>
+<tr>
+<td><code>string[] Args</code></td>
+<td>The values for the template's holes, in order (never null).</td>
+</tr>
+<tr>
+<td><code>bool HasKey</code></td>
+<td>True if it has a key, so a UI Strings asset can reword it; false for plain text.</td>
+</tr>
+<tr>
+<td><code>implicit operator KitText(string text)</code></td>
+<td>Plain text with no key and no values (null stays null).</td>
+</tr>
+<tr>
+<td><code>string ToString()</code></td>
+<td>The English text with its values filled in.</td>
+</tr>
+<tr>
+<td><code>string Format(string text, string[] values)</code></td>
+<td>Fills {0}, {1}... in a template with the values. A broken template (for example a translation with a stray brace) returns the template as it is instead of throwing.</td>
+</tr>
+<tr>
+<td><code>void GetHoles(string text, List&lt;int&gt; results)</code></td>
+<td>The holes a text uses ({0}, {1:N0}...), each once, in order of number. "{{" is a written brace, not a hole.</td>
+</tr>
+<tr>
+<td><code>bool SameHoles(string text, string original)</code></td>
+<td>True when both texts use exactly the same holes (a translation must keep every value of the original).</td>
+</tr>
+<tr>
+<td><code>void Write(ByteWriter writer)</code></td>
+<td>Writes its key, template and values, to send in a message.</td>
+</tr>
+<tr>
+<td><code>KitText Read(ByteReader reader)</code></td>
+<td>Reads a text written by <code>Write</code>.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
+<a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>
+</main>
+</div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 EZPZ Games</span>
+      <span><a href="../../">EZPZ Games</a> · <a href="../">Draw &amp; Paint Kit</a></span>
+    </div>
+  </footer>
+<script src="sections.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>
