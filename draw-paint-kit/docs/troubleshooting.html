@@ -404,7 +404,7 @@
 <p><strong>Fix:</strong> turn on <strong>Crosses Gaps</strong> on the Painter, or use a bigger brush.</p>
 <h3 id="a-covered-object-shows-its-own-look-instead-of-the-cover-or-clean-lines-along-its-edges-or-seams">A covered object shows its own look instead of the cover, or clean lines along its edges or seams</h3>
 <p><strong>Cause:</strong> its Draw Canvas has <strong>Starts Covered</strong> off, or no <strong>Cover Texture</strong> (both under Override Canvas Settings). Clean lines: the cover was made for the model's texture layout as it was, and making the object paintable again, or changing its model, gives it a new layout.</p>
-<p><strong>Fix:</strong> cover it again with <strong>Cover With A Picture</strong> from the Draw Canvas's menu (the three dots), which sets both and replaces the old Cover.png (3DPainting.md, "Washing things clean").</p>
+<p><strong>Fix:</strong> cover it again with <strong>Cover With A Picture...</strong> on the Draw Canvas (under its Canvas settings), which sets both and replaces the old Cover.png (3DPainting.md, "Washing things clean").</p>
 <h3 id="the-pressure-washer-a-tool-that-erases-sprays-but-nothing-comes-off">The pressure washer (a tool that Erases) sprays, but nothing comes off</h3>
 <p><strong>Cause:</strong> the object's Canvas Paint Rules have <strong>Enable Eraser</strong> off, so its eraser strokes are refused (on purpose in the Paint First Person demo's courtyard: only the wash bay gets washed).</p>
 <p><strong>Fix:</strong> give the objects to wash rules with Enable Eraser on. Washing takes paint, or a cover, off down to the object's own look, so an object with nothing on it looks the same washed.</p>
