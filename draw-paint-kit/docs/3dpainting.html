@@ -30,7 +30,7 @@
 <main>
 <p class="crumb">Painting</p>
 <article>
-<h1 id="painting-on-3d-objects">Painting on 3D objects</h1><section class="videos"><h2>Watch</h2><div><a class="video" href="../tutorials/#make-paintable"><img src="../tutorials/thumbs/01.jpg" alt="" loading="lazy" width="1280" height="720"><span>How do I paint on my own 3D model?</span></a><a class="video" href="../tutorials/#first-person"><img src="../tutorials/thumbs/14.jpg" alt="" loading="lazy" width="1280" height="720"><span>How do I add painting to a first-person game?</span></a><a class="video" href="../tutorials/#own-controller"><img src="../tutorials/thumbs/15.jpg" alt="" loading="lazy" width="1280" height="720"><span>Can I keep my own first-person controller?</span></a></div></section><nav class="on-page"><h2>On this page</h2><ul><li><a href="#quick-setup">Quick setup</a></li><li><a href="#check-my-model">Check My Model</a></li><li><a href="#how-make-paintable-treats-your-model">How Make Paintable treats your model</a></li><li><a href="#texture-size-sharpness">Texture size: Sharpness</a></li><li><a href="#many-objects">Many objects</a></li><li><a href="#keeping-the-painting">Keeping the painting</a></li><li><a href="#painting-together">Painting together</a></li><li><a href="#in-a-first-person-or-third-person-game">In a first-person or third-person game</a></li><li><a href="#tools-in-hand-paint-tool">Tools in hand (Paint Tool)</a></li><li><a href="#washing-things-clean">Washing things clean</a></li><li><a href="#sprays-hoses-and-wands">Sprays, hoses and wands</a></li><li><a href="#painting-in-the-world">Painting in the world</a></li><li><a href="#big-brushes-on-detailed-models">Big brushes on detailed models</a></li><li><a href="#your-own-cameras-aim-and-parts">Your own cameras, aim and parts</a></li><li><a href="#what-makes-a-good-model">What makes a good model</a></li><li><a href="#how-painting-differs-from-a-flat-canvas">How painting differs from a flat canvas</a></li><li><a href="#surface-brush">Surface brush</a></li><li><a href="#lighting-and-backdrop">Lighting and backdrop</a></li><li><a href="#components">Components</a></li><li><a href="#from-code">From code</a></li></ul></nav>
+<h1 id="painting-on-3d-objects">Painting on 3D objects</h1><section class="videos"><h2>Watch</h2><div><a class="video" href="../tutorials/#make-paintable"><img src="../tutorials/thumbs/01.jpg" alt="" loading="lazy" width="1280" height="720"><span>How do I paint on my own 3D model?</span></a><a class="video" href="../tutorials/#first-person"><img src="../tutorials/thumbs/14.jpg" alt="" loading="lazy" width="1280" height="720"><span>How do I add painting to a first-person game?</span></a><a class="video" href="../tutorials/#own-controller"><img src="../tutorials/thumbs/15.jpg" alt="" loading="lazy" width="1280" height="720"><span>Can I keep my own first-person controller?</span></a></div></section><nav class="on-page"><h2>On this page</h2><ul><li><a href="#quick-setup">Quick setup</a></li><li><a href="#check-my-model">Check My Model</a></li><li><a href="#how-make-paintable-treats-your-model">How Make Paintable treats your model</a></li><li><a href="#texture-size-sharpness">Texture size: Sharpness</a></li><li><a href="#many-objects">Many objects</a></li><li><a href="#keeping-the-painting">Keeping the painting</a></li><li><a href="#painting-together">Painting together</a></li><li><a href="#in-a-first-person-or-third-person-game">In a first-person or third-person game</a></li><li><a href="#tools-in-hand-paint-tool">Tools in hand (Paint Tool)</a></li><li><a href="#washing-things-clean">Washing things clean</a></li><li><a href="#sprays-hoses-and-wands">Sprays, hoses and wands</a></li><li><a href="#painting-in-the-world">Painting in the world</a></li><li><a href="#big-brushes-on-detailed-models">Big brushes on detailed models</a></li><li><a href="#your-own-cameras-aim-and-parts">Your own cameras, aim and parts</a></li><li><a href="#what-makes-a-good-model">What makes a good model</a></li><li><a href="#colliders-on-an-animated-character">Colliders on an animated character</a></li><li><a href="#how-painting-differs-from-a-flat-canvas">How painting differs from a flat canvas</a></li><li><a href="#surface-brush">Surface brush</a></li><li><a href="#lighting-and-backdrop">Lighting and backdrop</a></li><li><a href="#components">Components</a></li><li><a href="#from-code_1">From code</a></li></ul></nav>
 <p>A canvas can be shown and painted on any 3D model. The strokes are the same data as on a flat canvas (positions on
 the model's unwrapped texture), so undo, late joiners and networking work the same way.</p>
 <h2 id="quick-setup">Quick setup</h2>
@@ -47,7 +47,9 @@ the model's unwrapped texture), so undo, late joiners and networking work the sa
 <h3 id="what-make-paintable-adds">What Make Paintable adds</h3>
 <ul>
 <li>On the object: <strong>Read/Write</strong> turned on in its import settings, a <strong>Draw Canvas</strong> (sized to the model's surface at your
-  <strong>Sharpness</strong>, mipmaps on), a <strong>Mesh Collider</strong> and a <strong>Mesh Canvas Surface</strong> (it paints by distance on the model).</li>
+  <strong>Sharpness</strong>, mipmaps on), a <strong>Mesh Canvas Surface</strong> (it paints by distance on the model) and, on a model that doesn't
+  animate, a <strong>Mesh Collider</strong>. An animated character needs none to be painted:
+  <a href="#colliders-on-an-animated-character">Colliders on an animated character</a>.</li>
 <li>In the scene, if it has none: the <strong>Painter</strong> (which button paints, where it aims, the brush, the brush cursor) and a
   <strong>Drawing Toolbar</strong>. With your own UI, delete the Drawing Toolbar object: painting keeps working and your keys stay yours.</li>
 </ul>
@@ -470,7 +472,8 @@ is a soft light in the paint's color wherever the paint will land; the theme's C
 <p>Add a <strong>Paint Effect</strong> to the tip for a mist and a sound. Its <strong>Look</strong> is a <strong>Mist</strong> (soft dots in a cone: a spray can) or a
 <strong>Water Jet</strong> (fast streaks in a flat fan, breaking into droplets: a pressure washer). A Water Jet leaves straight out of the
 nozzle, so give the tool a Paint Tool Mover that Aims At Paint. Its <strong>Speed</strong> is 30 m a second for the can, 100 for the
-washer. Its drops stop at colliders (none flies through a wall).</p>
+washer. Its drops stop at colliders (none flies through a wall); on an animated
+character, see <a href="#colliders-on-an-animated-character">Colliders on an animated character</a>.</p>
 <ul>
 <li><strong>Follows Painter</strong> off: drive it from code (<code>Spray</code>, <code>StopSpraying</code>; <code>TryGetSpray</code> reads what one shows).</li>
 <li><strong>Sound From Here</strong> plays its sound from its spot in the world.</li>
@@ -549,14 +552,291 @@ First Person demo's fire hydrants are made this way, 86,316 triangles down to 15
 <li><strong>Even texture use.</strong> A brush looks bigger on parts of the model that use less texture.</li>
 </ul>
 <h3 id="skinned-characters-work">Skinned characters work</h3>
-<p>Paint moves with the model, and it can be painted while it animates. <strong>Skinned Pose Check Seconds</strong> on the surface sets how
-closely the brush follows a moving character; a character costs nothing while players paint elsewhere.</p>
+<p>Paint moves with the model, and it can be painted while it animates. A character costs nothing while players paint
+elsewhere. What its colliders are for, and which to use: <a href="#colliders-on-an-animated-character">Colliders on an animated character</a>.</p>
 <ul>
 <li>The brush measures distance on the unposed model, so it can look stretched at bent joints.</li>
 <li>Parts are joined or kept apart as in <a href="#models-in-parts">Models in parts</a>.</li>
 <li>Game templates that swap the object, such as Object Paint Contest, take regular meshes only.</li>
 <li>To have a character move the same for every player (a dancer), give it a <strong>Step Keeper</strong> (<a href="networking.html"><code>Networking.md</code></a>, "One time for
   everyone"), as the Paint First Person demo's dancer has.</li>
+</ul>
+<h2 id="colliders-on-an-animated-character">Colliders on an animated character</h2>
+<p>An animated character (a model with a <strong>Skinned Mesh Renderer</strong>) needs no collider to be painted. The kit reads its bones
+every frame and finds the brush on its skin, where the skin is at that moment.</p>
+<p>Colliders matter for two other things: the kit's visual effects and physics objects that paint. This section says what
+needs a collider and what doesn't, which colliders to use, what the kit does at runtime, and what that means for the rest
+of your game.</p>
+<p>It applies to animated characters only. A model that doesn't animate is found by its Mesh Collider, which never changes,
+so there's nothing to choose there (Make Paintable adds it).</p>
+<h3 id="what-needs-a-collider-and-what-doesnt">What needs a collider, and what doesn't</h3>
+<p><img alt="Painting with tools reads the bones and needs no collider. Visual effects are Unity particles and need a collider to stop on the character. A physics object needs a collider to hit, and its paint goes on the skin." src="images/what-needs-a-collider.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What it is in the kit</th>
+<th>Does it need a collider on the character?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Painting with tools</strong></td>
+<td>Every tool the Painter holds: brushes, rollers, sprays, the eraser. However the player points it: mouse, touch, pen or a first-person crosshair.</td>
+<td><strong>No.</strong> The kit reads the character's bones, so the paint lands on the skin with any choice below.</td>
+</tr>
+<tr>
+<td><strong>Visual effects</strong></td>
+<td>A <strong>Paint Effect</strong>'s mist and water jet, a <strong>Splash Effect</strong>'s drips. These are Unity particles. They are only visual and paint nothing.</td>
+<td><strong>Yes, to stop on the character.</strong> With no collider there, they fly through it.</td>
+</tr>
+<tr>
+<td><strong>Physics objects</strong></td>
+<td>Anything with a <strong>Hit Painter</strong>: a paint ball (a Rigidbody), or a particle system that paints where its particles collide.</td>
+<td><strong>Yes, to hit.</strong> The collider only says where it hit; the kit then puts the paint on the character's skin nearest to that point.</td>
+</tr>
+</tbody>
+</table>
+<p>A spray can is in two rows on purpose. The paint it lays is painting with a tool, so it always lands. The mist you see
+flying is a visual effect, so it needs a collider to stop on. On a character with no collider the paint appears on the body
+while the mist flies through it.</p>
+<h3 id="whose-colliders-the-kits-or-your-own">Whose colliders: the kit's, or your own</h3>
+<p><img alt="The Colliders setting on a character's Mesh Canvas Surface, set to The Kit's and Automatic." src="images/colliders-inspector-automatic.png" /></p>
+<p><strong>Colliders</strong> on the character's <strong>Mesh Canvas Surface</strong> has two choices:</p>
+<ul>
+<li><strong>The Kit's:</strong> the kit makes the colliders at runtime and keeps them on the character. You pick their <strong>Shape</strong>.
+  Make Paintable sets this, with Automatic, so visual effects and physics objects work with no setup.</li>
+<li><strong>Your Own:</strong> the kit makes none. Visual effects and physics objects use the colliders you have put on the character.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>If your game...</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>should just work on every device, with nothing to set up</td>
+<td>The Kit's, <strong>Automatic</strong></td>
+</tr>
+<tr>
+<td>already has hit boxes or a ragdoll on its characters</td>
+<td><strong>Your Own</strong></td>
+</tr>
+<tr>
+<td>only paints characters with brushes and rollers (no sprays, no paint balls)</td>
+<td><strong>Your Own</strong>, with no colliders on the character</td>
+</tr>
+<tr>
+<td>needs things to stop exactly on the character's body, and isn't a browser game</td>
+<td>The Kit's, <strong>Mesh Collider</strong></td>
+</tr>
+<tr>
+<td>should behave the same on every device, browsers included</td>
+<td>The Kit's, <strong>Box Colliders</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-kits-colliders">The kit's colliders</h3>
+<p><img alt="A Mesh Collider follows the body exactly. Box Colliders sit just inside each part of the body. Your own colliders can be any shape; a Character Controller is passed." src="images/colliders-on-a-character.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>Collider</th>
+<th>Performance</th>
+<th>Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Automatic</strong></td>
+<td>A Mesh Collider on desktop and mobile, Box Colliders in a browser</td>
+<td>Good on every device</td>
+<td>Exact on desktop and mobile, approximate in a browser</td>
+</tr>
+<tr>
+<td><strong>Mesh Collider</strong></td>
+<td>A Mesh Collider on every device</td>
+<td>Good on desktop and mobile; poor in a browser while the character moves</td>
+<td>Exact</td>
+</tr>
+<tr>
+<td><strong>Box Colliders</strong></td>
+<td>Box Colliders on every device</td>
+<td>Good on every device</td>
+<td>Approximate</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="The Mesh Collider choice: the Browser row says performance is poor while the character moves." src="images/colliders-inspector-mesh-collider.png" /></p>
+<h4 id="mesh-collider">Mesh Collider</h4>
+<ul>
+<li><strong>What it is:</strong> a Mesh Collider with the character's own mesh, so particles and physics objects stop exactly on its
+  body.</li>
+<li><strong>Why the kit rebuilds it:</strong> Unity doesn't move a Mesh Collider with an animated character. Left alone it stays in one
+  pose while the character moves. So the kit rebuilds it in the character's current pose.</li>
+<li><strong>When it's rebuilt:</strong> only around painting. While a player aims at the character it's rebuilt as fast as each rebuild
+  finishes; while a player aims near it, or something lands on it, at most every <strong>Rebuild Every (Seconds)</strong> (0.05 by
+  default). A character nobody is painting keeps the collider of its last pose and costs nothing.</li>
+<li><strong>What it costs:</strong> each rebuild takes milliseconds, more for a detailed mesh. Desktop and mobile do it on a background
+  thread, so the game doesn't feel it. A browser has no background threads: there every rebuild runs inside the frame. On
+  the demo's dancer (11,600 vertices) that measured 10 to 28 ms a rebuild, which shows as stutter. That is why Automatic
+  doesn't use it in a browser.</li>
+</ul>
+<h4 id="box-colliders">Box Colliders</h4>
+<ul>
+<li><strong>What they are:</strong> one Box Collider for each bone, round the part of the mesh that bone moves most. Each box is 75% of
+  that part's size, so it sits mostly inside the body. A bone that moves fewer
+  than 12 vertices, or whose part is shorter than 4 cm (fingers, toes), shares the box of the bone it hangs from.</li>
+<li><strong>How they move:</strong> each box is on an object under its bone, so it moves with the animation. Nothing is ever rebuilt.</li>
+<li><strong>How close they are:</strong> measured on the kit's four test characters, the boxes lie 0.5 to 0.9 cm inside the skin on
+  average, and nowhere more than about 5 cm. Particles stop that far inside the surface, which you don't see. In places a
+  box reaches the skin or pokes past it: by more than 1 cm on 4 to 15% of the skin, depending on the character. There a
+  particle stops just short of the body. A paint ball's paint lands on the skin either way.</li>
+<li><strong>How many:</strong> the demo's dancer has 65 bones and gets 34 boxes.</li>
+</ul>
+<h4 id="automatic">Automatic</h4>
+<p>A Mesh Collider where it can be rebuilt on a background thread (desktop, mobile), Box Colliders where it can't (a browser).
+A desktop build and a browser build of the same game then have different colliders on the same character: exact in one,
+approximate in the other.</p>
+<h4 id="what-the-kit-does-at-runtime">What the kit does at runtime</h4>
+<p>Nothing happens in the editor outside Play: no collider is made, nothing is rebuilt, and your scene and prefab are never
+changed. At runtime (in Play, and in a built game):</p>
+<table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>When the character becomes active</th>
+<th>While the game runs</th>
+<th>When it's disabled, or the game stops</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mesh Collider</strong></td>
+<td>The kit makes one object under the character's mesh object, named after it with "(Paint Collider)", holding one Mesh Collider</td>
+<td>The Mesh Collider is rebuilt around painting, as above</td>
+<td>That object is removed</td>
+</tr>
+<tr>
+<td><strong>Box Colliders</strong></td>
+<td>The kit makes one object under each bone that gets a box, named after the bone with "(Paint Shape)", holding one Box Collider</td>
+<td>The boxes move with the bones; nothing is rebuilt</td>
+<td>Those objects are removed</td>
+</tr>
+<tr>
+<td><strong>Automatic</strong></td>
+<td>One of the two rows above, by device</td>
+<td>The same</td>
+<td>The same</td>
+</tr>
+</tbody>
+</table>
+<p>"Becomes active" means the game starts with the character in the scene, or spawns it, or enables it again.</p>
+<h4 id="collider-layer">Collider Layer</h4>
+<p>The kit's colliders are real colliders in your scene, so your own raycasts, triggers and Rigidbodies meet them too.
+<strong>Collider Layer</strong> says which layer they are made on: <strong>Same As This Object</strong> (the character's mesh object's layer), or
+any layer of your project. To keep them out of your own physics, give them a layer of their own and untick it against
+your layers in the <strong>Layer Collision Matrix</strong> (Project Settings, Physics). The Inspector names the layers that collide
+with the chosen one in your project, and has a button to those settings.</p>
+<p>The kit's own visual effects find these colliders on any layer. A Rigidbody of yours that should hit them (a paint ball)
+must be on a layer that collides with the one you pick.</p>
+<h4 id="if-the-character-already-has-a-mesh-collider">If the character already has a Mesh Collider</h4>
+<p>The kit never puts a second Mesh Collider on a character, and never switches yours off.</p>
+<p><img alt="Automatic on a character that has a Mesh Collider of its own: the warning that it won't be kept in pose in a browser build, with its two buttons." src="images/colliders-inspector-own-mesh-collider.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>What happens to a Mesh Collider you put on the character's mesh object</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mesh Collider</strong></td>
+<td>The kit uses it and keeps it in the character's pose. No second one is made. At runtime its mesh is one the kit made for the current pose; yours is put back when the game stops. It stays on its own object's layer.</td>
+</tr>
+<tr>
+<td><strong>Automatic</strong></td>
+<td>On desktop and mobile, as above. In a browser the kit makes Box Colliders and doesn't touch yours, so yours stays in one pose there. The Inspector warns about this.</td>
+</tr>
+<tr>
+<td><strong>Box Colliders</strong></td>
+<td>The kit doesn't touch it. It stays in one pose, since nothing rebuilds it. The Inspector warns about this.</td>
+</tr>
+</tbody>
+</table>
+<p>Only a Mesh Collider that's switched on and isn't a trigger counts here. One that's switched off, or a trigger, is left as
+it is, and the kit makes its own.</p>
+<p>A Mesh Collider that stays in one pose stands where the character was, not where it is. The kit's visual effects pass
+it. A physics object of yours still stops on it. The Inspector's two buttons fix it: <strong>Remove The Mesh Collider</strong>, or
+<strong>Use It: Mesh Collider</strong> (which switches the Shape so the kit keeps it in pose).</p>
+<h3 id="your-own-colliders">Your own colliders</h3>
+<p><img alt="Your Own on a character with a Character Controller and a collider on its head: the list of its colliders." src="images/colliders-inspector-your-own.png" /></p>
+<p>With <strong>Your Own</strong> the kit adds nothing and changes nothing of yours. It finds your colliders by itself: every collider
+under the character's root that isn't a trigger, whatever its kind (capsule, box, sphere, mesh) and wherever it sits (on a
+bone, on the root). The root is the one Make Paintable set on the surface (<strong>Character Root</strong>: the object you selected when you made it paintable).
+There is no list to fill in, and a collider you add later is found the same way.</p>
+<p>The Inspector lists them under <strong>Your Colliders</strong>, to be read: there is nothing to tick.</p>
+<ul>
+<li><strong>The kit's visual effects and physics objects stop on every one of them,</strong> as they stop on any collider in your scene.</li>
+<li><strong>Except a Character Controller,</strong> marked "passed" in the list. It's the capsule that moves the character, it's wider
+  than the body, and a spray's mist that stopped on it would stop in the air. The kit's visual effects always pass it.</li>
+</ul>
+<p>What each kind does with your colliders:</p>
+<ul>
+<li><strong>Painting with tools</strong> passes them and lands on the skin.</li>
+<li><strong>Visual effects</strong> stop on them. With none on the character, they fly through it.</li>
+<li><strong>A physics object</strong> that hits one paints the skin nearest to the hit. One that hits the Character Controller paints
+  only if its path goes on to meet the body.</li>
+</ul>
+<p>How exact this is depends on your colliders: particles stop on their surface, not on the skin.</p>
+<h3 id="what-this-means-for-the-rest-of-your-game">What this means for the rest of your game</h3>
+<ul>
+<li><strong>The kit's colliders are real colliders, not triggers.</strong> Your raycasts and bullets hit them, your trigger zones meet
+  each one, and a Rigidbody on the character counts them in its shape. <code>CanvasSurface.FindFor(hit.collider)</code> gives the
+  painted character a collider belongs to; count a character once, by its root.</li>
+<li><strong>The character isn't pushed by the kit's Box Colliders.</strong> When they are made, each is told to ignore every collider
+  already on the character (a Character Controller, a capsule, hit boxes on its bones). A collider you add to the character
+  after that isn't ignored.</li>
+<li><strong>Under a Rigidbody that isn't kinematic, the kit's Box Colliders are part of that Rigidbody's shape,</strong> as any collider
+  under a Rigidbody is in Unity. A box on a hand or a foot that reaches outside your character's capsule then touches
+  walls and floors. To prevent it, give the kit's colliders a <strong>Collider Layer</strong> that doesn't collide with your level's
+  layers (and does collide with your paint balls' layer). Unity allows no Mesh Collider of this kind under such a
+  Rigidbody, so the kit uses Box Colliders there on every device, and the Inspector says so.</li>
+<li><strong>With The Kit's, the kit's visual effects pass all of the character's own colliders</strong> and stop on the kit's. A physics
+  object stops on whichever collider it meets first; stopped by one of your own, it paints the body where its path goes on
+  to meet it.</li>
+<li><strong>The exact shape is kept current only around painting.</strong> For your own gameplay away from painting (your own hits on a
+  character, things resting on it), use Box Colliders, which are always on the bones, or your own colliders.</li>
+<li><strong>Nothing is saved.</strong> The kit's colliders exist only at runtime. Make Paintable adds no collider to an animated
+  character.</li>
+<li><strong>A character that is spawned or enabled again</strong> gets its colliders made again each time.</li>
+<li><strong>The choice is made on each device.</strong> With Automatic, a desktop host and a browser player have different colliders on
+  the same character.</li>
+</ul>
+<h3 id="from-code">From code</h3>
+<pre><code class="language-csharp">MeshCanvasSurface surface = character.GetComponentInChildren&lt;MeshCanvasSurface&gt;();
+surface.SetCollisionShape(CollisionShape.BoxColliders);
+surface.SetColliderLayer(LayerMask.NameToLayer(&quot;Paint Colliders&quot;));
+</code></pre>
+<p><code>CollisionShape</code> has <code>Automatic</code>, <code>MeshCollider</code>, <code>BoxColliders</code> and <code>None</code> (Your Own: the kit makes none). At runtime the
+colliders are remade on the next frame. A change made at runtime isn't kept when the game stops.</p>
+<h3 id="models-that-are-set-up-differently">Models that are set up differently</h3>
+<ul>
+<li><strong>A model imported with Optimize Game Objects</strong> hides its bones from scripts, so Box Colliders can't be put on them: a
+  Mesh Collider is used on every device, and painting the character while it moves costs more (its pose is copied from
+  Unity each frame it's aimed near). Turn the option off in the model's Rig import tab for characters players paint. The
+  Inspector says so.</li>
+<li><strong>A character under a Rigidbody that isn't kinematic:</strong> Unity allows no Mesh Collider of this kind there, so the kit
+  makes Box Colliders on every device, whatever the Shape. The Inspector says so.</li>
+<li><strong>A character with a blend shape on</strong> (a face or body morph above 0) is also copied each frame it's aimed near, so the
+  paint lands on the morphed surface. With every blend shape at 0 it costs nothing extra.</li>
+<li><strong>Skin Weights</strong> (Quality settings, or the renderer's own Quality): Unity can move each vertex by fewer bones than the
+  mesh names, and many projects do on phones and in a browser. The kit follows the setting, so the paint lands on what
+  Unity shows.</li>
 </ul>
 <h2 id="how-painting-differs-from-a-flat-canvas">How painting differs from a flat canvas</h2>
 <h3 id="the-brush-cursor">The brush cursor</h3>
@@ -657,7 +937,7 @@ again when painted, so it comes out darker.</p>
 <li><strong>Canvas Settings → Generate Mipmaps:</strong> stops a painted object shimmering at a distance.</li>
 <li><strong>Brush Cursor:</strong> the UI kit's cursor follows the pointer on 3D objects too and shows the brush's real size there.</li>
 </ul>
-<h2 id="from-code">From code</h2>
+<h2 id="from-code_1">From code</h2>
 <ul>
 <li><code>painter.SetBrush("Spray")</code>, <code>painter.SetColor</code>, <code>painter.SetSize</code>, <code>painter.SetTool</code>: the brush. The Painter's
   <strong>Brushes</strong> limits which brushes the player may use (the toolbar's picker too).</li>

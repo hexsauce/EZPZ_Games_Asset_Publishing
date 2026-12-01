@@ -646,7 +646,7 @@
 <p><strong>Use Online Rooms</strong> on the Canvas Hub turns rooms off for a project with the package.</p>
 <h3 id="how-it-behaves">How it behaves</h3>
 <ul>
-<li><strong>Host</strong> creates a room, signing the player in anonymously. The lobby shows its code with Copy (<strong>Room Code</strong> widget); from code, <code>CanvasNetworkHub.Current.RoomCode</code>.</li>
+<li><strong>Host</strong> creates a room, signing the player in anonymously. The lobby shows its code with Copy (<strong>Room Code</strong> widget); from code, <code>CanvasNetworkHub.Current.RoomCode</code>. For a Copy button of your own, call <code>PlayerClipboard.Copy(code)</code> from its click: in a browser, Unity's own copy buffer reaches the clipboard only on Ctrl+C.</li>
 <li><strong>Browsers can host too</strong>, since Relay does the listening. If a host's browser pauses (phone locked, tab hidden), the room stalls; after <strong>Room Lost After Seconds</strong> (about 10) it's over, players are told, and the host gets a new code from the menu.</li>
 <li><strong>Join</strong> takes a room code, or an IP address or host name on your normal transport. Exactly six letters and digits counts as a code, so join a six-letter host name by its IP address.</li>
 <li><strong>Testing with a clone:</strong> each copy of the project signs in as its own player.</li>

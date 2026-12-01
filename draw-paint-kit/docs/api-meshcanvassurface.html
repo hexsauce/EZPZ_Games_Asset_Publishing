@@ -50,6 +50,14 @@
 <td>The colors a material tints its texture with, on every render pipeline (URP's Lit keeps an older _Color beside _BaseColor, which comes first).</td>
 </tr>
 <tr>
+<td><code>CollisionShape CollisionShape</code></td>
+<td>Skinned models: the colliders the kit makes at runtime for what must stop on the model (particles, physics objects).</td>
+</tr>
+<tr>
+<td><code>int ColliderLayer</code></td>
+<td>Skinned models: the layer of the colliders the kit makes at runtime; -1 for this object's layer.</td>
+</tr>
+<tr>
 <td><code>UVIslandMap Islands</code></td>
 <td>The model's UV islands, or null if the mesh couldn't be read.</td>
 </tr>
@@ -92,6 +100,18 @@
 <tr>
 <td><code>bool TryGetCanvasUV(Vector2 screenPosition, out Vector2 uv)</code></td>
 <td>Where the pointer's ray meets the model, as a canvas UV. False when it misses the model or something is in front.</td>
+</tr>
+<tr>
+<td><code>bool TryRaycast(Ray ray, float maxDistance, out float distance, out Vector3 normal)</code></td>
+<td>Where a ray that isn't the aim meets a skinned model physics only has boxes for (or nothing): on its body as its bones have it now. Any other model answers false: physics finds its collider, a skinned model's own Mesh Collider kept in its pose too.</td>
+</tr>
+<tr>
+<td><code>void SetCollisionShape(CollisionShape shape)</code></td>
+<td>Picks the colliders the kit makes for a skinned model (Collision Shape). In Play they're remade on the next frame; a change made in Play isn't kept when it stops.</td>
+</tr>
+<tr>
+<td><code>void SetColliderLayer(int layer)</code></td>
+<td>Puts the colliders the kit makes for a skinned model on this layer (0 to 31; -1: this object's layer). In Play they're remade on the next frame.</td>
 </tr>
 <tr>
 <td><code>bool TryGetPointerDistance(out float distance)</code></td>

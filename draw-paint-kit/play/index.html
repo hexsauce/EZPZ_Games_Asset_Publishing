@@ -10,6 +10,14 @@
     <title>Try the Draw &amp; Paint Kit | EZPZ Games</title>
     <link rel="stylesheet" href="TemplateData/style.css">
     <link rel="icon" type="image/png" href="TemplateData/favicon.png">
+  <script>
+      try {
+        if (localStorage.getItem("ezpzDemoBuild") !== "c99fbc6e15") {
+          indexedDB.deleteDatabase("UnityCache");
+          localStorage.setItem("ezpzDemoBuild", "c99fbc6e15");
+        }
+      } catch (error) { }
+    </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
     <style>
@@ -54,17 +62,17 @@
       var offerFullscreen = document.fullscreenEnabled && !iPad && !iPhone && !standalone;
 
       var script = document.createElement("script");
-      script.src = "Build/WebHub.loader.js";
+      script.src = "Build-c99fbc6e15/WebHub.loader.js";
       script.onload = function () {
         createUnityInstance(canvas, {
           arguments: [],
-          dataUrl: "Build/WebHub.data.unityweb",
-          frameworkUrl: "Build/WebHub.framework.js.unityweb",
-          codeUrl: "Build/WebHub.wasm.unityweb",
+          dataUrl: "Build-c99fbc6e15/WebHub.data.unityweb",
+          frameworkUrl: "Build-c99fbc6e15/WebHub.framework.js.unityweb",
+          codeUrl: "Build-c99fbc6e15/WebHub.wasm.unityweb",
           streamingAssetsUrl: "StreamingAssets",
           companyName: "DefaultCompany",
           productName: "EZPZ Draw _ Paint Kit",
-          productVersion: "1.0.0 (fc76f4d3)",
+          productVersion: "1.0.0 (7e9da68c)",
         }, function (progress) {
           fill.style.width = (100 * progress) + "%";
         }).then(function (unityInstance) {

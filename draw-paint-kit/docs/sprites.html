@@ -63,8 +63,9 @@ Sprite Renderer's own material draws it. Outside Play the scene shows the sprite
 <li>A tool in hand paints the same size on a sprite as on a wall: a spray can's 60 cm is 60 cm on both.</li>
 </ul>
 <h2 id="cost">Cost</h2>
-<p>Each time the painting changes, one copy on the graphics card (at most once a frame). On a device that can't copy into a
-texture (some browsers), the picture is read back instead, at most ten times a second.</p>
+<p>Each time the painting changes, one copy on the graphics card (at most once a frame). Where the graphics card can't copy
+into a texture (browsers), the Sprite Renderer shows the painting's own picture instead, through its property block
+(<code>_MainTex</code>), with no copy at all; the painted sprite's texture then stays empty there.</p>
 </article>
 <footer>These pages are the documentation that comes with the kit, in its Documentation folder. Questions:
 <a href="mailto:bryan@ezpzgamestudio.com">bryan@ezpzgamestudio.com</a></footer>

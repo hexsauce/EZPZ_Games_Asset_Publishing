@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="'Space Grotesk', 'Segoe UI', system-ui, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">What needs a collider on an animated character, and what doesn't</title>
+  <desc id="desc">Three kinds. Painting with tools: the aim finds the skin from the character's bones, so it needs no collider. Visual effects: the spray's mist and the water jet are Unity particles, which stop on a collider. Physics objects: a paint ball is a Rigidbody, which hits a collider; the kit then puts its paint on the skin nearest to that point.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0a0a0a"/>
+    </marker>
+      <!-- the body: a limb seen from the side, with its bone -->
+    <g id="limb">
+      <rect x="-34" y="-96" width="68" height="192" rx="34" fill="#f6d7b8" stroke="#0a0a0a" stroke-width="3"/>
+      <line x1="0" y1="-70" x2="0" y2="70" stroke="#0a0a0a" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <circle cx="0" cy="-70" r="5" fill="#0a0a0a"/>
+      <circle cx="0" cy="70" r="5" fill="#0a0a0a"/>
+    </g>
+  </defs>
+  <rect width="960" height="420" fill="#f2f2f2"/>
+
+  <!-- three panels -->
+  <g fill="#ffffff" stroke="#0a0a0a" stroke-width="3">
+    <rect x="24" y="24" width="288" height="372" rx="10"/>
+    <rect x="336" y="24" width="288" height="372" rx="10"/>
+    <rect x="648" y="24" width="288" height="372" rx="10"/>
+  </g>
+  <g font-size="19" font-weight="700" fill="#0a0a0a" text-anchor="middle">
+    <text x="168" y="60">Painting with tools</text>
+    <text x="480" y="60">Visual effects</text>
+    <text x="792" y="60">Physics objects</text>
+  </g>
+  <g font-size="13" fill="#5c5a57" font-family="'IBM Plex Mono', Consolas, monospace" text-anchor="middle">
+    <text x="168" y="82">brush, roller, spray, eraser</text>
+    <text x="480" y="82">mist, water jet (Unity particles)</text>
+    <text x="792" y="82">a paint ball (a Rigidbody)</text>
+  </g>
+
+  <use href="#limb" x="236" y="214"/>
+  <use href="#limb" x="548" y="214"/>
+  <use href="#limb" x="860" y="214"/>
+
+  <!-- 1: the aim meets the skin; no collider -->
+  <line x1="70" y1="214" x2="184" y2="214" stroke="#0a0a0a" stroke-width="3" marker-end="url(#head)"/>
+  <circle cx="204" cy="214" r="9" fill="#e4572e" stroke="#0a0a0a" stroke-width="2"/>
+  <rect x="44" y="198" width="22" height="32" rx="4" fill="#0a0a0a"/>
+
+  <!-- 2: particles stop on a collider just inside the skin -->
+  <rect x="524" y="128" width="48" height="172" rx="6" fill="none" stroke="#2e6fe4" stroke-width="3" stroke-dasharray="7 5"/>
+  <g fill="#2e6fe4">
+    <circle cx="392" cy="200" r="4"/><circle cx="414" cy="222" r="4"/><circle cx="436" cy="206" r="4"/><circle cx="456" cy="226" r="4"/>
+    <circle cx="474" cy="212" r="4"/><circle cx="492" cy="198" r="4"/><circle cx="504" cy="220" r="4"/><circle cx="516" cy="208" r="4"/>
+  </g>
+  <rect x="356" y="198" width="22" height="32" rx="4" fill="#0a0a0a"/>
+
+  <!-- 3: a ball hits a collider; paint goes on the skin -->
+  <rect x="836" y="128" width="48" height="172" rx="6" fill="none" stroke="#2e6fe4" stroke-width="3" stroke-dasharray="7 5"/>
+  <line x1="700" y1="214" x2="786" y2="214" stroke="#0a0a0a" stroke-width="3" stroke-dasharray="3 6"/>
+  <circle cx="806" cy="214" r="14" fill="#e4572e" stroke="#0a0a0a" stroke-width="3"/>
+  <path d="M826,196 q10,18 0,36" fill="none" stroke="#e4572e" stroke-width="7" stroke-linecap="round"/>
+
+  <g font-size="14" fill="#0a0a0a" text-anchor="middle">
+    <text x="168" y="340">The aim finds the skin from the bones.</text>
+    <text x="168" y="366" font-weight="700">Needs no collider.</text>
+    <text x="480" y="340">Particles stop on a collider.</text>
+    <text x="480" y="366" font-weight="700">Without one they fly through.</text>
+    <text x="792" y="340">It needs a collider to hit.</text>
+    <text x="792" y="366" font-weight="700">Its paint goes on the skin.</text>
+  </g>
+  <g font-size="12" fill="#2e6fe4" font-family="'IBM Plex Mono', Consolas, monospace" text-anchor="middle">
+    <text x="548" y="120">collider</text>
+    <text x="860" y="120">collider</text>
+  </g>
+</svg>
